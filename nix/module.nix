@@ -122,6 +122,14 @@ let
     else
       cfg.host;
 
+  # Variables that the module coordinates with nginx, the firewall or the systemd sandbox.
+  reservedEnv = {
+    PORT = toString cfg.port;
+    HOSTNAME = cfg.host;
+    UPLOAD_DIR = toString uploadDir;
+    UPLOAD_MAX_FILE_SIZE_MB = toString cfg.uploads.maxFileSizeMb;
+  };
+
   app = "${cfg.package}/share/split-pro";
   node = lib.getExe (cfg.package.nodejs or pkgs.nodejs_22);
 
@@ -158,6 +166,12 @@ let
           export WEB_PUSH_PUBLIC_KEY WEB_PUSH_PRIVATE_KEY
         fi
       ''}
+
+      # nginx, the firewall and the systemd sandbox rely on these values, so environment files
+      # can't override them.
+      ${lib.concatStringsSep "\n" (
+        mapAttrsToList (name: value: "export ${name}=${lib.escapeShellArg value}") reservedEnv
+      )}
 
       exec ${lib.getExe cfg.package}
     '';
@@ -226,9 +240,9 @@ in
         that have no dedicated option. The values end up in the Nix store, so don't put secrets
         here.
 
-        Don't set `PORT` or `HOSTNAME` here (or in {option}`${opt}.environmentFiles`):
-        {option}`${opt}.port` and {option}`${opt}.host` also configure the managed nginx proxy
-        and firewall.
+        `PORT`, `HOSTNAME`, `UPLOAD_DIR` and `UPLOAD_MAX_FILE_SIZE_MB` are reserved: the managed
+        nginx proxy, the firewall and the systemd sandbox depend on them. Set
+        {option}`${opt}.port`, {option}`${opt}.host` and {option}`${opt}.uploads` instead.
       '';
     };
 
@@ -240,7 +254,8 @@ in
         Files with `KEY=value` lines that systemd loads into the service environment, for
         example a sops-nix template. Values from these files override the typed options and
         {option}`${opt}.environment`, and the `*File` options override these files in turn.
-        Don't set `PORT` or `HOSTNAME` in them; see {option}`${opt}.environment`.
+        The reserved variables listed under {option}`${opt}.environment` are set again after
+        these files are loaded, so setting them here has no effect.
       '';
     };
 
@@ -339,8 +354,8 @@ in
           message = "${opt}.url must be set.";
         }
         {
-          assertion = !(cfg.environment ? PORT || cfg.environment ? HOSTNAME);
-          message = "Set ${opt}.port and ${opt}.host instead of PORT and HOSTNAME in ${opt}.environment. nginx and the firewall only use the typed options.";
+          assertion = lib.all (name: !(cfg.environment ? ${name})) (attrNames reservedEnv);
+          message = "Don't set ${lib.concatStringsSep ", " (attrNames reservedEnv)} in ${opt}.environment. Use ${opt}.port, ${opt}.host and ${opt}.uploads.* instead.";
         }
         {
           assertion = cfg.database.createLocally -> cfg.database.user == "split-pro";
@@ -544,12 +559,9 @@ in
           # Set per location, so that other virtual hosts keep their own settings.
           recommendedProxySettings = true;
           # nginx limits the size of the whole multipart request, but the app limits only the
-          # file, so leave some headroom. 10 MB is the app's default UPLOAD_MAX_FILE_SIZE_MB
-          # (src/env.ts).
+          # file, so leave some headroom.
           extraConfig = ''
-            client_max_body_size ${
-              toString ((if cfg.uploads.maxFileSizeMb != null then cfg.uploads.maxFileSizeMb else 10) + 2)
-            }M;
+            client_max_body_size ${toString (cfg.uploads.maxFileSizeMb + 2)}M;
           '';
         };
       };

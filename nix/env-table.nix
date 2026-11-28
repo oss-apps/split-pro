@@ -295,7 +295,9 @@ let
     UPLOAD_MAX_FILE_SIZE_MB = {
       path = "uploads.maxFileSizeMb";
       type = types.ints.positive;
-      description = "Maximum receipt upload size in MB.";
+      # The managed nginx derives its request limit from this, so NixOS owns the value.
+      default = 10;
+      description = "Maximum receipt upload size in MB. The managed nginx allows requests 2 MB larger.";
     };
     CLEAR_CACHE_CRON_RULE = {
       path = "cache.clearCronRule";

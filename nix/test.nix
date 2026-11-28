@@ -169,9 +169,10 @@ in
           local.succeed(via_nginx("/_next/data/$(cat ${buildIdFile})/en/balances.json", "-f -o /dev/null"))
           # Preview mode and on-demand revalidation must be unreachable: no value of the
           # x-prerender-revalidate header, including an empty one, may match the build's preview id.
-          for value in ["", "disabled", "garbage"]:
-              headers = local.succeed(via_nginx("/balances", f"-D - -o /dev/null -H 'x-prerender-revalidate: {value}'"))
-              assert "REVALIDATED" not in headers.upper(), f"revalidation triggered with {value!r}: {headers}"
+          # `-H 'name;'` is curl's syntax for a header with an empty value; `name:` would drop it.
+          for header in ["x-prerender-revalidate;", "x-prerender-revalidate: disabled", "x-prerender-revalidate: garbage"]:
+              headers = local.succeed(via_nginx("/balances", f"-D - -o /dev/null -H '{header}'"))
+              assert "REVALIDATED" not in headers.upper(), f"revalidation triggered with {header!r}: {headers}"
           # 2.5 MB is over the app's 1 MB file limit but under nginx's 3 MB request limit. The
           # request must reach the app, which answers 401 or 403 without a session, instead of
           # being stopped by nginx with 413.

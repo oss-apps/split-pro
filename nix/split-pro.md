@@ -34,9 +34,10 @@ A minimal setup with a local PostgreSQL database, email sign-in and an nginx pro
 }
 ```
 
-Set the listening address with `port` and `host`. These options configure the app, the managed
-nginx proxy and `openFirewall` together. Don't set `PORT` or `HOSTNAME` in `environment` or
-`environmentFiles`: nginx and the firewall would keep using the values from the options.
+Set the listening address with `port` and `host`, and uploads with `uploads.directory` and
+`uploads.maxFileSizeMb`. The managed nginx proxy, `openFirewall` and the systemd sandbox use
+these options too, so the matching variables (`PORT`, `HOSTNAME`, `UPLOAD_DIR`,
+`UPLOAD_MAX_FILE_SIZE_MB`) are reserved: values for them in `environmentFiles` are ignored.
 
 SplitPro refuses to start without at least one sign-in provider: email (`email.server.host`)
 or one of the `auth.*` OAuth providers.
@@ -115,7 +116,10 @@ still only changes jobs that belong to the caller. Finally, the app's migrations
 `cron.job.schedule` and add a foreign key to `cron.job(jobid)`.
 
 If that server is this machine's `services.postgresql`, but this module doesn't create the
-database, set `database.configurePgCron = true` and the module does this setup for you. Remove any `pg_cron` entry
+database, set `database.configurePgCron = true` and the module does this setup for you. Also set
+`database.name` and `database.user` if they aren't `split-pro`, for example
+`database.name = "splitpro";` and `database.user = "splitpro";` for the URL above. The module
+doesn't read them from `DATABASE_URL`. Remove any `pg_cron` entry
 you already have in `services.postgresql.settings.shared_preload_libraries`.
 
 Recurring expenses run at `recurrence.time` in `recurrence.timeZone` (pg_cron's `cron.timezone`).
@@ -133,7 +137,7 @@ keeps them in `/app/uploads`, usually a volume or bind mount such as
 ```console
 # systemctl stop split-pro
 # mkdir -p /var/lib/split-pro
-# cp -a /var/lib/splitpro/uploads /var/lib/split-pro/uploads
+# cp -aT /var/lib/splitpro/uploads /var/lib/split-pro/uploads
 # chown -R split-pro:split-pro /var/lib/split-pro/uploads
 # systemctl start split-pro
 ```

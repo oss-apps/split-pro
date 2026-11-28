@@ -21,8 +21,12 @@ export const getCurrencyHelpers = ({
     formatter.formatToParts(4).find(({ type }) => type === 'currency')?.value ?? '';
   const thousandSeparator =
     formatter.formatToParts(11111111).find(({ type }) => type === 'group')?.value ?? '';
+  // Read the separator from the locale, not the currency formatter: a zero-decimal currency such as
+  // JPY never prints one, and falling back to '.' made '1.235 ¥' (de) parse as 1.235 yen.
   const decimalSeparator =
-    formatter.formatToParts(1.1).find(({ type }) => type === 'decimal')?.value ?? '.';
+    new Intl.NumberFormat(locale, { minimumFractionDigits: 1 })
+      .formatToParts(1.1)
+      .find(({ type }) => type === 'decimal')?.value ?? '.';
   const alternativeDecimalSeparator = decimalSeparator === '.' ? ',' : '.';
   const literalSeparator =
     formatter.formatToParts(1.1).find(({ type }) => type === 'literal')?.value ?? '';

@@ -597,5 +597,20 @@
     "edit_label": "Edit comment",
     "delete_confirm": "Delete this comment?",
     "error": "Could not save the comment"
+  },
+  "settlement": {
+    "amount": "Amount",
+    "convert_needs_balance": "Pick an open balance to convert it to another currency.",
+    "from": "From",
+    "mode_convert": "Convert",
+    "mode_settle": "Settle",
+    "no_group": "No group",
+    "no_open_balances": "Nothing is owed between them. Any amount you record becomes a new balance.",
+    "open_balances": "Open balances",
+    "overpay_hint": "{receiverRole, select, you {You will owe {payerRole, select, you {yourself} other {{payer}}} <amount/> after this} other {{receiver} will owe {payerRole, select, you {you} other {{payer}}} <amount/> after this}}",
+    "record_in": "Record in",
+    "select_person": "Select",
+    "swap": "Swap direction",
+    "to": "To"
   }
 }

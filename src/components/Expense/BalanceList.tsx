@@ -139,21 +139,40 @@ export const BalanceList: React.FC<{
                           <div className="ml-5 flex cursor-pointer items-center gap-3 text-sm">
                             <EntityAvatar entity={friend} size={20} />
                             <div className="text-foreground">
-                              {t(0 < amount ? 'balance_list.pays' : 'balance_list.gets', {
-                                payerRole:
-                                  (0 < amount ? friend : user).id === userQuery.data?.id
-                                    ? 'you'
-                                    : 'other',
-                                receiverRole:
-                                  (0 < amount ? user : friend).id === userQuery.data?.id
-                                    ? 'you'
-                                    : 'other',
-                                payer: displayName(0 < amount ? friend : user),
-                                receiver: displayName(0 < amount ? user : friend),
-                                amount: getCurrencyHelpersCached(currency).toUIString(
-                                  BigMath.abs(amount),
-                                ),
-                              })}
+                              <Trans
+                                t={t}
+                                i18nKey={
+                                  0 < amount
+                                    ? 'balance_list.pays_amount'
+                                    : 'balance_list.gets_amount'
+                                }
+                                values={{
+                                  payerRole:
+                                    (0 < amount ? friend : user).id === userQuery.data?.id
+                                      ? 'you'
+                                      : 'other',
+                                  receiverRole:
+                                    (0 < amount ? user : friend).id === userQuery.data?.id
+                                      ? 'you'
+                                      : 'other',
+                                  payer: displayName(0 < amount ? friend : user),
+                                  receiver: displayName(0 < amount ? user : friend),
+                                }}
+                                components={{
+                                  amount: (
+                                    <span
+                                      className={clsx(
+                                        'text-right',
+                                        0 < amount ? 'text-emerald-500' : 'text-orange-600',
+                                      )}
+                                    >
+                                      {getCurrencyHelpersCached(currency).toUIString(
+                                        BigMath.abs(amount),
+                                      )}
+                                    </span>
+                                  ),
+                                }}
+                              />
                             </div>
                           </div>
                           <div className="flex gap-2">

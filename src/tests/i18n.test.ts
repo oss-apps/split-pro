@@ -408,6 +408,12 @@ describe('phase 2 complete messages', () => {
   );
 
   it.each([
+    ['balance_list.pays_amount', 'you', 'other', 'You pay', 'to Anna'],
+    ['balance_list.pays_amount', 'other', 'you', 'Kim pays', 'to you'],
+    ['balance_list.pays_amount', 'other', 'other', 'Kim pays', 'to Anna'],
+    ['balance_list.gets_amount', 'other', 'you', 'You get', 'from Kim'],
+    ['balance_list.gets_amount', 'other', 'other', 'Anna gets', 'from Kim'],
+    ['balance_list.gets_amount', 'you', 'other', 'Anna gets', 'from you'],
     ['settlement.overpay_hint', 'you', 'other', 'Anna will owe you', 'after this'],
     ['settlement.overpay_hint', 'other', 'you', 'You will owe Kim', 'after this'],
   ])(

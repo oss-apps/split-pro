@@ -552,7 +552,9 @@
   },
   "balance_list": {
     "pays": "{payerRole, select, you {You pay {amount} to {receiver}} other {{payer} pays {amount} to {receiverRole, select, you {you} other {{receiver}}}}}",
-    "gets": "{receiverRole, select, you {You get {amount} from {payer}} other {{receiver} gets {amount} from {payerRole, select, you {you} other {{payer}}}}}"
+    "gets": "{receiverRole, select, you {You get {amount} from {payer}} other {{receiver} gets {amount} from {payerRole, select, you {you} other {{payer}}}}}",
+    "pays_amount": "{payerRole, select, you {You pay <amount/> to {receiver}} other {{payer} pays <amount/> to {receiverRole, select, you {you} other {{receiver}}}}}",
+    "gets_amount": "{receiverRole, select, you {You get <amount/> from {payer}} other {{receiver} gets <amount/> from {payerRole, select, you {you} other {{payer}}}}}"
   },
   "expense_participant": {
     "gets": "{actor, select, you {<person/> get <amount/>} other {<person/> gets <amount/>}}",

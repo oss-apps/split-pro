@@ -291,6 +291,13 @@ let
       description = "How many days of transactions to fetch.";
     };
 
+    # --- REST API ---
+    API_KEYS_MAX_PER_USER = {
+      path = "api.maxKeysPerUser";
+      type = types.ints.positive;
+      description = "Maximum number of REST API keys that a user can create. SplitPro defaults to 10.";
+    };
+
     # --- Misc ---
     UPLOAD_MAX_FILE_SIZE_MB = {
       path = "uploads.maxFileSizeMb";

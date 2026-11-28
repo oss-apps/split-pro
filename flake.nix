@@ -35,7 +35,7 @@
       baseVersion = (lib.importJSON ./package.json).version;
       date = self.lastModifiedDate or "19700101";
       version = "${baseVersion}-unstable-${builtins.substring 0 4 date}-${builtins.substring 4 2 date}-${builtins.substring 6 2 date}";
-      pnpmDepsHash = "sha256-cGUS42ae6kamzLyukZuBPWq/qEsskqJnHN1dHl/jb6U=";
+      pnpmDepsHash = "sha256-QgIDb06iQvDNz/Znk9yH3W5tPwfu7X5w18Q60m+u4SM=";
     in
     {
       packages = forAllSystems (

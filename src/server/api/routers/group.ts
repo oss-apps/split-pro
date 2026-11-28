@@ -2,12 +2,9 @@ import { TRPCError } from '@trpc/server';
 import { nanoid } from 'nanoid';
 import { z } from 'zod';
 
-import {
-  NON_SPENDING_SPLIT_TYPES,
-  computeMemberTotals,
-  currenciesByUse,
-} from '~/lib/groupStatistics';
+import { computeMemberTotals, currenciesByUse } from '~/lib/groupStatistics';
 import { simplifyDebts } from '~/lib/simplify';
+import { NON_SPENDING_SPLIT_TYPES } from '~/lib/splitTypes';
 import {
   balanceProcedure,
   createTRPCRouter,
@@ -24,7 +21,12 @@ import {
   serializeDefaultSplit,
 } from '~/lib/defaultSplit';
 
-export const groupRouter = createTRPCRouter({
+/**
+ * Method record for `groupRouter`, exported so the public API router
+ * (`~/server/api/apiRouter`) can mount a curated subset of the same procedures
+ * without duplicating them.
+ */
+export const groupMethods = {
   create: protectedProcedure
     .input(z.object({ name: z.string().min(1) }))
     .mutation(async ({ ctx, input }) => {
@@ -548,6 +550,8 @@ export const groupRouter = createTRPCRouter({
 
       return group;
     }),
-});
+};
+
+export const groupRouter = createTRPCRouter(groupMethods);
 
 export type GroupRouter = typeof groupRouter;

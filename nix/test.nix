@@ -177,10 +177,10 @@ in
           # request must reach the app, which answers 401 or 403 without a session, instead of
           # being stopped by nginx with 413.
           local.succeed("head -c 2500000 /dev/urandom > /tmp/upload.bin")
-          code = local.succeed(via_nginx("/api/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/upload.bin")).strip()
+          code = local.succeed(via_nginx("/api/v1/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/upload.bin")).strip()
           assert code in ("401", "403"), f"upload under the nginx limit got {code}"
           local.succeed("head -c 4000000 /dev/urandom > /tmp/big.bin")
-          code = local.succeed(via_nginx("/api/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/big.bin")).strip()
+          code = local.succeed(via_nginx("/api/v1/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/big.bin")).strip()
           assert code == "413", f"upload over the nginx limit got {code}"
 
       with subtest("external database via environmentFiles DATABASE_URL, *File secrets"):

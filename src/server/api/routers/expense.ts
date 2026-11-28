@@ -6,7 +6,7 @@ import {
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
 import { beforeCursor, searchablePaginationInput, toPage } from '~/utils/pagination';
-import { expenseSearchWhere } from '~/server/api/services/expenseSearch';
+import { expenseSearchWhere } from '~/utils/expenseSearch';
 
 import { getUserBalances } from '~/server/api/services/balanceQuery';
 import {

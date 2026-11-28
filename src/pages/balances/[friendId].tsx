@@ -233,7 +233,6 @@ const FriendPage: NextPageWithUser = ({ user }) => {
               expenses={expenseItems}
               contactId={parsedFriendId}
               isLoading={expenses.isPending || expenses.isError}
-              isSearch={Boolean(search)}
               userId={user.id}
             />
             <InfiniteScroll

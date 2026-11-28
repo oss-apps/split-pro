@@ -2,6 +2,7 @@ import { Search, X } from 'lucide-react';
 import { useTranslation } from 'next-i18next';
 import React from 'react';
 
+import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 
 /**
@@ -26,14 +27,15 @@ export const SearchInput: React.FC<{
       className={className}
       rightIcon={
         value ? (
-          <button
+          <Button
             type="button"
-            className="flex items-center"
+            variant="ghost"
+            className="h-auto"
             onClick={() => onChange('')}
             aria-label={t('ui.clear_search')}
           >
             <X className="text-muted-foreground size-4" />
-          </button>
+          </Button>
         ) : (
           <Search className="text-muted-foreground size-4" />
         )

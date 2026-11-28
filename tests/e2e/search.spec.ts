@@ -1,6 +1,10 @@
+import { type Page } from '@playwright/test';
+
 import { createDatabaseGroup } from '~/tests/helpers/databaseFactories';
 
 import { createDatabaseExpense, expect, expenseInput, test } from './fixtures';
+
+const emptyStateImage = (page: Page) => page.getByRole('img', { name: 'No expenses' });
 
 (['activity', 'friend', 'group'] as const).forEach((list) => {
   test(`${list} history can be searched`, async ({ page, scenario, db }) => {
@@ -31,7 +35,10 @@ import { createDatabaseExpense, expect, expenseInput, test } from './fixtures';
     await expect(rows.first()).toContainText('Pizza night');
 
     await searchBox.fill('no such expense');
-    await expect(page.getByText('No expenses match your search')).toBeVisible();
+    // No matches reuses each list's regular empty state.
+    await expect(
+      'activity' === list ? page.getByText('No activities yet') : emptyStateImage(page),
+    ).toBeVisible();
     await expect(rows).toHaveCount(0);
 
     await page.getByRole('button', { name: 'Clear search' }).click();
@@ -61,7 +68,7 @@ test('a search with no matches keeps the controls in a one-member group', async 
   await expect(rows).toHaveCount(1);
 
   await page.getByPlaceholder('Search expenses').fill('no such expense');
-  await expect(page.getByText('No expenses match your search')).toBeVisible();
+  await expect(emptyStateImage(page)).toBeVisible();
   await page.getByRole('button', { name: 'Clear search' }).click();
   await expect(rows).toHaveCount(1);
 });

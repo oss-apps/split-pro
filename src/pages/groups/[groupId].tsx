@@ -593,7 +593,6 @@ const BalancePage: NextPageWithUser<{
                   expenses={expenseItems}
                   contactId={groupId}
                   isLoading={expensesQuery.isPending || expensesQuery.isError}
-                  isSearch={Boolean(search)}
                   isGroup
                 />
                 <InfiniteScroll

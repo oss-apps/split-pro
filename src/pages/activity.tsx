@@ -96,9 +96,7 @@ const ActivityPage: NextPageWithUser = ({ user }) => {
             <SearchInput value={searchValue} onChange={setSearchValue} />
           ) : null}
           {!expensesQuery.isError && !expensesQuery.isPending && !expenseItems.length ? (
-            <div className={`${search ? 'mt-[20vh]' : 'mt-[30vh]'} text-center text-gray-400`}>
-              {t(search ? 'ui.no_search_results' : 'ui.no_activity')}
-            </div>
+            <div className="mt-[30vh] text-center text-gray-400">{t('ui.no_activity')}</div>
           ) : null}
           {expenseItems.map((e) => {
             const { toUIString } = getCurrencyHelpers({

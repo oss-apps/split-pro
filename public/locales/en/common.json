@@ -394,7 +394,8 @@
       "balances": "Balances",
       "expenses": "Expenses"
     },
-    "title": "Group outstanding balances"
+    "title": "Group outstanding balances",
+    "share_invite_link": "Share invite link"
   },
   "invite_message": {
     "in_splitpro": "in Splitpro",

@@ -32,7 +32,7 @@ export const SearchInput: React.FC<{
           <Button
             type="button"
             variant="ghost"
-            className="h-auto"
+            className="h-auto p-0"
             onClick={() => onChange('')}
             aria-label={t('ui.clear_search')}
           >

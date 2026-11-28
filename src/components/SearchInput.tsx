@@ -4,6 +4,7 @@ import React from 'react';
 
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
+import { cn } from '~/lib/utils';
 
 /**
  * Search box with a clear button, meant to be paired with the `useSearch` hook.
@@ -24,7 +25,8 @@ export const SearchInput: React.FC<{
       value={value}
       onChange={(ev) => onChange(ev.target.value)}
       placeholder={placeholder ?? t('ui.search_expenses_placeholder')}
-      className={className}
+      // Keeps long text and the caret clear of the icon/button on the right.
+      className={cn('pr-10', className)}
       rightIcon={
         value ? (
           <Button

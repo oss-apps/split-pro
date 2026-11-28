@@ -1,4 +1,3 @@
-import { keepPreviousData } from '@tanstack/react-query';
 import { ChevronLeftIcon, Pencil } from 'lucide-react';
 import Head from 'next/head';
 import Link from 'next/link';
@@ -22,7 +21,7 @@ import { type NextPageWithUser } from '~/types';
 import { api } from '~/utils/api';
 import { customServerSideTranslations } from '~/utils/i18n/server';
 import { type GetServerSideProps } from 'next';
-import { useSearch } from '~/hooks/useSearch';
+import { keepPreviousSearchData, useSearch } from '~/hooks/useSearch';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { CumulatedBalances } from '~/components/Expense/CumulatedBalances';
 import { deserializeDefaultSplit } from '~/lib/defaultSplit';
@@ -45,7 +44,7 @@ const FriendPage: NextPageWithUser = ({ user }) => {
     {
       getNextPageParam: nextPageParam,
       enabled: Boolean(parsedFriendId),
-      placeholderData: keepPreviousData,
+      placeholderData: keepPreviousSearchData({ friendId: parsedFriendId }),
     },
   );
   const expenseItems = flattenPages(expenses.data);

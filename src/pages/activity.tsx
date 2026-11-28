@@ -1,11 +1,10 @@
 import { SplitType } from '@prisma/client';
-import { keepPreviousData } from '@tanstack/react-query';
 import { type User } from 'next-auth';
 import Head from 'next/head';
 import Link from 'next/link';
 import { InfiniteScroll } from '~/components/InfiniteScroll';
 import { SearchInput } from '~/components/SearchInput';
-import { useSearch } from '~/hooks/useSearch';
+import { keepPreviousSearchData, useSearch } from '~/hooks/useSearch';
 import { flattenPages, nextPageParam } from '~/utils/pagination';
 import MainLayout from '~/components/Layout/MainLayout';
 import { EntityAvatar } from '~/components/ui/avatar';
@@ -65,7 +64,7 @@ const ActivityPage: NextPageWithUser = ({ user }) => {
   const { value: searchValue, setValue: setSearchValue, search } = useSearch();
   const expensesQuery = api.expense.getAllExpenses.useInfiniteQuery(
     { search },
-    { getNextPageParam: nextPageParam, placeholderData: keepPreviousData },
+    { getNextPageParam: nextPageParam, placeholderData: keepPreviousSearchData({}) },
   );
   const expenseItems = flattenPages(expensesQuery.data);
 

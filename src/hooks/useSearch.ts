@@ -20,3 +20,27 @@ export const useSearch = (delay = 300) => {
 
   return { value, setValue, search };
 };
+
+/**
+ * `placeholderData` for a searchable list: keeps the previous results on screen while a new
+ * search loads, but only for the same list. When any other input changes (e.g. navigating to
+ * another group), the previous rows are dropped so they never show under the wrong header.
+ * @param input The query input without `search`, e.g. `{ groupId }`.
+ */
+export const keepPreviousSearchData =
+  (input: Record<string, unknown>) =>
+  <TData>(previousData: TData | undefined, previousQuery?: { queryKey: readonly unknown[] }) => {
+    // Infinite query keys from tRPC look like [path, { input, type }].
+    const keyParams: unknown = previousQuery?.queryKey[1];
+    const previousInput: unknown =
+      isRecord(keyParams) && isRecord(keyParams.input) ? keyParams.input : undefined;
+    const sameList =
+      isRecord(previousInput) &&
+      Object.keys({ ...input, ...previousInput }).every(
+        (key) => 'search' === key || previousInput[key] === input[key],
+      );
+    return sameList ? previousData : undefined;
+  };
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  'object' === typeof value && null !== value;

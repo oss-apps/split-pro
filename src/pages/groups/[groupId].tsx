@@ -1,4 +1,3 @@
-import { keepPreviousData } from '@tanstack/react-query';
 import { clsx } from 'clsx';
 import {
   Archive,
@@ -39,7 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { UpdateName } from '~/components/Account/UpdateDetails';
 import { CurrencyPicker } from '~/components/AddExpense/CurrencyPicker';
 import { env } from '~/env';
-import { useSearch } from '~/hooks/useSearch';
+import { keepPreviousSearchData, useSearch } from '~/hooks/useSearch';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { deserializeDefaultSplit } from '~/lib/defaultSplit';
 import { isCurrencyCode, parseCurrencyCode } from '~/lib/currency';
@@ -75,7 +74,7 @@ const BalancePage: NextPageWithUser<{
     {
       getNextPageParam: nextPageParam,
       enabled: router.isReady && Boolean(groupId),
-      placeholderData: keepPreviousData,
+      placeholderData: keepPreviousSearchData({ groupId }),
     },
   );
   const expenseItems = flattenPages(expensesQuery.data);

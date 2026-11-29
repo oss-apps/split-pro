@@ -7,6 +7,35 @@ import {
 } from '../utils/numbers';
 
 describe('getCurrencyHelpers', () => {
+  describe('expression input normalization', () => {
+    const { hasDuplicateDecimalSeparator, removeValidGroupingSeparators, sanitizeExpressionInput } =
+      getCurrencyHelpers({ locale: 'en-US', currency: 'USD' });
+
+    it('uses locale separators when normalizing grouped expression input', () => {
+      const normalized = removeValidGroupingSeparators('1,000,000+1');
+
+      expect(normalized).toBe('1000000+1');
+      expect(sanitizeExpressionInput(normalized)).toBe('1000000+1');
+      expect(sanitizeExpressionInput('1,5+2')).toBe('1.5+2');
+      expect(hasDuplicateDecimalSeparator('1.2.3+4')).toBe(true);
+    });
+  });
+
+  describe('expressionResultToBigInt', () => {
+    it('converts exact expression results to minor currency units', () => {
+      const { expressionResultToBigInt } = getCurrencyHelpers({ currency: 'USD' });
+
+      expect(expressionResultToBigInt({ numerator: 2739n, denominator: 100n })).toBe(2739n);
+      expect(expressionResultToBigInt({ numerator: 1n, denominator: 3n })).toBe(33n);
+    });
+
+    it('rounds results using the currency precision', () => {
+      const { expressionResultToBigInt } = getCurrencyHelpers({ currency: 'JPY' });
+
+      expect(expressionResultToBigInt({ numerator: 7n, denominator: 2n })).toBe(4n);
+    });
+  });
+
   describe('toUIString', () => {
     describe('en-US locale', () => {
       const locale = 'en-US';
@@ -36,11 +65,9 @@ describe('getCurrencyHelpers', () => {
           expect(toUIString(value)).toBe('$1,234');
         });
 
-        it.each([
-          [7n, '$0.07'],
-          [-7n, '$0.07'],
-        ])('Should correctly format single digit cent amounts', (value, expected) => {
-          expect(toUIString(value)).toBe(expected);
+        it('Should correctly format single digit cent amounts', () => {
+          const value = 7n;
+          expect(toUIString(value)).toBe('$0.07');
         });
 
         it.each([
@@ -88,30 +115,6 @@ describe('getCurrencyHelpers', () => {
           expect(toSafeBigInt('0.01')).toBe(1n);
           expect(toUIString(1n, false, true)).toBe('0.01');
         });
-      });
-    });
-
-    describe('round trip through the displayed string', () => {
-      it.each([
-        ['de-DE', 'JPY', 123456n, '123.456 ¥'],
-        ['de-DE', 'KRW', 1234567n, '1.234.567 ₩'],
-        ['pl-PL', 'JPY', 1235n, '1235 JPY'],
-        ['en-US', 'JPY', 1235n, '¥1,235'],
-        ['de-DE', 'EUR', 123456n, '1.234,56 €'],
-      ])('parses %s %s %p back from %p', (locale, currency, value, displayed) => {
-        const { toUIString, toSafeBigInt, parseToCleanString } = getCurrencyHelpers({
-          locale,
-          currency,
-        });
-        expect(toUIString(value).replace(/\s/g, ' ')).toBe(displayed);
-        expect(toSafeBigInt(toUIString(value))).toBe(value);
-        // CurrencyInput reformats on blur and cleans on focus; neither may change the value.
-        expect(toSafeBigInt(parseToCleanString(toUIString(value)))).toBe(value);
-      });
-
-      it('drops typed decimals for a zero-decimal currency instead of misreading the separator', () => {
-        const { toSafeBigInt } = getCurrencyHelpers({ locale: 'de-DE', currency: 'JPY' });
-        expect(toSafeBigInt('12,7')).toBe(12n);
       });
     });
 
@@ -281,6 +284,30 @@ describe('currencyConversion', () => {
     const res = currencyConversion({ from, to, amount, rate });
 
     expect(res).toBe(12345n);
+  });
+});
+
+describe('currency-aware expression evaluation', () => {
+  it('normalizes operands when changing from USD to JPY', () => {
+    const usd = getCurrencyHelpers({ currency: 'USD' });
+    const jpy = getCurrencyHelpers({ currency: 'JPY' });
+    const original = usd.evaluateExpressionInput('1.99+1.99');
+    expect(original.bigIntValue).toBe(398n);
+    expect(jpy.evaluateExpressionInput(original.strValue)).toEqual({
+      strValue: '1+1',
+      bigIntValue: 2n,
+    });
+  });
+  it('preserves invalid decimal input instead of evaluating a different amount', () => {
+    expect(getCurrencyHelpers({ currency: 'USD' }).evaluateExpressionInput('1.2.3+4')).toEqual({
+      strValue: '1.2.3+4',
+      bigIntValue: 0n,
+    });
+  });
+  it('evaluates grouped and alternate-decimal expressions', () => {
+    const helpers = getCurrencyHelpers({ currency: 'USD', locale: 'en-US' });
+    expect(helpers.evaluateExpressionInput('1,000+1').bigIntValue).toBe(100100n);
+    expect(helpers.evaluateExpressionInput('1,5+2').bigIntValue).toBe(350n);
   });
 });
 

@@ -1,4 +1,12 @@
 import { CURRENCIES, type CurrencyCode, isCurrencyCode } from '~/lib/currency';
+import {
+  type ExpressionResult,
+  MAX_EXPRESSION_LENGTH,
+  hasDuplicateDecimalSeparator,
+  removeValidGroupingSeparators,
+  safeEvaluateExpression,
+  sanitizeExpressionInput,
+} from '~/utils/expression';
 
 export const getCurrencyHelpers = ({
   locale = 'en-US',
@@ -40,6 +48,9 @@ export const getCurrencyHelpers = ({
 
     return parseToBigIntBeforeSubmit(stringNumber);
   };
+
+  const expressionResultToBigInt = ({ numerator, denominator }: ExpressionResult): bigint =>
+    BigMath.roundDiv(numerator * decimalMultiplierN, denominator);
 
   /* Parse sanitized string to number before submit */
   const parseToBigIntBeforeSubmit = (stringNumber: string | number | bigint): bigint => {
@@ -237,13 +248,53 @@ export const getCurrencyHelpers = ({
     return format(cleanString, { signed, hideSymbol });
   };
 
+  const evaluateExpressionInput = (input: string) => {
+    const normalized = removeValidGroupingSeparators(input, decimalSeparator, thousandSeparator);
+    if (
+      MAX_EXPRESSION_LENGTH < input.length ||
+      hasDuplicateDecimalSeparator(
+        normalized,
+        decimalSeparator,
+        alternativeDecimalSeparator,
+        thousandSeparator,
+      )
+    ) {
+      return { strValue: input, bigIntValue: 0n };
+    }
+    const strValue = sanitizeExpressionInput(
+      normalized,
+      decimalDigits,
+      decimalSeparator,
+      alternativeDecimalSeparator,
+    );
+    const evaluated = safeEvaluateExpression(strValue);
+    return { strValue, bigIntValue: null === evaluated ? 0n : expressionResultToBigInt(evaluated) };
+  };
+
   return {
+    decimalDigits,
+    decimalSeparator,
+    alternativeDecimalSeparator,
+    thousandSeparator,
     parseToCleanString,
     toUIString,
     format,
     formatter,
     sanitizeInput,
     toSafeBigInt,
+    expressionResultToBigInt,
+    evaluateExpressionInput,
+    hasDuplicateDecimalSeparator: (input: string) =>
+      hasDuplicateDecimalSeparator(
+        input,
+        decimalSeparator,
+        alternativeDecimalSeparator,
+        thousandSeparator,
+      ),
+    removeValidGroupingSeparators: (input: string) =>
+      removeValidGroupingSeparators(input, decimalSeparator, thousandSeparator),
+    sanitizeExpressionInput: (input: string) =>
+      sanitizeExpressionInput(input, decimalDigits, decimalSeparator, alternativeDecimalSeparator),
   };
 };
 

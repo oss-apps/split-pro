@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   # In nixpkgs, nix-update bumps it.
   # TODO(nixpkgs): fill in the real src and pnpm hashes for the first release that includes nix/.
   # The flake replaces src, version and pnpmDeps with this checkout.
-  version = "2.1.6";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "oss-apps";

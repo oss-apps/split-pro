@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Dodawaj wydatki szybciej dzięki integracji z GoCardless lub API transakcji bankowych Plaid",
-      "title": "Połączenie z bankiem"
-    },
     "currency_conversion": {
       "description": "Szybko przeliczaj różne waluty, korzystając z aktualnych lub historycznych kursów wymiany",
       "title": "Przeliczanie walut"
+    },
+    "recurring_transactions": {
+      "description": "Stwórz wydatki cykliczne dla wydatków takich jak czynsz, subskrypcje lub inne stałe wydatki",
+      "title": "Wydatki cykliczne"
     },
     "debt_simplification": {
       "description": "Automatycznie uprość długi grupowe, aby zmniejszyć liczbę transakcji potrzebnych między znajomymi",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Dostępne w wielu językach, aby dzielenie wydatków było dostępne na całym świecie",
       "title": "Internacjonalizacja"
+    },
+    "bank_connection": {
+      "title": "Połączenie z bankiem",
+      "description": "Dodawaj wydatki szybciej dzięki integracji z GoCardless lub API transakcji bankowych Plaid"
     },
     "import_splitwise": {
       "description": "Nie musisz ręcznie migrować danych. Możesz importować użytkowników i grupy ze splitwise",
@@ -40,10 +44,6 @@
       "description": "Kochasz aplikacje mobilne? Mamy cię na oku. Zainstaluj jako PWA i nawet tego nie zauważysz!",
       "title": "Wsparcie PWA"
     },
-    "recurring_transactions": {
-      "description": "Stwórz wydatki cykliczne dla wydatków takich jak czynsz, subskrypcje lub inne stałe wydatki",
-      "title": "Wydatki cykliczne"
-    },
     "title": "Funkcje",
     "unequal_split": {
       "description": "Zaawansowane opcje podziału. Według udziałów, procentów lub dokładnych kwot.",
@@ -60,11 +60,9 @@
   "hero": {
     "add_expense_button": "Dodaj Wydatek",
     "star_github_button": "Zostaw gwiazdkę",
-    "subtitle_link": "open source",
-    "subtitle_part1": "Otwarta",
-    "subtitle_part2": "alternatywa dla SplitWise",
-    "title_highlight": "za darmo",
-    "title_part1": "Dziel wydatki ze znajomymi"
+    "image_alt": "Podgląd aplikacji SplitPro",
+    "title_rich": "Dziel wydatki ze znajomymi <highlight>za darmo</highlight>.",
+    "subtitle_rich": "<sourceLink>Otwartoźródłowa</sourceLink> alternatywa dla SplitWise."
   },
   "meta": {
     "description": "SplitPro: Dziel wydatki ze znajomymi za darmo",

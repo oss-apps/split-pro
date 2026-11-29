@@ -12,7 +12,7 @@ const loadCommon = (locale: string) =>
   ) as Record<string, unknown>;
 
 /** Builds i18next the way next-i18next does: every top-level config key except `i18n` is passed through. */
-const createTranslator = async (lng: string) => {
+const createTranslator = async (lng: string, common: Record<string, unknown> = loadCommon(lng)) => {
   const { i18n: _i18n, ...options } = config;
   const instance = createInstance();
   config.onPreInitI18next!(instance);
@@ -21,17 +21,18 @@ const createTranslator = async (lng: string) => {
     lng,
     ns: ['common'],
     defaultNS: 'common',
-    resources: { [lng]: { common: loadCommon(lng) }, en: { common: loadCommon('en') } },
+    resources: { [lng]: { common }, en: { common: loadCommon('en') } },
   });
   return instance;
 };
 
 describe('untranslated strings', () => {
   it('falls back to English when Weblate stores an untranslated string as ""', async () => {
-    // The es-MX catalog keeps actions.next as an empty string.
-    expect(loadCommon('es-MX')).toHaveProperty(['actions', 'next'], '');
-
-    const instance = await createTranslator('es-MX');
+    // Use a fixture so the test does not depend on which strings Weblate has translated.
+    const instance = await createTranslator('es-MX', {
+      ...loadCommon('es-MX'),
+      actions: { next: '' },
+    });
     expect(instance.t('actions.next')).toBe('Next');
   });
 

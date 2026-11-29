@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Tambahkan pengeluaran lebih cepat dengan integrasi ke API transaksi akun bank GoCardless atau Plaid",
-      "title": "Koneksi bank"
-    },
     "currency_conversion": {
       "description": "Konversikan berbagai mata uang secara cepat menggunakan nilai tukar terkini atau historis",
       "title": "Konversi Mata Uang"
+    },
+    "recurring_transactions": {
+      "description": "Atur pengeluaran berulang otomatis untuk sewa, langganan, atau biaya bersama rutin lainnya",
+      "title": "Transaksi Berulang"
     },
     "debt_simplification": {
       "description": "Penyederhanaan utang kelompok secara otomatis untuk mengurangi jumlah transaksi yang diperlukan antar teman",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Tersedia dalam berbagai bahasa untuk memudahkan pembagian pengeluaran di seluruh dunia",
       "title": "Internasionalisasi"
+    },
+    "bank_connection": {
+      "title": "Koneksi bank",
+      "description": "Tambahkan pengeluaran lebih cepat dengan integrasi ke API transaksi akun bank GoCardless atau Plaid"
     },
     "import_splitwise": {
       "description": "Tidak perlu memindahkan saldo secara manual. Anda dapat mengimpor pengguna dan kelompok dari Splitwise",
@@ -40,10 +44,6 @@
       "description": "Suka aplikasi seluler? Kami siap membantu Anda. Pasang sebagai PWA dan Anda bahkan tidak akan menyadarinya!",
       "title": "Dukungan PWA"
     },
-    "recurring_transactions": {
-      "description": "Atur pengeluaran berulang otomatis untuk sewa, langganan, atau biaya bersama rutin lainnya",
-      "title": "Transaksi Berulang"
-    },
     "title": "Fitur",
     "unequal_split": {
       "description": "Opsi pembagian tingkat lanjut. Berdasarkan bagian, persentase, atau jumlah pasti.",
@@ -60,11 +60,9 @@
   "hero": {
     "add_expense_button": "Tambah Pengeluaran",
     "star_github_button": "Beri kami star di GitHub",
-    "subtitle_link": "sumber terbuka",
-    "subtitle_part1": "Sebuah",
-    "subtitle_part2": "alternatif untuk Splitwise",
-    "title_highlight": "gratis",
-    "title_part1": "Bagi Pengeluaran dengan teman-teman Anda secara"
+    "image_alt": "Pratinjau aplikasi SplitPro",
+    "title_rich": "Bagi pengeluaran dengan teman-teman Anda secara <highlight>gratis</highlight>.",
+    "subtitle_rich": "Sebuah alternatif <sourceLink>sumber terbuka</sourceLink> untuk Splitwise."
   },
   "meta": {
     "description": "SplitPro: Bagi Pengeluaran dengan teman-teman Anda secara gratis",

@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Přidávejte výdaje rychleji díky integraci s API GoCardless nebo Plaid pro transakce na bankovním účtu",
-      "title": "Propojení s Bankou"
-    },
     "currency_conversion": {
       "description": "Rychlý převod mezi měnami pomocí současných nebo historických směnných kurzů",
       "title": "Převod Měny"
+    },
+    "recurring_transactions": {
+      "description": "Nastavit automatické opakující se výdaje za nájem, předplatné nebo jakékoliv jiné pravidelné sdílené náklady",
+      "title": "Opakující se Transakce"
     },
     "debt_simplification": {
       "description": "Automaticky zjednodušte skupinové dluhy, abyste snížili počet potřebných transakcí mezi přáteli",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Dostupné ve více jazycích, aby bylo dělení výdajů dostupné po celém světě",
       "title": "Internacionalizace"
+    },
+    "bank_connection": {
+      "title": "Propojení s Bankou",
+      "description": "Přidávejte výdaje rychleji díky integraci s API GoCardless nebo Plaid pro transakce na bankovním účtu"
     },
     "import_splitwise": {
       "description": "Nemusíte migrovat zůstatky manuálně. Můžete importovat uživatele a skupiny ze splitwise",
@@ -40,10 +44,6 @@
       "description": "Milujete mobilní aplikace? Tak to jste u nás správně. Nainstalujte si SplitPro jako PWA a nepoznáte rozdíl!",
       "title": "Podpora PWA"
     },
-    "recurring_transactions": {
-      "description": "Nastavit automatické opakující se výdaje za nájem, předplatné nebo jakékoliv jiné pravidelné sdílené náklady",
-      "title": "Opakující se Transakce"
-    },
     "title": "Vlastnosti",
     "unequal_split": {
       "description": "Pokročilé možnosti dělení. Podle podílů, procent nebo přesných částek.",
@@ -60,10 +60,9 @@
   "hero": {
     "add_expense_button": "Přidat výdaj",
     "star_github_button": "Dejte nám hvězdu na githubu",
-    "subtitle_link": "open source",
-    "subtitle_part2": "alternative ke SplitWise",
-    "title_highlight": "zdarma",
-    "title_part1": "Rozdělte si výdaje s přáteli"
+    "image_alt": "Náhled aplikace SplitPro",
+    "title_rich": "Rozdělte si výdaje s přáteli <highlight>zdarma</highlight>.",
+    "subtitle_rich": "<sourceLink>Open source</sourceLink> alternativa ke SplitWise."
   },
   "meta": {
     "description": "SplitPro: Rozdělte si zdarma výdaje s přáteli",

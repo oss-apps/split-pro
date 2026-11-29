@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Gyorsabban hozzáadhatsz költségeket a GoCardless vagy a Plaid bankszámla-tranzakciók API-jához való integrációval",
-      "title": "Banki kapcsolat"
-    },
     "currency_conversion": {
       "description": "Gyorsan válthatsz különböző pénznemek között naprakész vagy korábbi árfolyamok segítségével",
       "title": "Pénznem átváltása"
+    },
+    "recurring_transactions": {
+      "description": "Állíts be automatikus ismétlődő költségeket bérleti díjra, előfizetésekre vagy bármilyen rendszeres megosztott költségre",
+      "title": "Ismétlődő tranzakciók"
     },
     "debt_simplification": {
       "description": "Csoport adósságainak automatikus egyszerűsítése a barátok közötti tranzakciók számának csökkentése érdekében",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Több nyelven is elérhető, így a költségmegosztás világszerte elérhető",
       "title": "Nemzetközivé válás"
+    },
+    "bank_connection": {
+      "title": "Banki kapcsolat",
+      "description": "Gyorsabban hozzáadhatsz költségeket a GoCardless vagy a Plaid bankszámla-tranzakciók API-jához való integrációval"
     },
     "import_splitwise": {
       "description": "Nem kell manuálisan migrálni az egyenlegeket. Importálhatsz felhasználókat és csoportokat a Splitwise-ból",
@@ -40,10 +44,6 @@
       "description": "Imádod a mobilalkalmazásokat? Mi segítünk. Telepítsd PWA-ként, és észre sem veszed!",
       "title": "PWA támogatás"
     },
-    "recurring_transactions": {
-      "description": "Állíts be automatikus ismétlődő költségeket bérleti díjra, előfizetésekre vagy bármilyen rendszeres megosztott költségre",
-      "title": "Ismétlődő tranzakciók"
-    },
     "title": "Jellemzők",
     "unequal_split": {
       "description": "Speciális megosztási lehetőségek. Részesedések, százalékos arány vagy pontos összegek szerint.",
@@ -59,18 +59,10 @@
   },
   "hero": {
     "add_expense_button": "Költség hozzáadása",
-    "image_alt": "SplitPro alkalmazás-előnézet",
     "star_github_button": "Adj csillagot a GitHubon",
-    "subtitle": "Egy nyílt forráskódú alternatíva a Splitwise helyett.",
-    "subtitle_link": "nyílt forráskódú",
-    "subtitle_part1": "Egy",
-    "subtitle_part2": "Splitwise alternatíva",
-    "subtitle_rich": "A SplitWise <sourceLink>nyílt forráskódú</sourceLink> alternatívája.",
-    "title_after_highlight": ".",
-    "title_before_highlight": "Oszd meg a kiadásaidat a barátaiddal",
-    "title_highlight": "ingyenes",
-    "title_part1": "Oszd meg költségeidet a barátaiddal",
-    "title_rich": "Oszd meg a költségeket a barátaiddal <highlight>ingyen</highlight>."
+    "image_alt": "SplitPro alkalmazás-előnézet",
+    "title_rich": "Oszd meg a költségeket a barátaiddal <highlight>ingyen</highlight>.",
+    "subtitle_rich": "A SplitWise <sourceLink>nyílt forráskódú</sourceLink> alternatívája."
   },
   "meta": {
     "description": "SplitPro: Oszd meg költségeidet a barátaiddal ingyen",

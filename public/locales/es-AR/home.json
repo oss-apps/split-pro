@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Sumá gastos más rápido con una integración al API de transacciones bancarias de GoCardless o Plaid",
-      "title": "Conectar Banco"
-    },
     "currency_conversion": {
       "description": "Convertí rápidamente entre distintas monedas usando cotizaciones actuales o históricas",
       "title": "Conversión de moneda"
+    },
+    "recurring_transactions": {
+      "description": "Configurá gastos recurrentes automáticos para el alquiler, suscripciones o cualquier otro costo compartido regular",
+      "title": "Transacciones Recurrentes"
     },
     "debt_simplification": {
       "description": "Simplifica automáticamente las deudas del grupo para reducir el número de transacciones necesarias entre amigos",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Disponible en múltiples idiomas para hacer que la división de gastos sea accesible en todo el mundo",
       "title": "Internacionalización"
+    },
+    "bank_connection": {
+      "title": "Conectar Banco",
+      "description": "Sumá gastos más rápido con una integración al API de transacciones bancarias de GoCardless o Plaid"
     },
     "import_splitwise": {
       "description": "No tenés que migrar saldos manualmente. Podés importar usuarios y grupos desde Splitwise",
@@ -40,10 +44,6 @@
       "description": "¿Te encantan las aplicaciones móviles? Te tenemos cubierto. ¡Instalala como una PWA y ni siquiera lo notarás!",
       "title": "Soporte PWA"
     },
-    "recurring_transactions": {
-      "description": "Configurá gastos recurrentes automáticos para el alquiler, suscripciones o cualquier otro costo compartido regular",
-      "title": "Transacciones Recurrentes"
-    },
     "title": "Características",
     "unequal_split": {
       "description": "Opciones avanzadas de división. Por cuotas, porcentaje o cantidades exactas.",
@@ -60,11 +60,9 @@
   "hero": {
     "add_expense_button": "Agregar Gasto",
     "star_github_button": "Danos una estrella en GitHub",
-    "subtitle_link": "código abierto",
-    "subtitle_part1": "Una alternativa de",
-    "subtitle_part2": "a SplitWise",
-    "title_highlight": "gratis",
-    "title_part1": "Dividí gastos con tus amigos"
+    "image_alt": "Vista previa de la app SplitPro",
+    "title_rich": "Dividí gastos con tus amigos <highlight>gratis</highlight>.",
+    "subtitle_rich": "Una alternativa de <sourceLink>código abierto</sourceLink> a SplitWise."
   },
   "meta": {
     "description": "SplitPro: Dividí gastos con tus amigos gratis",

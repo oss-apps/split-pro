@@ -16,6 +16,7 @@ import { useRouter } from 'next/router';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { InfiniteScroll } from '~/components/InfiniteScroll';
+import { SearchInput } from '~/components/SearchInput';
 import { flattenPages, nextPageParam } from '~/utils/pagination';
 import { BalanceList } from '~/components/Expense/BalanceList';
 import { ExpenseList } from '~/components/Expense/ExpenseList';
@@ -37,6 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { UpdateName } from '~/components/Account/UpdateDetails';
 import { CurrencyPicker } from '~/components/AddExpense/CurrencyPicker';
 import { env } from '~/env';
+import { keepPreviousSearchData, useSearch } from '~/hooks/useSearch';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { deserializeDefaultSplit } from '~/lib/defaultSplit';
 import { isCurrencyCode, parseCurrencyCode } from '~/lib/currency';
@@ -66,9 +68,14 @@ const BalancePage: NextPageWithUser<{
     { groupId },
     { enabled: router.isReady && Boolean(groupId) },
   );
+  const { value: searchValue, setValue: setSearchValue, search, isSearchPending } = useSearch();
   const expensesQuery = api.expense.getGroupExpenses.useInfiniteQuery(
-    { groupId },
-    { getNextPageParam: nextPageParam, enabled: router.isReady && Boolean(groupId) },
+    { groupId, search },
+    {
+      getNextPageParam: nextPageParam,
+      enabled: router.isReady && Boolean(groupId),
+      placeholderData: keepPreviousSearchData({ groupId }),
+    },
   );
   const expenseItems = flattenPages(expensesQuery.data);
   const deleteGroupMutation = api.group.delete.useMutation();
@@ -513,6 +520,9 @@ const BalancePage: NextPageWithUser<{
         loading={groupDetailQuery.isPending}
       >
         {1 === groupDetailQuery.data?.groupUsers.length &&
+        !searchValue &&
+        !isSearchPending &&
+        !expensesQuery.isFetching &&
         !expensesQuery.isError &&
         !expenseItems.length ? (
           <div className="h-[85vh]">
@@ -576,6 +586,15 @@ const BalancePage: NextPageWithUser<{
                 <TabsTrigger value="balances">{t('group_details.tabs.balances')}</TabsTrigger>
               </TabsList>
               <TabsContent value="expenses">
+                <SearchInput
+                  isLoading={
+                    isSearchPending ||
+                    (expensesQuery.isFetching && !expensesQuery.isFetchingNextPage)
+                  }
+                  value={searchValue}
+                  onChange={setSearchValue}
+                  className="mb-2"
+                />
                 <ExpenseList
                   userId={user.id}
                   expenses={expenseItems}

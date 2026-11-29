@@ -626,9 +626,13 @@ in
             --  * UPDATE on cron.job.schedule, because a migration rewrites that column.
             --  * REFERENCES on cron.job(jobid), because "ExpenseRecurrence"."jobId" has a foreign
             --    key to it.
+            --  * Membership in pg_read_all_settings, because pg_cron lets only superusers read
+            --    cron.timezone. A migration, the recurrence function and the expense router read
+            --    it to work out calendar dates.
             GRANT USAGE ON SCHEMA cron TO :"role";
             GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO :"role";
             GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO :"role";
+            GRANT pg_read_all_settings TO :"role";
           EOF
         '';
       };

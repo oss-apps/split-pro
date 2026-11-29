@@ -126,12 +126,15 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 GRANT USAGE ON SCHEMA cron TO splitpro;
 GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO splitpro;
 GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO splitpro;
+GRANT pg_read_all_settings TO splitpro;
 ```
 
 pg_cron already lets every role read `cron.job` and `cron.job_run_details`. The app also changes
 schedules with `cron.alter_job`. pg_cron revokes that function from public, but the function
-still only changes jobs that belong to the caller. Finally, the app's migrations rewrite
-`cron.job.schedule` and add a foreign key to `cron.job(jobid)`.
+still only changes jobs that belong to the caller. The app's migrations rewrite
+`cron.job.schedule` and add a foreign key to `cron.job(jobid)`. Finally, the app reads
+`cron.timezone` to work out calendar dates, and pg_cron lets only superusers and members of
+`pg_read_all_settings` read it.
 
 If that server is this machine's `services.postgresql`, but this module doesn't create the
 database, set `database.configurePgCron = true` and the module does this setup for you. Also set

@@ -72,6 +72,7 @@ in
           GRANT USAGE ON SCHEMA cron TO splitpro;
           GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO splitpro;
           GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO splitpro;
+          GRANT pg_read_all_settings TO splitpro;
         EOF
       '';
     };
@@ -136,6 +137,10 @@ in
           machine.wait_until_succeeds("curl -sf http://127.0.0.1:3000/api/readyz", timeout=180)
 
       def assert_cron_runs(machine, psql):
+          # pg_cron lets only superusers and members of pg_read_all_settings read cron.timezone.
+          # The app reads it in a migration, the recurrence function and the expense router. On a
+          # fresh database the migration has no rows to evaluate, so check the permission directly.
+          machine.succeed(psql + " -tAc \"SELECT current_setting('cron.timezone')\"")
           # Schedule a harmless job as the application role and wait until pg_cron has run it.
           machine.succeed(psql + " -c \"SELECT cron.schedule('vm-test', '1 seconds', 'SELECT 1')\"")
           machine.wait_until_succeeds(

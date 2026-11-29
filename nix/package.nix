@@ -46,6 +46,9 @@ stdenv.mkDerivation (finalAttrs: {
     openssl
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   env = {
     # Validating the environment at build time would need runtime secrets. The service validates
     # it at startup instead.

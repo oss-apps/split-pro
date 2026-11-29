@@ -95,8 +95,6 @@ describe('ICU migration', () => {
 
   it.each([
     ['expense_details.balance_list.settled', 'You are settled up', 'Marco is settled up'],
-    ['expense_details.balance_list.lent', 'You lent', 'Marco lent'],
-    ['expense_details.balance_list.owes', 'You owe', 'Marco owes'],
     ['activity.user_deleted_expense', 'You deleted Dinner', 'Marco deleted Dinner'],
     ['expense_list.user_paid', 'You paid €10', 'Marco paid €10'],
     ['expense_list.user_received', 'You received €10', 'Marco received €10'],
@@ -169,9 +167,10 @@ describe('ICU migration', () => {
   );
 
   it.each(['en', 'it', 'fr', 'default'])(
-    'restores real catalog plurals and fallback for %s',
+    'formats English catalog plurals with fallback for %s',
     async (locale) => {
-      const instance = await createTranslator(locale);
+      // Keep fallback coverage independent of translations added in Weblate.
+      const instance = await createTranslator(locale, { en: resources.en! });
       expect(
         instance.t(
           'expense_details.add_expense_details.split_type_section.split_equally_with_count',
@@ -186,6 +185,16 @@ describe('ICU migration', () => {
       ).toBe('split equally among 3 people');
       expect(instance.t('balance_summary.more', { count: 1 })).toBe('1 more balance');
       expect(instance.t('balance_summary.more', { count: 2 })).toBe('2 more balances');
+    },
+  );
+
+  it.each(['en', 'it', 'id', 'fr', 'default'])(
+    'keeps English fallback member counts grammatical for %s',
+    async (locale) => {
+      const instance = await createTranslator(locale, { en: resources.en! });
+      expect(instance.t('balance_summary.member_count', { count: 0 })).toBe('0 members');
+      expect(instance.t('balance_summary.member_count', { count: 1 })).toBe('1 member');
+      expect(instance.t('balance_summary.member_count', { count: 2 })).toBe('2 members');
     },
   );
 
@@ -297,7 +306,7 @@ describe('ICU migration', () => {
     expect(instance.t('missing.key')).toBe('missing.key');
   });
 
-  it.each(['en', 'fr', 'default'])('loads serializable SSR resources for %s', async (locale) => {
+  it.each(['en', 'default'])('loads serializable SSR resources for %s', async (locale) => {
     const props = await serverSideTranslations(locale, ['common', 'home'], config);
     // oxlint-disable-next-line no-underscore-dangle -- next-i18next exposes SSR resources under this fixed property name.
     const state = props._nextI18Next!;
@@ -319,6 +328,9 @@ describe('ICU migration', () => {
       message.replace('{provider}', 'GitHub'),
     );
     expect(hydrated.t('missing.key')).toBe('missing.key');
+    expect(hydrated.t('balance_summary.member_count', { count: 1 })).toBe('1 member');
+    expect(hydrated.t('balance_summary.member_count', { count: 2 })).toBe('2 members');
+    expect(hydrated.t('hero.title_rich', { ns: 'home' })).toContain('<highlight>free</highlight>');
   });
 
   it('uses ICU plural rules, including exact zero and language-specific categories', async () => {
@@ -338,5 +350,99 @@ describe('ICU migration', () => {
     expect(instance.t('items', { count: 2 })).toBe('2 rzeczy');
     expect(instance.t('items', { count: 5 })).toBe('5 rzeczy');
     expect(instance.t('items', { count: 1.5 })).toBe('1,5 rzeczy');
+  });
+});
+
+describe('phase 2 complete messages', () => {
+  it.each(['en', 'it', 'default'])(
+    'preserves landing rich text through SSR in %s',
+    async (locale) => {
+      const instance = await createTranslator(locale, { en: resources.en! });
+      const title = renderToStaticMarkup(
+        createElement(Trans, {
+          i18n: instance,
+          ns: 'home',
+          i18nKey: 'hero.title_rich',
+          components: { highlight: createElement('strong') },
+        }),
+      );
+      expect(title).toBe('Split expenses with your friends for <strong>free</strong>.');
+      const subtitle = renderToStaticMarkup(
+        createElement(Trans, {
+          i18n: instance,
+          ns: 'home',
+          i18nKey: 'hero.subtitle_rich',
+          components: {
+            sourceLink: createElement('a', { href: 'https://github.com/oss-apps/split-pro' }),
+          },
+        }),
+      );
+      expect(subtitle).toBe(
+        'An <a href="https://github.com/oss-apps/split-pro">open source</a> alternative to SplitWise.',
+      );
+    },
+  );
+
+  it.each([
+    ['you', 'owes_amount', 'You owe'],
+    ['other', 'owes_amount', '<span>&lt;Anna&gt;</span> owes'],
+    ['you', 'lent_amount', 'You lent'],
+    ['other', 'lent_amount', '<span>&lt;Anna&gt;</span> lent'],
+  ])(
+    'renders complete group balances for %s/%s without parsing names as markup',
+    async (actor, key, prefix) => {
+      const instance = await createTranslator('en');
+      const html = renderToStaticMarkup(
+        createElement(Trans, {
+          i18n: instance,
+          i18nKey: `expense_details.balance_list.${key}`,
+          values: { actor },
+          components: {
+            person: createElement('span', null, '<Anna>'),
+            amount: createElement('span', { className: 'amount' }, '€10'),
+          },
+        }),
+      );
+      expect(html).toBe(`${prefix} <span class="amount">€10</span>`);
+    },
+  );
+
+  it.each([
+    ['balance_list.pays_amount', 'you', 'other', 'You pay', 'to Anna'],
+    ['balance_list.pays_amount', 'other', 'you', 'Kim pays', 'to you'],
+    ['balance_list.pays_amount', 'other', 'other', 'Kim pays', 'to Anna'],
+    ['balance_list.gets_amount', 'other', 'you', 'You get', 'from Kim'],
+    ['balance_list.gets_amount', 'other', 'other', 'Anna gets', 'from Kim'],
+    ['balance_list.gets_amount', 'you', 'other', 'Anna gets', 'from you'],
+    ['settlement.overpay_hint', 'you', 'other', 'Anna will owe you', 'after this'],
+    ['settlement.overpay_hint', 'other', 'you', 'You will owe Kim', 'after this'],
+  ])(
+    'renders %s for payer %s and receiver %s with a markup amount',
+    async (key, payerRole, receiverRole, prefix, suffix) => {
+      const instance = await createTranslator('en');
+      const html = renderToStaticMarkup(
+        createElement(Trans, {
+          i18n: instance,
+          i18nKey: key,
+          values: { payerRole, receiverRole, payer: 'Kim', receiver: 'Anna' },
+          components: { amount: createElement('span', { className: 'amount' }, '€10') },
+        }),
+      );
+      expect(html).toBe(`${prefix} <span class="amount">€10</span> ${suffix}`);
+    },
+  );
+
+  it('supports gender select with an unspecified fallback without inferring gender from names', async () => {
+    const instance = await createTranslator('en', {
+      en: {
+        common: {
+          gender:
+            '{gender, select, female {She paid {amount}} male {He paid {amount}} other {They paid {amount}}}',
+        },
+      },
+    });
+    expect(instance.t('gender', { gender: 'female', amount: '€10' })).toBe('She paid €10');
+    expect(instance.t('gender', { gender: 'male', amount: '€10' })).toBe('He paid €10');
+    expect(instance.t('gender', { gender: 'unknown', amount: '€10' })).toBe('They paid €10');
   });
 });

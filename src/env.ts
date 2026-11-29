@@ -1,7 +1,14 @@
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
-import { parseEnvBoolean } from './utils/env';
+import { parseEnvBoolean, parseEnvNumber } from './utils/env';
+
+const recurrenceTimeSchema = z
+  .string()
+  .regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'RECURRENCE_TIME must use HH:mm (00:00–23:59)')
+  .default('00:00');
+
+const apiKeysMaxPerUserSchema = z.coerce.number().int().positive().default(10);
 
 export const env = createEnv({
   /**
@@ -36,9 +43,12 @@ export const env = createEnv({
       (str) => process.env.VERCEL_URL ?? str,
       process.env.VERCEL ? z.string() : z.string().url(),
     ),
+    RECURRENCE_TIME: recurrenceTimeSchema,
     CLEAR_CACHE_CRON_RULE: z.string().optional(),
     CACHE_RETENTION_INTERVAL: z.string().optional(),
     ENABLE_SENDING_INVITES: z.boolean(),
+    ENABLE_USER_DISCOVERY: z.boolean().default(false),
+    EXCLUDE_FUTURE_EXPENSES: z.boolean().default(false),
     DISABLE_EMAIL_SIGNUP: z.boolean(),
     INVITE_ONLY: z.boolean(),
     FROM_EMAIL: z.string().optional(),
@@ -50,12 +60,12 @@ export const env = createEnv({
     GOCARDLESS_COUNTRY: z.string().optional(),
     GOCARDLESS_SECRET_ID: z.string().optional(),
     GOCARDLESS_SECRET_KEY: z.string().optional(),
-    GOCARDLESS_INTERVAL_IN_DAYS: z.number().optional(),
+    GOCARDLESS_INTERVAL_IN_DAYS: z.number().int().positive().optional(),
     PLAID_CLIENT_ID: z.string().optional(),
     PLAID_SECRET: z.string().optional(),
     PLAID_ENVIRONMENT: z.enum(['sandbox', 'development', 'production']).default('sandbox'),
     PLAID_COUNTRY_CODES: z.string().optional(),
-    PLAID_INTERVAL_IN_DAYS: z.number().optional(),
+    PLAID_INTERVAL_IN_DAYS: z.number().int().positive().optional(),
     GOOGLE_CLIENT_ID: z.string().optional(),
     GOOGLE_CLIENT_SECRET: z.string().optional(),
     AUTHENTIK_ID: z.string().optional(),
@@ -69,6 +79,7 @@ export const env = createEnv({
     WEB_PUSH_PUBLIC_KEY: z.string().optional(),
     FEEDBACK_EMAIL: z.string().optional(),
     DISCORD_WEBHOOK_URL: z.string().optional(),
+    API_KEYS_MAX_PER_USER: apiKeysMaxPerUserSchema,
     DEFAULT_HOMEPAGE: z.string().default('/home'),
     CURRENCY_RATE_PROVIDER: z
       .enum(['frankfurter', 'openexchangerates', 'nbp'])
@@ -81,6 +92,7 @@ export const env = createEnv({
     OIDC_ALLOW_DANGEROUS_EMAIL_LINKING: z.boolean().default(false),
     OAUTH_AUTO_REDIRECT: z.boolean().default(false),
     UPLOAD_MAX_FILE_SIZE_MB: z.coerce.number().int().positive().default(10),
+    UPLOAD_DIR: z.string().optional(),
   },
 
   /**
@@ -107,11 +119,18 @@ export const env = createEnv({
     NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
     NEXTAUTH_URL: process.env.NEXTAUTH_URL,
     NEXTAUTH_URL_INTERNAL: process.env.NEXTAUTH_URL_INTERNAL ?? process.env.NEXTAUTH_URL,
+    // Skipping validation also skips Zod defaults; resolve the same schema default here.
+    RECURRENCE_TIME: process.env.RECURRENCE_TIME || recurrenceTimeSchema.parse(undefined),
     CLEAR_CACHE_CRON_RULE: process.env.CLEAR_CACHE_CRON_RULE ?? '0 2 * * 0',
     CACHE_RETENTION_INTERVAL: process.env.CACHE_RETENTION_INTERVAL ?? '2 days',
     ENABLE_SENDING_INVITES: parseEnvBoolean(process.env.ENABLE_SENDING_INVITES),
+    ENABLE_USER_DISCOVERY: parseEnvBoolean(process.env.ENABLE_USER_DISCOVERY),
+    EXCLUDE_FUTURE_EXPENSES: parseEnvBoolean(process.env.EXCLUDE_FUTURE_EXPENSES),
     DISABLE_EMAIL_SIGNUP: parseEnvBoolean(process.env.DISABLE_EMAIL_SIGNUP),
     INVITE_ONLY: parseEnvBoolean(process.env.INVITE_ONLY),
+    // Skipping validation also skips Zod defaults; resolve the same schema default here.
+    API_KEYS_MAX_PER_USER:
+      process.env.API_KEYS_MAX_PER_USER || apiKeysMaxPerUserSchema.parse(undefined),
     FROM_EMAIL: process.env.FROM_EMAIL,
     EMAIL_SERVER_HOST: process.env.EMAIL_SERVER_HOST,
     EMAIL_SERVER_PORT: process.env.EMAIL_SERVER_PORT,
@@ -121,12 +140,12 @@ export const env = createEnv({
     GOCARDLESS_COUNTRY: process.env.GOCARDLESS_COUNTRY,
     GOCARDLESS_SECRET_ID: process.env.GOCARDLESS_SECRET_ID,
     GOCARDLESS_SECRET_KEY: process.env.GOCARDLESS_SECRET_KEY,
-    GOCARDLESS_INTERVAL_IN_DAYS: process.env.GOCARDLESS_INTERVAL_IN_DAYS,
+    GOCARDLESS_INTERVAL_IN_DAYS: parseEnvNumber(process.env.GOCARDLESS_INTERVAL_IN_DAYS),
     PLAID_CLIENT_ID: process.env.PLAID_CLIENT_ID,
     PLAID_SECRET: process.env.PLAID_SECRET,
     PLAID_ENVIRONMENT: process.env.PLAID_ENVIRONMENT,
     PLAID_COUNTRY_CODES: process.env.PLAID_COUNTRY_CODES,
-    PLAID_INTERVAL_IN_DAYS: process.env.PLAID_INTERVAL_IN_DAYS,
+    PLAID_INTERVAL_IN_DAYS: parseEnvNumber(process.env.PLAID_INTERVAL_IN_DAYS),
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
     AUTHENTIK_ID: process.env.AUTHENTIK_ID,
@@ -154,6 +173,7 @@ export const env = createEnv({
     UPLOAD_MAX_FILE_SIZE_MB: process.env.UPLOAD_MAX_FILE_SIZE_MB
       ? Number(process.env.UPLOAD_MAX_FILE_SIZE_MB)
       : 10,
+    UPLOAD_DIR: process.env.UPLOAD_DIR,
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION,
     NEXT_PUBLIC_GIT_SHA: process.env.NEXT_PUBLIC_GIT_SHA,
   },

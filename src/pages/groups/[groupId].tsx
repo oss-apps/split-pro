@@ -2,29 +2,31 @@ import { clsx } from 'clsx';
 import {
   Archive,
   BarChartHorizontal,
-  Check,
   ChevronLeft,
   DoorOpen,
   Info,
   Merge,
-  PlusIcon,
-  Share,
   Trash2,
   UserPlus,
   X,
 } from 'lucide-react';
 import { type GetServerSideProps } from 'next';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Fragment, useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { InfiniteScroll } from '~/components/InfiniteScroll';
+import { SearchInput } from '~/components/SearchInput';
+import { flattenPages, nextPageParam } from '~/utils/pagination';
 import { BalanceList } from '~/components/Expense/BalanceList';
 import { ExpenseList } from '~/components/Expense/ExpenseList';
 import AddMembers from '~/components/group/AddMembers';
+import GroupMemberTotals from '~/components/group/GroupMemberTotals';
 import GroupMyBalance from '~/components/group/GroupMyBalance';
 import NoMembers from '~/components/group/NoMembers';
+import { EntityActions, SettleUpButton } from '~/components/Layout/EntityActions';
 import MainLayout from '~/components/Layout/MainLayout';
+import { SettleUpDrawer, type SettleUpInitial } from '~/components/Settlement/SettleUpDrawer';
 import { EntityAvatar } from '~/components/ui/avatar';
 import { Button } from '~/components/ui/button';
 import { AppDrawer } from '~/components/ui/drawer';
@@ -36,6 +38,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { UpdateName } from '~/components/Account/UpdateDetails';
 import { CurrencyPicker } from '~/components/AddExpense/CurrencyPicker';
 import { env } from '~/env';
+import { keepPreviousSearchData, useSearch } from '~/hooks/useSearch';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { deserializeDefaultSplit } from '~/lib/defaultSplit';
 import { isCurrencyCode, parseCurrencyCode } from '~/lib/currency';
@@ -65,10 +68,16 @@ const BalancePage: NextPageWithUser<{
     { groupId },
     { enabled: router.isReady && Boolean(groupId) },
   );
-  const expensesQuery = api.expense.getGroupExpenses.useQuery(
-    { groupId },
-    { enabled: router.isReady && Boolean(groupId) },
+  const { value: searchValue, setValue: setSearchValue, search, isSearchPending } = useSearch();
+  const expensesQuery = api.expense.getGroupExpenses.useInfiniteQuery(
+    { groupId, search },
+    {
+      getNextPageParam: nextPageParam,
+      enabled: router.isReady && Boolean(groupId),
+      placeholderData: keepPreviousSearchData({ groupId }),
+    },
   );
+  const expenseItems = flattenPages(expensesQuery.data);
   const deleteGroupMutation = api.group.delete.useMutation();
   const leaveGroupMutation = api.group.leaveGroup.useMutation();
   const toggleArchiveMutation = api.group.toggleArchive.useMutation();
@@ -77,31 +86,30 @@ const BalancePage: NextPageWithUser<{
   const upsertDefaultSplitMutation = api.group.upsertDefaultSplit.useMutation();
   const clearDefaultSplitMutation = api.group.clearDefaultSplit.useMutation();
 
-  const [isInviteCopied, setIsInviteCopied] = useState(false);
+  const [settleUpOpen, setSettleUpOpen] = useState(false);
+  const [settleUpInitial, setSettleUpInitial] = useState<SettleUpInitial | undefined>(undefined);
 
-  const inviteMembers = useCallback(async () => {
-    if (!groupDetailQuery.data) {
-      return;
-    }
-    const inviteLink = `${window.location.origin}/join-group?groupId=${groupDetailQuery.data.publicId}`;
+  /* Next reuses this component when only `groupId` changes (back/forward between groups), so
+     reset the drawer and the previous group's prefill can't be saved into the new group.
+     `Object.is` because `groupId` is NaN before the router is ready, and NaN !== NaN. */
+  const [prevGroupId, setPrevGroupId] = useState(groupId);
+  if (!Object.is(prevGroupId, groupId)) {
+    setPrevGroupId(groupId);
+    setSettleUpOpen(false);
+    setSettleUpInitial(undefined);
+  }
 
-    if (navigator.share) {
-      navigator
-        .share({
-          title: `${t('invite_message.join_to')} ${groupDetailQuery.data.name} ${t('invite_message.in_splitpro')}`,
-          text: t('invite_message.text'),
-          url: inviteLink,
-        })
-        .then(() => console.info('Successful share'))
-        .catch((error) => console.error('Error sharing', error));
-    } else {
-      await navigator.clipboard.writeText(inviteLink);
-      setIsInviteCopied(true);
-      setTimeout(() => {
-        setIsInviteCopied(false);
-      }, 2000);
+  const onSettleUpOpenChange = useCallback((open: boolean) => {
+    setSettleUpOpen(open);
+    if (!open) {
+      setSettleUpInitial(undefined);
     }
-  }, [groupDetailQuery.data, t]);
+  }, []);
+
+  const onSettleBalance = useCallback((initial: SettleUpInitial) => {
+    setSettleUpInitial(initial);
+    setSettleUpOpen(true);
+  }, []);
 
   const isAdmin = groupDetailQuery.data?.userId === user.id;
   const isArchived = Boolean(groupDetailQuery.data?.archivedAt);
@@ -196,18 +204,22 @@ const BalancePage: NextPageWithUser<{
                   )}
                   {/* oxlint-enable no-underscore-dangle */}
                 </div>
-                {expensesQuery?.data && expensesQuery.data[expensesQuery.data.length - 1] && (
+                {groupDetailQuery.data?.expenses[0] && (
                   <div className="mt-8">
                     <p className="font-semibold">
                       {t('group_details.group_statistics.first_expense')}
                     </p>
                     <p>
-                      {toUIDate(expensesQuery.data[expensesQuery.data.length - 1]!.createdAt, {
+                      {toUIDate(groupDetailQuery.data.expenses[0].createdAt, {
                         year: true,
                       })}
                     </p>
                   </div>
                 )}
+                <GroupMemberTotals
+                  groupId={groupId}
+                  defaultCurrency={groupDetailQuery.data?.defaultCurrency}
+                />
               </>
             </AppDrawer>
             <AppDrawer
@@ -507,7 +519,12 @@ const BalancePage: NextPageWithUser<{
         }
         loading={groupDetailQuery.isPending}
       >
-        {1 === groupDetailQuery.data?.groupUsers.length && !expensesQuery.data?.length ? (
+        {1 === groupDetailQuery.data?.groupUsers.length &&
+        !searchValue &&
+        !isSearchPending &&
+        !expensesQuery.isFetching &&
+        !expensesQuery.isError &&
+        !expenseItems.length ? (
           <div className="h-[85vh]">
             <NoMembers group={groupDetailQuery.data} enableSendingInvites={enableSendingInvites} />
           </div>
@@ -529,55 +546,78 @@ const BalancePage: NextPageWithUser<{
                 groupId={groupId}
               />
             </div>
-            <div className="mb-4 flex justify-center gap-2 overflow-y-auto border-b pb-4">
-              <Link href={`/add?groupId=${groupId}`}>
-                <Button size="sm" className="w-40 gap-1 text-sm lg:w-[180px]" disabled={isArchived}>
-                  <PlusIcon className="size-4" /> {t('actions.add_expense')}
-                </Button>
-              </Link>
-
-              <AddMembers group={groupDetailQuery.data} enableSendingInvites={enableSendingInvites}>
-                <Button size="sm" responsiveIcon variant="secondary" disabled={isArchived}>
-                  <UserPlus className="size-4 text-gray-400" /> {t('group_details.add_members')}
-                </Button>
-              </AddMembers>
-
-              <Button
-                size="sm"
-                responsiveIcon
-                variant="secondary"
-                onClick={inviteMembers}
-                disabled={isArchived}
-              >
-                {isInviteCopied ? (
-                  <>
-                    <Check className="size-4" /> {t('group_details.copied')}
-                  </>
+            <EntityActions
+              className="mb-4 flex justify-center gap-2 overflow-y-auto border-b pb-4"
+              addExpenseHref={`/add?groupId=${groupId}`}
+              addExpenseDisabled={isArchived}
+              settleUp={
+                groupDetailQuery.data ? (
+                  <SettleUpDrawer
+                    context={{
+                      kind: 'group',
+                      groupId,
+                      members: groupDetailQuery.data.groupUsers.map((gu) => gu.user),
+                      balances: groupDetailQuery.data.groupBalances,
+                      defaultCurrency: groupDetailQuery.data.defaultCurrency,
+                    }}
+                    open={settleUpOpen}
+                    onOpenChange={onSettleUpOpenChange}
+                    initial={settleUpInitial}
+                    trigger={<SettleUpButton disabled={isArchived} />}
+                  />
                 ) : (
-                  <>
-                    <Share className="size-4 text-gray-400" /> {t('actions.invite')}
-                  </>
-                )}
-              </Button>
-            </div>
+                  <SettleUpButton disabled />
+                )
+              }
+              extra={
+                <AddMembers
+                  group={groupDetailQuery.data}
+                  enableSendingInvites={enableSendingInvites}
+                >
+                  <Button size="sm" responsiveIcon variant="secondary" disabled={isArchived}>
+                    <UserPlus className="size-4 text-gray-400" /> {t('group_details.add_members')}
+                  </Button>
+                </AddMembers>
+              }
+            />
             <Tabs defaultValue="expenses">
               <TabsList className="mx-auto grid w-full max-w-96 grid-cols-2">
                 <TabsTrigger value="expenses">{t('group_details.tabs.expenses')}</TabsTrigger>
                 <TabsTrigger value="balances">{t('group_details.tabs.balances')}</TabsTrigger>
               </TabsList>
               <TabsContent value="expenses">
+                <SearchInput
+                  isLoading={
+                    isSearchPending ||
+                    (expensesQuery.isFetching && !expensesQuery.isFetchingNextPage)
+                  }
+                  value={searchValue}
+                  onChange={setSearchValue}
+                  className="mb-2"
+                />
                 <ExpenseList
                   userId={user.id}
-                  expenses={expensesQuery.data}
+                  expenses={expenseItems}
                   contactId={groupId}
-                  isLoading={expensesQuery.isPending}
+                  isLoading={expensesQuery.isPending || expensesQuery.isError}
                   isGroup
+                />
+                <InfiniteScroll
+                  hasNextPage={expensesQuery.hasNextPage}
+                  isFetching={expensesQuery.isFetching}
+                  isError={expensesQuery.isError}
+                  onLoadMore={
+                    expensesQuery.isError && !expensesQuery.isFetchNextPageError
+                      ? expensesQuery.refetch
+                      : expensesQuery.fetchNextPage
+                  }
                 />
               </TabsContent>
               <TabsContent value="balances">
                 <BalanceList
                   groupBalances={groupDetailQuery.data?.groupBalances}
                   users={groupDetailQuery.data?.groupUsers.map((gu) => gu.user)}
+                  onSettle={isArchived ? undefined : onSettleBalance}
                 />
               </TabsContent>
             </Tabs>

@@ -8,6 +8,9 @@ import {
   initSplitShares,
   useAddExpenseStore,
 } from '~/store/addStore';
+import { createExpenseSchema } from '~/types/expense.types';
+import { expenseInput } from '~/tests/helpers/databaseFactories';
+import { shuffleArray } from '~/utils/array';
 import { getCurrencyHelpers } from '~/utils/numbers';
 
 // Mock dependencies
@@ -22,6 +25,7 @@ const createMockUser = (id: number, name: string, email: string): User => ({
   email,
   currency: 'USD',
   defaultCurrency: null,
+  deletedAt: null,
   emailVerified: null,
   image: null,
   preferredLanguage: 'en',
@@ -1354,4 +1358,115 @@ describe('useAddExpenseStore sign preservation on edit (#658)', () => {
     expect(state.isNegative).toBe(false);
     expect(state.amount).toBe(20001n);
   });
+});
+
+describe('editing percentage expenses (#764)', () => {
+  const { actions } = useAddExpenseStore.getState();
+
+  beforeEach(() => {
+    actions.resetState();
+    // Exercise the seeded penny allocation used when creating and reopening expenses.
+    jest.mocked(shuffleArray).mockImplementation(jest.requireActual('~/utils/array').shuffleArray);
+  });
+  afterEach(() => {
+    actions.resetState();
+    jest.mocked(shuffleArray).mockImplementation(() => undefined);
+  });
+
+  it.each([
+    { amount: 1100n, label: '11.00' },
+    { amount: 11n, label: '0.11 (fractional-cent shares)' },
+  ])('allows reopening and correcting a 70/30 split of $label', ({ amount }) => {
+    const participants = createParticipants([user1, user2]);
+    const created = calculateParticipantSplit({
+      amount,
+      participants,
+      splitType: SplitType.PERCENTAGE,
+      splitShares: createSplitShares(participants, SplitType.PERCENTAGE, [7000n, 3000n]),
+      paidBy: user1,
+      expenseDate: new Date('2024-01-01'),
+      isNegative: false,
+    });
+    expect(created.canSplitScreenClosed).toBe(true);
+    const savedBalances = created.participants.map((participant) => participant.amount);
+
+    // Editing reconstructs percentages from the persisted monetary balances.
+    useAddExpenseStore.setState({
+      amount,
+      paidBy: user1,
+      expenseDate: created.expenseDate,
+    });
+    actions.setParticipants(created.participants, SplitType.PERCENTAGE);
+
+    const reopened = useAddExpenseStore.getState();
+    expect(reopened.canSplitScreenClosed).toBe(true);
+    expect(
+      reopened.participants.reduce(
+        (total, participant) => total + (reopened.splitShares[participant.id]?.PERCENTAGE ?? 0n),
+        0n,
+      ),
+    ).toBe(10000n);
+
+    // Re-enter the original percentages using the same actions as the split form.
+    actions.setSplitShare(SplitType.PERCENTAGE, user1.id, 7000n);
+    actions.setSplitShare(SplitType.PERCENTAGE, user2.id, 3000n);
+    const corrected = useAddExpenseStore.getState();
+    expect(corrected.canSplitScreenClosed).toBe(true);
+    expect(corrected.splitShares[user1.id]?.PERCENTAGE).toBe(7000n);
+    expect(corrected.splitShares[user2.id]?.PERCENTAGE).toBe(3000n);
+    expect(corrected.participants.map((participant) => participant.amount)).toEqual(savedBalances);
+
+    actions.setParticipants(corrected.participants, SplitType.PERCENTAGE);
+    expect(useAddExpenseStore.getState().canSplitScreenClosed).toBe(true);
+    expect(
+      useAddExpenseStore.getState().participants.map((participant) => participant.amount),
+    ).toEqual(savedBalances);
+  });
+});
+
+describe('server validation of client splits', () => {
+  it('accepts persisted zero IDs from seeded databases', () => {
+    expect(createExpenseSchema.safeParse(expenseInput(0, 1, { groupId: 0 })).success).toBe(true);
+  });
+
+  it.each([-1, 0.5, 2_147_483_648])('rejects invalid account ID %s', (id) => {
+    expect(createExpenseSchema.safeParse(expenseInput(id, 1)).success).toBe(false);
+  });
+
+  it.each([
+    [SplitType.EQUAL, [1n, 1n, 1n]],
+    [SplitType.SHARE, [1n, 2n, 3n]],
+    [SplitType.PERCENTAGE, [3333n, 3333n, 3334n]],
+    [SplitType.EXACT, [34n, 33n, 33n]],
+    [SplitType.ADJUSTMENT, [1n, 2n, 3n]],
+  ] as const)(
+    'accepts rounded %s splits and refunds produced by the client',
+    (splitType, shares) => {
+      const participants = createParticipants([user1, user2, user3]);
+      const result = calculateParticipantSplit({
+        amount: 100n,
+        participants,
+        splitType,
+        splitShares: createSplitShares(participants, splitType, [...shares]),
+        paidBy: user1,
+        expenseDate: new Date('2024-01-01'),
+        isNegative: false,
+      });
+      expect(result.canSplitScreenClosed).toBe(true);
+      [1n, -1n].forEach((sign) => {
+        expect(
+          createExpenseSchema.safeParse(
+            expenseInput(user1.id, user2.id, {
+              amount: 100n * sign,
+              splitType,
+              participants: result.participants.map((p) => ({
+                userId: p.id,
+                amount: (p.amount ?? 0n) * sign,
+              })),
+            }),
+          ).success,
+        ).toBe(true);
+      });
+    },
+  );
 });

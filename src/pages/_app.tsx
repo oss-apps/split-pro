@@ -5,7 +5,7 @@ import { type Session } from 'next-auth';
 import { SessionProvider, useSession } from 'next-auth/react';
 import { appWithTranslation, useTranslation } from 'next-i18next';
 import { type AppProps } from 'next/app';
-import { Poppins } from 'next/font/google';
+import localFont from 'next/font/local';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
@@ -13,13 +13,49 @@ import { Toaster } from 'sonner';
 import { LoadingSpinner } from '~/components/ui/spinner';
 import { ThemeProvider } from 'next-themes';
 import { CurrencyHelpersProvider } from '~/contexts/CurrencyHelpersContext';
+import { BalanceDateProvider } from '~/contexts/BalanceDateContext';
 import { useAppStore } from '~/store/appStore';
 import { api } from '~/utils/api';
 
 import 'react-easy-crop/react-easy-crop.css';
 import '~/styles/globals.css';
 
-const poppins = Poppins({ weight: ['200', '300', '400', '500', '600', '700'], subsets: ['latin'] });
+// Self-hosted so builds work offline (e.g. in the Nix sandbox).
+const poppins = localFont({
+  src: [
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-200-normal.woff2',
+      weight: '200',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-300-normal.woff2',
+      weight: '300',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2',
+      weight: '500',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2',
+      weight: '600',
+      style: 'normal',
+    },
+    {
+      path: '../../node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
+  display: 'swap',
+});
 const toastOptions = { duration: 1500 };
 
 type PageWithAuth = AppProps['Component'] & { auth?: boolean };
@@ -106,6 +142,9 @@ const Auth: React.FC<{ Page: PageWithAuth; pageProps: AppProps['pageProps'] }> =
   const { status, data, update } = useSession({ required: true });
   const [showSpinner, setShowSpinner] = useState(false);
   const updateUser = api.user.updateUserDetail.useMutation();
+  const balanceSettings = api.user.getBalanceSettings.useQuery(undefined, {
+    enabled: 'authenticated' === status,
+  });
   const router = useRouter();
 
   const { setWebPushPublicKey } = useAppStore((s) => s.actions);
@@ -178,7 +217,11 @@ const Auth: React.FC<{ Page: PageWithAuth; pageProps: AppProps['pageProps'] }> =
     );
   }
 
-  return <Page user={data.user} {...pageProps} />;
+  return (
+    <BalanceDateProvider enabled={balanceSettings.data?.excludeFutureExpenses ?? false}>
+      <Page user={data.user} {...pageProps} />
+    </BalanceDateProvider>
+  );
 };
 
 export default api.withTRPC(appWithTranslation(MyApp, i18nConfig));

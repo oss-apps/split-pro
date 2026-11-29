@@ -1,28 +1,112 @@
+import { cronToBackend } from '~/lib/cron';
+import {
+  getNextRecurrenceDate,
+  getRecurrenceSchedule,
+} from '../services/recurrenceScheduleService';
 import { TRPCError } from '@trpc/server';
 import { z } from 'zod';
+import { beforeCursor, searchablePaginationInput, toPage } from '~/utils/pagination';
+import { expenseSearchWhere } from '~/utils/expenseSearch';
 
-import { simplifyDebts } from '~/lib/simplify';
-import { createTRPCRouter, groupProcedure, protectedProcedure } from '~/server/api/trpc';
+import { getUserBalances } from '~/server/api/services/balanceQuery';
+import {
+  balanceProcedure,
+  createTRPCRouter,
+  groupProcedure,
+  protectedProcedure,
+} from '~/server/api/trpc';
 import { db } from '~/server/db';
 import { BigMath, currencyConversion } from '~/utils/numbers';
 
 import {
+  type CreateExpense,
   arrayify,
   createCurrencyConversionSchema,
+  createExpenseObjectSchema,
   createExpenseSchema,
+  expenseAmountSchema,
+  expenseParticipantSchema,
   getBatchCurrencyRatesSchema,
   getCurrencyRateSchema,
+  refineExpense,
 } from '~/types/expense.types';
-import { createExpense, deleteExpense, editExpense } from '../services/splitService';
+import {
+  assertExpenseGroupMembers,
+  createExpense,
+  deleteExpense,
+  editExpense,
+} from '../services/splitService';
 import { currencyRateProvider } from '../services/currencyRateService';
+import { commentProcedures } from '../services/commentService';
 import { isCurrencyCode } from '~/lib/currency';
 import { SplitType } from '@prisma/client';
 import { DEFAULT_CATEGORY } from '~/lib/category';
 import { getUserMap } from './user';
 
-export const expenseRouter = createTRPCRouter({
-  getCumulatedBalances: protectedProcedure.query(async ({ ctx }) => {
-    const cumulatedBalances = await db.balanceView.groupBy({
+/**
+ * Shared write path for creating/editing expenses, used by both the app
+ * router's `addOrEditExpense` and the public API variant. Re-run permission
+ * checks per expense and stop on the first failure.
+ */
+const upsertExpenses = async (expenses: CreateExpense[], userId: number) => {
+  const results = [];
+  // Expense writes must preserve input order and stop on the first validation/write failure.
+  // oxlint-disable no-await-in-loop
+  for (const input of expenses) {
+    await validateExpenseWritePermission(input.expenseId, input.groupId, userId);
+    if (input.splitType === SplitType.CURRENCY_CONVERSION) {
+      throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid split type' });
+    }
+
+    if (!input.expenseId) {
+      await assertExpenseGroupMembers(
+        input.groupId,
+        input.paidBy,
+        input.participants.map((participant) => participant.userId),
+      );
+    }
+
+    try {
+      const expense = input.expenseId
+        ? await editExpense(input, userId)
+        : await createExpense(input, userId);
+
+      results.push(expense);
+    } catch (error) {
+      if (error instanceof TRPCError) {
+        throw error;
+      }
+      console.error(error);
+      throw new TRPCError({
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Failed to create expense',
+      });
+    }
+  }
+  // oxlint-enable no-await-in-loop
+
+  return results;
+};
+
+/**
+ * Method record for `expenseRouter`, exported so the public API router
+ * (`~/server/api/apiRouter`) can mount a curated subset of the same procedures
+ * without duplicating them.
+ */
+export const expenseMethods = {
+  ...commentProcedures,
+  getRecurrencePreview: protectedProcedure
+    .input(z.object({ cronExpression: z.string().transform(cronToBackend) }))
+    .query(async ({ input }) => {
+      const [setting] = await db.$queryRaw<{ timeZone: string }[]>`
+        SELECT current_setting('cron.timezone') AS "timeZone"
+      `;
+      const timeZone = setting!.timeZone;
+      const schedule = getRecurrenceSchedule(input.cronExpression);
+      return { timeZone, schedule, nextRun: getNextRecurrenceDate(schedule, timeZone) };
+    }),
+  getCumulatedBalances: balanceProcedure.query(async ({ ctx }) => {
+    const cumulatedBalances = await ctx.db.balanceView.groupBy({
       by: ['currency'],
       _sum: { amount: true },
       where: { userId: ctx.session.user.id, amount: { not: 0 } },
@@ -45,44 +129,14 @@ export const expenseRouter = createTRPCRouter({
     return { youOwe, youGet };
   }),
 
-  getBalances: protectedProcedure.query(async ({ ctx }) => {
-    const rawBalances = await db.balanceView.findMany({
-      where: {
-        userId: ctx.session.user.id,
-        friendId: { notIn: ctx.session.user.hiddenFriendIds },
-      },
-      include: {
-        group: {
-          select: {
-            simplifyDebts: true,
-          },
-        },
-      },
-    });
-
-    const processedBalances = await Promise.all(
-      rawBalances.map(async ({ friendId, currency, amount, groupId, group }) => {
-        if (!group?.simplifyDebts || null === groupId) {
-          return { friendId, currency, amount };
-        }
-
-        const allGroupBalances = await db.balanceView.findMany({
-          where: { groupId, currency },
-        });
-
-        const simplified = simplifyDebts(allGroupBalances);
-        const simplifiedBalance = simplified.find(
-          (b) =>
-            b.userId === ctx.session.user.id && b.friendId === friendId && b.currency === currency,
-        );
-
-        return { friendId, currency, amount: simplifiedBalance?.amount ?? 0n };
-      }),
+  getBalances: balanceProcedure.query(async ({ ctx }) => {
+    const processedBalances = (await getUserBalances(ctx.db, ctx.session.user.id)).filter(
+      (balance) => !ctx.session.user.hiddenFriendIds.includes(balance.friendId),
     );
 
     // Group by friendId and fetch user details
     const friendIds = [...new Set([...processedBalances].map((b) => b.friendId))];
-    const userMap = await getUserMap(friendIds);
+    const userMap = await getUserMap(friendIds, ctx.db);
 
     // Aggregate by (friendId, currency) since same pair can appear in multiple groups
     const aggregated = processedBalances
@@ -134,34 +188,7 @@ export const expenseRouter = createTRPCRouter({
 
   addOrEditExpense: protectedProcedure
     .input(arrayify(createExpenseSchema))
-    .mutation(async ({ input: expenses, ctx }) => {
-      const results = [];
-      // Expense writes must preserve input order and stop on the first validation/write failure.
-      // oxlint-disable no-await-in-loop
-      for (const input of expenses) {
-        await validateExpenseWritePermission(input.expenseId, input.groupId, ctx.session.user.id);
-        if (input.splitType === SplitType.CURRENCY_CONVERSION) {
-          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid split type' });
-        }
-
-        try {
-          const expense = input.expenseId
-            ? await editExpense(input, ctx.session.user.id)
-            : await createExpense(input, ctx.session.user.id);
-
-          results.push(expense);
-        } catch (error) {
-          console.error(error);
-          throw new TRPCError({
-            code: 'INTERNAL_SERVER_ERROR',
-            message: 'Failed to create expense',
-          });
-        }
-      }
-      // oxlint-enable no-await-in-loop
-
-      return results;
-    }),
+    .mutation(async ({ input: expenses, ctx }) => upsertExpenses(expenses, ctx.session.user.id)),
 
   addOrEditCurrencyConversion: protectedProcedure
     .input(createCurrencyConversionSchema)
@@ -173,7 +200,12 @@ export const expenseRouter = createTRPCRouter({
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid currency code' });
       }
 
+      await assertExpenseGroupMembers(groupId, senderId, [senderId, receiverId]);
+
       const amountTo = currencyConversion({ from, to, amount, rate });
+      if (!expenseAmountSchema.safeParse(amountTo).success) {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Converted amount is out of range' });
+      }
       const name = `${from} → ${to} @ ${rate}`;
 
       const conversionFrom = {
@@ -221,11 +253,14 @@ export const expenseRouter = createTRPCRouter({
     }),
 
   getExpensesWithFriend: protectedProcedure
-    .input(z.object({ friendId: z.number() }))
+    .input(searchablePaginationInput.extend({ friendId: z.number() }))
     .query(async ({ input, ctx }) => {
       const expenses = await db.expense.findMany({
+        take: input.limit + 1,
         where: {
+          ...beforeCursor(input.cursor, 'expenseDate'),
           AND: [
+            expenseSearchWhere(input.search),
             {
               expenseParticipants: {
                 some: {
@@ -275,9 +310,7 @@ export const expenseRouter = createTRPCRouter({
             },
           ],
         },
-        orderBy: {
-          expenseDate: 'desc',
-        },
+        orderBy: [{ expenseDate: 'desc' }, { id: 'desc' }],
         include: {
           expenseParticipants: {
             where: {
@@ -303,14 +336,19 @@ export const expenseRouter = createTRPCRouter({
         },
       });
 
-      return expenses;
+      return toPage(expenses, input.limit, (expense) => ({
+        date: expense.expenseDate,
+        id: expense.id,
+      }));
     }),
 
   getGroupExpenses: groupProcedure
-    .input(z.object({ groupId: z.number() }))
+    .input(searchablePaginationInput.extend({ groupId: z.number() }))
     .query(async ({ input, ctx }) => {
       const expenses = await ctx.db.expense.findMany({
+        take: input.limit + 1,
         where: {
+          AND: [beforeCursor(input.cursor, 'expenseDate'), expenseSearchWhere(input.search)],
           groupId: input.groupId,
           deletedBy: null,
           OR: [
@@ -326,9 +364,7 @@ export const expenseRouter = createTRPCRouter({
             },
           ],
         },
-        orderBy: {
-          expenseDate: 'desc',
-        },
+        orderBy: [{ expenseDate: 'desc' }, { id: 'desc' }],
         include: {
           expenseParticipants: true,
           paidByUser: true,
@@ -337,7 +373,10 @@ export const expenseRouter = createTRPCRouter({
         },
       });
 
-      return expenses;
+      return toPage(expenses, input.limit, (expense) => ({
+        date: expense.expenseDate,
+        id: expense.id,
+      }));
     }),
 
   getExpenseDetails: protectedProcedure
@@ -353,7 +392,14 @@ export const expenseRouter = createTRPCRouter({
               user: true,
             },
           },
-          expenseNotes: true,
+          expenseNotes: {
+            orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+            include: {
+              createdBy: {
+                select: { id: true, name: true, email: true, image: true, deletedAt: true },
+              },
+            },
+          },
           addedByUser: true,
           paidByUser: true,
           deletedByUser: true,
@@ -384,6 +430,7 @@ export const expenseRouter = createTRPCRouter({
       if (
         expense &&
         expense.addedBy !== ctx.session.user.id &&
+        expense.paidBy !== ctx.session.user.id &&
         !expense.expenseParticipants.some(
           (participant) => participant.userId === ctx.session.user.id,
         )
@@ -436,42 +483,49 @@ export const expenseRouter = createTRPCRouter({
       return expense;
     }),
 
-  getAllExpenses: protectedProcedure.query(async ({ ctx }) => {
-    const expenses = await db.expenseParticipant.findMany({
-      where: {
-        userId: ctx.session.user.id,
-      },
-      orderBy: {
-        expense: {
-          createdAt: 'desc',
+  getAllExpenses: protectedProcedure
+    .input(searchablePaginationInput.prefault({}))
+    .query(async ({ ctx, input }) => {
+      const expenses = await db.expenseParticipant.findMany({
+        take: input.limit + 1,
+        where: {
+          expense: {
+            AND: [beforeCursor(input.cursor, 'createdAt'), expenseSearchWhere(input.search)],
+          },
+          userId: ctx.session.user.id,
         },
-      },
-      include: {
-        expense: {
-          include: {
-            paidByUser: {
-              select: {
-                name: true,
-                email: true,
-                image: true,
-                id: true,
+        orderBy: [{ expense: { createdAt: 'desc' } }, { expenseId: 'desc' }],
+        include: {
+          expense: {
+            include: {
+              paidByUser: {
+                select: {
+                  name: true,
+                  deletedAt: true,
+                  email: true,
+                  image: true,
+                  id: true,
+                },
               },
-            },
-            deletedByUser: {
-              select: {
-                name: true,
-                email: true,
-                image: true,
-                id: true,
+              deletedByUser: {
+                select: {
+                  name: true,
+                  deletedAt: true,
+                  email: true,
+                  image: true,
+                  id: true,
+                },
               },
             },
           },
         },
-      },
-    });
+      });
 
-    return expenses;
-  }),
+      return toPage(expenses, input.limit, (item) => ({
+        date: item.expense.createdAt,
+        id: item.expenseId,
+      }));
+    }),
 
   getRecurringExpenses: protectedProcedure.query(async ({ ctx }) => {
     const recurrences = await db.expenseRecurrence.findMany({
@@ -493,6 +547,7 @@ export const expenseRouter = createTRPCRouter({
             addedByUser: {
               select: {
                 name: true,
+                deletedAt: true,
                 email: true,
                 image: true,
                 id: true,
@@ -538,7 +593,9 @@ export const expenseRouter = createTRPCRouter({
     }),
 
   updateRecurrence: protectedProcedure
-    .input(z.object({ recurrenceId: z.number(), cronExpression: z.string() }))
+    .input(
+      z.object({ recurrenceId: z.number(), cronExpression: z.string().transform(cronToBackend) }),
+    )
     .mutation(async ({ input, ctx }) => {
       const recurrence = await db.expenseRecurrence.findUnique({
         where: { id: input.recurrenceId },
@@ -560,7 +617,7 @@ export const expenseRouter = createTRPCRouter({
       }
 
       // Use cron.alter_job to update the schedule
-      await db.$executeRaw`SELECT cron.alter_job(${recurrence.job.jobid}, schedule := ${input.cronExpression})`;
+      await db.$executeRaw`SELECT cron.alter_job(${recurrence.job.jobid}, schedule := ${getRecurrenceSchedule(input.cronExpression)})`;
     }),
 
   deleteExpense: protectedProcedure
@@ -625,7 +682,9 @@ export const expenseRouter = createTRPCRouter({
 
       return { rates };
     }),
-});
+};
+
+export const expenseRouter = createTRPCRouter(expenseMethods);
 
 const validateEditExpensePermission = async (expenseId: string, userId: number): Promise<void> => {
   const [expenseParticipant, addedBy] = await Promise.all([
@@ -648,6 +707,10 @@ const validateEditExpensePermission = async (expenseId: string, userId: number):
   }
 };
 
+/**
+ * Checks that the user may write the expense into `groupId` and returns the expense's stored
+ * group (null for a new or ungrouped expense).
+ */
 const validateExpenseWritePermission = async (
   expenseId: string | undefined,
   groupId: number | null,
@@ -659,7 +722,8 @@ const validateExpenseWritePermission = async (
       where: { id: expenseId },
       select: { groupId: true },
     });
-    if (expense.groupId !== groupId) {
+    // An ungrouped expense may be assigned to a group; a grouped expense keeps its group.
+    if (null !== expense.groupId && expense.groupId !== groupId) {
       throw new TRPCError({
         code: 'BAD_REQUEST',
         message: 'Cannot move an expense to another group',
@@ -683,5 +747,37 @@ const validateExpenseWritePermission = async (
     throw new TRPCError({ code: 'BAD_REQUEST', message: 'Group is archived' });
   }
 };
+
+/**
+ * JSON has no BigInt or Date type, so the public API additionally accepts
+ * plain JSON numbers (and numeric strings, for amounts beyond
+ * `Number.MAX_SAFE_INTEGER`) and coerces them before validation by the shared
+ * `createExpenseSchema` rules.
+ */
+const apiAmountSchema = z
+  .union([z.bigint(), z.number().int().safe(), z.string().regex(/^-?\d+$/)])
+  .transform((value) => BigInt(value))
+  .pipe(expenseAmountSchema);
+
+const apiDateSchema = z
+  .union([z.date(), z.string().datetime({ offset: true })])
+  .transform((value) => new Date(value));
+
+const apiCreateExpenseSchema = createExpenseObjectSchema
+  .extend({
+    amount: apiAmountSchema,
+    participants: z.array(expenseParticipantSchema.extend({ amount: apiAmountSchema })).min(1),
+    expenseDate: apiDateSchema.optional(),
+  })
+  .superRefine(refineExpense);
+
+/**
+ * API-only variant of `addOrEditExpense` mounted in the public API router.
+ * Accepts a JSON array body (plain JSON or a superjson envelope) and runs the
+ * exact same write path and permission checks as the app procedure.
+ */
+export const addOrEditExpenseApiProcedure = protectedProcedure
+  .input(z.array(apiCreateExpenseSchema))
+  .mutation(async ({ input: expenses, ctx }) => upsertExpenses(expenses, ctx.session.user.id));
 
 export type ExpenseRouter = typeof expenseRouter;

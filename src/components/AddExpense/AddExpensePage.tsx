@@ -25,8 +25,8 @@ import { UploadFile } from './UploadFile';
 import { UserInput } from './UserInput';
 import { CurrencyInput } from '../ui/currency-input';
 import { CurrencyConversion } from '../Friend/CurrencyConversion';
-import { BigMath, currencyConversion } from '~/utils/numbers';
-import { isExpression, safeEvaluateExpression } from '~/utils/expression';
+import { currencyConversion } from '~/utils/numbers';
+import { isExpression } from '~/utils/expression';
 import { CurrencyConversionIcon } from '../ui/categoryIcons';
 import { useSession } from 'next-auth/react';
 import { isStringQueryParam } from '~/utils/queryParams';
@@ -88,19 +88,24 @@ export const AddOrEditExpensePage: React.FC<{
 
       if (isExpression(amtStr)) {
         // The new currency has a different minor-unit scale; update the amount and splits from the expression.
-        const evaluated = safeEvaluateExpression(amtStr);
-        setAmount(
-          null === evaluated
-            ? 0n
-            : getCurrencyHelpersCached(newCurrency).expressionResultToBigInt(evaluated),
-        );
+        const result = getCurrencyHelpersCached(newCurrency).evaluateExpressionInput(amtStr);
+        setAmountStr(result.strValue);
+        setAmount(result.bigIntValue);
         setPreviousCurrency(null);
       } else {
         setPreviousCurrency(currency);
       }
       setCurrency(newCurrency);
     },
-    [amtStr, currency, getCurrencyHelpersCached, setAmount, setCurrency, updateProfile],
+    [
+      amtStr,
+      currency,
+      getCurrencyHelpersCached,
+      setAmount,
+      setAmountStr,
+      setCurrency,
+      updateProfile,
+    ],
   );
 
   const router = useRouter();
@@ -123,18 +128,7 @@ export const AddOrEditExpensePage: React.FC<{
       return;
     }
 
-    let finalAmount = amount;
-    if (isExpression(amtStr)) {
-      const evaluated = safeEvaluateExpression(amtStr);
-      if (null === evaluated) {
-        return;
-      }
-      finalAmount = BigMath.abs(
-        getCurrencyHelpersCached(currency).expressionResultToBigInt(evaluated),
-      );
-    }
-
-    if (0n === finalAmount) {
+    if (0n === amount) {
       return;
     }
 
@@ -149,7 +143,7 @@ export const AddOrEditExpensePage: React.FC<{
           {
             name: description,
             currency,
-            amount: finalAmount * sign,
+            amount: amount * sign,
             groupId: group?.id ?? null,
             splitType,
             participants: participants.map((p) => ({
@@ -221,7 +215,6 @@ export const AddOrEditExpensePage: React.FC<{
     currency,
     isNegative,
     amount,
-    amtStr,
     participants,
     category,
     expenseDate,
@@ -240,7 +233,6 @@ export const AddOrEditExpensePage: React.FC<{
     setSingleTransaction,
     t,
     update,
-    getCurrencyHelpersCached,
   ]);
 
   const handleDescriptionChange = useCallback(

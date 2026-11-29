@@ -281,3 +281,27 @@ describe('currencyConversion', () => {
     expect(res).toBe(12345n);
   });
 });
+
+describe('currency-aware expression evaluation', () => {
+  it('normalizes operands when changing from USD to JPY', () => {
+    const usd = getCurrencyHelpers({ currency: 'USD' });
+    const jpy = getCurrencyHelpers({ currency: 'JPY' });
+    const original = usd.evaluateExpressionInput('1.99+1.99');
+    expect(original.bigIntValue).toBe(398n);
+    expect(jpy.evaluateExpressionInput(original.strValue)).toEqual({
+      strValue: '1+1',
+      bigIntValue: 2n,
+    });
+  });
+  it('preserves invalid decimal input instead of evaluating a different amount', () => {
+    expect(getCurrencyHelpers({ currency: 'USD' }).evaluateExpressionInput('1.2.3+4')).toEqual({
+      strValue: '1.2.3+4',
+      bigIntValue: 0n,
+    });
+  });
+  it('evaluates grouped and alternate-decimal expressions', () => {
+    const helpers = getCurrencyHelpers({ currency: 'USD', locale: 'en-US' });
+    expect(helpers.evaluateExpressionInput('1,000+1').bigIntValue).toBe(100100n);
+    expect(helpers.evaluateExpressionInput('1,5+2').bigIntValue).toBe(350n);
+  });
+});

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { cn } from '~/lib/utils';
-import { isExpression, safeEvaluateExpression } from '~/utils/expression';
+import { isExpression } from '~/utils/expression';
 
 import { Input, type InputProps } from './input';
 
@@ -30,10 +30,9 @@ const CurrencyInput: React.FC<
     format,
     parseToCleanString,
     toSafeBigInt,
-    expressionResultToBigInt,
+    evaluateExpressionInput,
     hasDuplicateDecimalSeparator,
     removeValidGroupingSeparators,
-    sanitizeExpressionInput,
     sanitizeInput,
   } = getCurrencyHelpersCached(currency);
   const hasDuplicateDecimal = hasDuplicateDecimalSeparator(strValue);
@@ -65,12 +64,7 @@ const CurrencyInput: React.FC<
           return onValueChange({ strValue: normalizedValue, bigIntValue: 0n });
         }
         if (allowExpressions && isExpression(normalizedValue)) {
-          const strValue = sanitizeExpressionInput(normalizedValue);
-          const evaluated = safeEvaluateExpression(strValue);
-          return onValueChange({
-            strValue,
-            bigIntValue: null === evaluated ? 0n : expressionResultToBigInt(evaluated),
-          });
+          return onValueChange(evaluateExpressionInput(normalizedValue));
         }
 
         const strValue = sanitizeInput(normalizedValue, allowNegative, true);

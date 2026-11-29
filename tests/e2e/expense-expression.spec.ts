@@ -45,7 +45,7 @@ test('recalculates participant splits when changing currency on an expression', 
 }) => {
   await page.goto(`/en/add?groupId=${scenario.group.id}`);
   await page.getByPlaceholder(/description/i).fill(`${uniqueName} expression currency`);
-  await page.getByPlaceholder(/amount/i).fill('100+50');
+  await page.getByPlaceholder(/amount/i).fill('1.99+1.99');
 
   await page.getByRole('button', { name: 'USD', exact: true }).click();
   await page.getByPlaceholder('Select currency').fill('JPY');
@@ -58,12 +58,12 @@ test('recalculates participant splits when changing currency on an expression', 
     include: { expenseParticipants: true },
   });
   expect(expense.currency).toBe('JPY');
-  expect(expense.amount).toBe(150n);
+  expect(expense.amount).toBe(2n);
   expect(expense.expenseParticipants).toHaveLength(2);
   expect(expense.expenseParticipants).toEqual(
     expect.arrayContaining([
-      expect.objectContaining({ amount: 75n }),
-      expect.objectContaining({ amount: -75n }),
+      expect.objectContaining({ amount: 1n }),
+      expect.objectContaining({ amount: -1n }),
     ]),
   );
 });

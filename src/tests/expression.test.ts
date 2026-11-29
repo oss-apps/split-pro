@@ -91,3 +91,14 @@ describe('safeEvaluateExpression', () => {
     expect(safeEvaluateExpression(input)).toBeNull();
   });
 });
+
+describe('expression limits', () => {
+  it.each([
+    `${'('.repeat(10000)}1${')'.repeat(10000)}`,
+    `${'('.repeat(33)}1${')'.repeat(33)}`,
+    `${'9'.repeat(33)}+1`,
+    `${'1+'.repeat(257)}1`,
+  ])('rejects oversized input safely', (input) => {
+    expect(safeEvaluateExpression(input)).toBeNull();
+  });
+});

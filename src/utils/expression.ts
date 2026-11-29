@@ -1,3 +1,7 @@
+export const MAX_EXPRESSION_LENGTH = 512;
+const MAX_EXPRESSION_DEPTH = 32;
+const MAX_OPERAND_DIGITS = 32;
+
 export interface ExpressionResult {
   numerator: bigint;
   denominator: bigint;
@@ -187,6 +191,25 @@ const negate = (value: ExpressionResult): ExpressionResult => ({
 
 /** Evaluates an arithmetic expression exactly, returning null for invalid input or division by zero. */
 export const safeEvaluateExpression = (input: string): ExpressionResult | null => {
+  if (MAX_EXPRESSION_LENGTH < input.length) {
+    return null;
+  }
+  let depth = 0;
+  for (const character of input) {
+    if ('(' === character && MAX_EXPRESSION_DEPTH < ++depth) {
+      return null;
+    }
+    if (')' === character) {
+      depth -= 1;
+    }
+  }
+  if (
+    (input.match(/[0-9.,]+/g) ?? []).some(
+      (operand) => MAX_OPERAND_DIGITS < operand.replace(/[.,]/g, '').length,
+    )
+  ) {
+    return null;
+  }
   const normalized = input.replace(/\s/g, '').replaceAll(',', '.');
   if ('' === normalized) {
     return null;

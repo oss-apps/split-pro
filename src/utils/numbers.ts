@@ -1,8 +1,10 @@
 import { CURRENCIES, type CurrencyCode, isCurrencyCode } from '~/lib/currency';
 import {
   type ExpressionResult,
+  MAX_EXPRESSION_LENGTH,
   hasDuplicateDecimalSeparator,
   removeValidGroupingSeparators,
+  safeEvaluateExpression,
   sanitizeExpressionInput,
 } from '~/utils/expression';
 
@@ -239,6 +241,29 @@ export const getCurrencyHelpers = ({
     return format(cleanString, { signed, hideSymbol });
   };
 
+  const evaluateExpressionInput = (input: string) => {
+    const normalized = removeValidGroupingSeparators(input, decimalSeparator, thousandSeparator);
+    if (
+      MAX_EXPRESSION_LENGTH < input.length ||
+      hasDuplicateDecimalSeparator(
+        normalized,
+        decimalSeparator,
+        alternativeDecimalSeparator,
+        thousandSeparator,
+      )
+    ) {
+      return { strValue: input, bigIntValue: 0n };
+    }
+    const strValue = sanitizeExpressionInput(
+      normalized,
+      decimalDigits,
+      decimalSeparator,
+      alternativeDecimalSeparator,
+    );
+    const evaluated = safeEvaluateExpression(strValue);
+    return { strValue, bigIntValue: null === evaluated ? 0n : expressionResultToBigInt(evaluated) };
+  };
+
   return {
     decimalDigits,
     decimalSeparator,
@@ -251,6 +276,7 @@ export const getCurrencyHelpers = ({
     sanitizeInput,
     toSafeBigInt,
     expressionResultToBigInt,
+    evaluateExpressionInput,
     hasDuplicateDecimalSeparator: (input: string) =>
       hasDuplicateDecimalSeparator(
         input,

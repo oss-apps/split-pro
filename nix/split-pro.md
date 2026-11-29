@@ -67,20 +67,38 @@ need (`database.configurePgCron`).
 
 ### External database {#module-services-split-pro-database-external}
 
-To use any other server, put a complete connection URL in an environment file. TLS and other
-connection parameters then all go in the same place:
+To use any other server, disable `database.createLocally` and point the module at the server.
+SplitPro then builds `DATABASE_URL` when it starts, so the password never ends up in the Nix
+store:
+
+```nix
+{
+  services.split-pro.database = {
+    createLocally = false;
+    host = "db.example.com"; # or the directory of a Unix socket, such as "/run/postgresql"
+    port = 5432;
+    name = "splitpro";
+    user = "splitpro";
+    passwordFile = config.sops.secrets."split-pro/db-password".path;
+  };
+}
+```
+
+For TLS or other connection parameters, put a complete connection URL in an environment file
+instead. A `DATABASE_URL` from `environmentFiles` takes precedence over `database.host`:
 
 ```nix
 {
   services.split-pro = {
     database.createLocally = false;
-    # Contains DATABASE_URL=postgresql://splitpro:<url-encoded password>@db.example.com:5432/splitpro
+    # Contains DATABASE_URL=postgresql://splitpro:<url-encoded password>@db.example.com:5432/splitpro?sslmode=require
     environmentFiles = [ config.sops.templates."split-pro.env".path ];
   };
 }
 ```
 
-Percent-encode special characters in the user name and password (`@` is `%40`, `/` is `%2F`).
+In that URL, percent-encode special characters in the user name and password (`@` is `%40`,
+`/` is `%2F`). The module does that for you with `database.host`.
 
 The server must load pg_cron, point `cron.database_name` at the SplitPro database and run jobs
 in background workers. These are the settings the module applies to a local server:
@@ -108,12 +126,15 @@ CREATE EXTENSION IF NOT EXISTS pg_cron;
 GRANT USAGE ON SCHEMA cron TO splitpro;
 GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO splitpro;
 GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO splitpro;
+GRANT pg_read_all_settings TO splitpro;
 ```
 
 pg_cron already lets every role read `cron.job` and `cron.job_run_details`. The app also changes
 schedules with `cron.alter_job`. pg_cron revokes that function from public, but the function
-still only changes jobs that belong to the caller. Finally, the app's migrations rewrite
-`cron.job.schedule` and add a foreign key to `cron.job(jobid)`.
+still only changes jobs that belong to the caller. The app's migrations rewrite
+`cron.job.schedule` and add a foreign key to `cron.job(jobid)`. Finally, the app reads
+`cron.timezone` to work out calendar dates, and pg_cron lets only superusers and members of
+`pg_read_all_settings` read it.
 
 If that server is this machine's `services.postgresql`, but this module doesn't create the
 database, set `database.configurePgCron = true` and the module does this setup for you. Also set

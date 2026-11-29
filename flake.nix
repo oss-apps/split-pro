@@ -36,6 +36,22 @@
       date = self.lastModifiedDate or "19700101";
       version = "${baseVersion}-unstable-${builtins.substring 0 4 date}-${builtins.substring 4 2 date}-${builtins.substring 6 2 date}";
       pnpmDepsHash = "sha256-QgIDb06iQvDNz/Znk9yH3W5tPwfu7X5w18Q60m+u4SM=";
+
+      # nixpkgs keeps meta.doc, because its redirects.json lists the doc's anchors. Out of tree,
+      # the doc would be built into the system manual, whose redirect check rejects the unknown
+      # anchors and fails the whole system build.
+      module = import ./nix/module.nix;
+      moduleWithoutDoc = lib.setFunctionArgs (
+        args:
+        let
+          m = module args;
+        in
+        m
+        // {
+          _file = ./nix/module.nix;
+          meta = builtins.removeAttrs m.meta [ "doc" ];
+        }
+      ) (lib.functionArgs module);
     in
     {
       packages = forAllSystems (
@@ -59,7 +75,7 @@
         split-pro =
           { lib, pkgs, ... }:
           {
-            imports = [ ./nix/module.nix ];
+            imports = [ moduleWithoutDoc ];
             services.split-pro.package =
               lib.mkDefault
                 self.packages.${pkgs.stdenv.hostPlatform.system}.split-pro;

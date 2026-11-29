@@ -11,6 +11,7 @@
   openssl,
   nixosTests ? { },
   callPackage,
+  nix-update-script,
 }:
 let
   nodejs = nodejs_22;
@@ -19,23 +20,22 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "split-pro";
   # Keep this in sync with package.json; the flake's `version` check fails if they differ.
-  # In nixpkgs, nix-update bumps it.
-  # TODO(nixpkgs): fill in the real src and pnpm hashes for the first release that includes nix/.
-  # The flake replaces src, version and pnpmDeps with this checkout.
+  # The hashes below are for the release tagged `v${version}`. The flake replaces src, version
+  # and pnpmDeps with this checkout. In nixpkgs, nix-update bumps all three.
   version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "oss-apps";
     repo = "split-pro";
     tag = "v${finalAttrs.version}";
-    hash = lib.fakeHash;
+    hash = "sha256-ELsoEDzjUiov8+tMMLc9xF42xrAGkdCYbstcY2ZSMZ4=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = lib.fakeHash;
+    hash = "sha256-QgIDb06iQvDNz/Znk9yH3W5tPwfu7X5w18Q60m+u4SM=";
   };
 
   nativeBuildInputs = [
@@ -45,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmConfigHook
     openssl
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   env = {
     # Validating the environment at build time would need runtime secrets. The service validates
@@ -114,13 +117,16 @@ stdenv.mkDerivation (finalAttrs: {
       envCoverage = callPackage ./env-coverage.nix { split-pro = finalAttrs.finalPackage; };
     }
     // lib.optionalAttrs (nixosTests ? split-pro) { nixos = nixosTests.split-pro; };
+    updateScript = nix-update-script { };
   };
 
   meta = {
-    # nixpkgs: `maintainers = [ lib.maintainers.krokosik ];` once the maintainer entry exists.
+    # The maintainer entry is added in NixOS/nixpkgs#595003. In nixpkgs this is simply
+    # `maintainers = [ lib.maintainers.krokosik ];`, and the nixos test above is unconditional.
     maintainers = lib.optional (lib.maintainers ? krokosik) lib.maintainers.krokosik;
     description = "Open source alternative to Splitwise";
     homepage = "https://github.com/oss-apps/split-pro";
+    changelog = "https://github.com/oss-apps/split-pro/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     mainProgram = "split-pro";
     platforms = lib.platforms.linux;

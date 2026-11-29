@@ -1,10 +1,12 @@
-# Imported by `runNixOSTest`. Expects `defaults` to import the module.
-{ pkgs, ... }:
+# Imported by `runNixOSTest`. Expects `defaults` to import the module. In nixpkgs the module
+# is in the module list already, so the copy there drops that expectation.
+{ lib, pkgs, ... }:
 let
   dbPassword = "hunter2-with/special@chars";
 in
 {
   name = "split-pro";
+  meta.maintainers = lib.optional (lib.maintainers ? krokosik) lib.maintainers.krokosik;
 
   nodes = {
     # Zero-config: local database, generated NEXTAUTH_SECRET, managed nginx in front.
@@ -70,15 +72,17 @@ in
           GRANT USAGE ON SCHEMA cron TO splitpro;
           GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO splitpro;
           GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO splitpro;
+          GRANT pg_read_all_settings TO splitpro;
         EOF
       '';
     };
 
     app = {
       virtualisation.memorySize = 2048;
-      # As on osiris, the complete DATABASE_URL comes from a root-owned env file (a sops template).
-      environment.etc."split-pro/env" = {
-        text = "DATABASE_URL=postgresql://splitpro:${pkgs.lib.escapeURL dbPassword}@db:5432/splitpro\n";
+      # A root-owned password file, as from sops-nix. The trailing newline must be ignored, and
+      # the special characters must be percent-encoded in the generated DATABASE_URL.
+      environment.etc."split-pro/db-password" = {
+        text = "${dbPassword}\n";
         mode = "0400";
       };
       environment.etc."split-pro/nextauth-secret" = {
@@ -106,8 +110,13 @@ in
             issuer = "https://auth.example.com/application/o/split-pro/";
           };
         };
-        database.createLocally = false;
-        environmentFiles = [ "/etc/split-pro/env" ];
+        database = {
+          createLocally = false;
+          host = "db";
+          name = "splitpro";
+          user = "splitpro";
+          passwordFile = "/etc/split-pro/db-password";
+        };
       };
     };
   };
@@ -128,6 +137,10 @@ in
           machine.wait_until_succeeds("curl -sf http://127.0.0.1:3000/api/readyz", timeout=180)
 
       def assert_cron_runs(machine, psql):
+          # pg_cron lets only superusers and members of pg_read_all_settings read cron.timezone.
+          # The app reads it in a migration, the recurrence function and the expense router. On a
+          # fresh database the migration has no rows to evaluate, so check the permission directly.
+          machine.succeed(psql + " -tAc \"SELECT current_setting('cron.timezone')\"")
           # Schedule a harmless job as the application role and wait until pg_cron has run it.
           machine.succeed(psql + " -c \"SELECT cron.schedule('vm-test', '1 seconds', 'SELECT 1')\"")
           machine.wait_until_succeeds(
@@ -183,10 +196,12 @@ in
           code = local.succeed(via_nginx("/api/v1/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/big.bin")).strip()
           assert code == "413", f"upload over the nginx limit got {code}"
 
-      with subtest("external database via environmentFiles DATABASE_URL, *File secrets"):
+      with subtest("external database via database.host and passwordFile, *File secrets"):
           db.wait_for_unit("postgresql.target")
           wait_ready(app)
           app.succeed("test ! -e /var/lib/split-pro/nextauth-secret")
+          # The password stays out of the unit definition.
+          app.fail("systemctl cat split-pro.service | grep -F hunter2")
           app.succeed("curl -sf http://127.0.0.1:3000/api/auth/providers | grep -q authentik")
           db.succeed("sudo -u postgres psql -d splitpro -tAc 'SELECT count(*) FROM _prisma_migrations' | grep -qv '^0$'")
           assert_cron_runs(db, "PGPASSWORD='${dbPassword}' psql -h 127.0.0.1 -U splitpro -d splitpro")

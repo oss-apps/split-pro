@@ -110,6 +110,32 @@ let
   # file after the port, so the URL has to carry the port too.
   localDatabaseUrl = "postgresql://${db.user}@localhost:${toString pg.settings.port}/${db.name}?host=${lib.strings.escapeURL db.socketDir}";
 
+  # True when the start script builds DATABASE_URL from database.host and friends.
+  buildDatabaseUrl = !db.createLocally && db.host != null;
+
+  # Builds DATABASE_URL at start, so that the password never enters the Nix store or argv. The
+  # password comes from the DATABASE_PASSWORD credential. Like `$(< file)` for the other secrets,
+  # trailing newlines are dropped. A host starting with `/` is a socket directory.
+  databaseUrlScript = ''
+    const fs = require("fs");
+    const e = process.env;
+    const enc = encodeURIComponent;
+    const file = e.CREDENTIALS_DIRECTORY && e.CREDENTIALS_DIRECTORY + "/DATABASE_PASSWORD";
+    const password = file && fs.existsSync(file) ? fs.readFileSync(file, "utf8").replace(/\n+$/, "") : "";
+    const auth = enc(e.SPLIT_PRO_DB_USER) + (password ? ":" + enc(password) : "");
+    let host = e.SPLIT_PRO_DB_HOST;
+    let query = "";
+    if (host.startsWith("/")) {
+      query = "?host=" + enc(host);
+      host = "localhost";
+    } else if (host.includes(":")) {
+      host = "[" + host + "]";
+    }
+    process.stdout.write(
+      "postgresql://" + auth + "@" + host + ":" + e.SPLIT_PRO_DB_PORT + "/" + enc(e.SPLIT_PRO_DB_NAME) + query,
+    );
+  '';
+
   # Address that the managed nginx proxies to. If the app listens on a wildcard address, nginx
   # connects over loopback. IPv6 addresses need brackets in the URL.
   proxyHost =
@@ -167,6 +193,21 @@ let
         fi
       ''}
 
+      ${optionalString buildDatabaseUrl ''
+        # environmentFiles and `environment` override the typed options, as for every other
+        # variable, so a DATABASE_URL from them wins.
+        if [ -z "''${DATABASE_URL:-}" ]; then
+          DATABASE_URL=$(
+            SPLIT_PRO_DB_HOST=${lib.escapeShellArg db.host} \
+            SPLIT_PRO_DB_PORT=${toString db.port} \
+            SPLIT_PRO_DB_USER=${lib.escapeShellArg db.user} \
+            SPLIT_PRO_DB_NAME=${lib.escapeShellArg db.name} \
+            ${node} -e ${lib.escapeShellArg databaseUrlScript}
+          )
+          export DATABASE_URL
+        fi
+      ''}
+
       # nginx, the firewall and the systemd sandbox rely on these values, so environment files
       # can't override them.
       ${lib.concatStringsSep "\n" (
@@ -179,7 +220,8 @@ let
 in
 {
   meta = {
-    # nixpkgs: `maintainers = [ lib.maintainers.krokosik ];` once the maintainer entry exists.
+    # The maintainer entry is added in NixOS/nixpkgs#595003. In nixpkgs this is simply
+    # `maintainers = [ lib.maintainers.krokosik ];`.
     maintainers = lib.optional (lib.maintainers ? krokosik) lib.maintainers.krokosik;
     doc = ./split-pro.md;
   };
@@ -187,12 +229,7 @@ in
   options.services.split-pro = recursiveUpdate tableOptions {
     enable = lib.mkEnableOption "SplitPro, an open source alternative to Splitwise";
 
-    package = mkOption {
-      type = types.package;
-      default = pkgs.split-pro;
-      defaultText = literalExpression "pkgs.split-pro";
-      description = "The SplitPro package to use.";
-    };
+    package = lib.mkPackageOption pkgs "split-pro" { };
 
     openFirewall = mkOption {
       type = types.bool;
@@ -265,8 +302,40 @@ in
         default = true;
         description = ''
           Create a local PostgreSQL database and role named `split-pro` and connect over the
-          Unix socket with peer authentication. To use another server, disable this and provide a
-          complete `DATABASE_URL` through {option}`${opt}.environmentFiles`.
+          Unix socket with peer authentication. To use another server, disable this and set
+          {option}`${opt}.database.host`, or provide a complete `DATABASE_URL` through
+          {option}`${opt}.environmentFiles`.
+        '';
+      };
+      host = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = "db.example.com";
+        description = ''
+          Host name or IP address of an external PostgreSQL server, or the absolute path of the
+          directory that holds its Unix socket. When set, and
+          {option}`${opt}.database.createLocally` is disabled, SplitPro builds `DATABASE_URL`
+          from this option, {option}`${opt}.database.port`, {option}`${opt}.database.user`,
+          {option}`${opt}.database.name` and {option}`${opt}.database.passwordFile`.
+
+          A `DATABASE_URL` from {option}`${opt}.environmentFiles` or
+          {option}`${opt}.environment` takes precedence. Use that instead for TLS or other
+          connection parameters.
+        '';
+      };
+      port = mkOption {
+        type = types.port;
+        default = 5432;
+        description = "Port of the server in {option}`${opt}.database.host`.";
+      };
+      passwordFile = mkOption {
+        type = types.nullOr types.path;
+        default = null;
+        example = "/run/secrets/split-pro/db-password";
+        description = ''
+          File containing the password of {option}`${opt}.database.user`. The file is passed to
+          the service as a systemd credential, so it can be owned by root. Trailing newlines are
+          ignored. Leave it unset for servers that don't need a password.
         '';
       };
       socketDir = mkOption {
@@ -284,7 +353,8 @@ in
         default = "split-pro";
         description = ''
           Database name. It must be `split-pro` when {option}`${opt}.database.createLocally` is
-          enabled. Otherwise only {option}`${opt}.database.configurePgCron` uses it.
+          enabled. Otherwise {option}`${opt}.database.host` and
+          {option}`${opt}.database.configurePgCron` use it.
         '';
       };
       user = mkOption {
@@ -292,7 +362,8 @@ in
         default = "split-pro";
         description = ''
           Database role. It must be `split-pro` when {option}`${opt}.database.createLocally` is
-          enabled. Otherwise only {option}`${opt}.database.configurePgCron` uses it.
+          enabled. Otherwise {option}`${opt}.database.host` and
+          {option}`${opt}.database.configurePgCron` use it.
         '';
       };
       configurePgCron = mkOption {
@@ -367,8 +438,17 @@ in
         }
         {
           assertion =
-            !cfg.database.createLocally -> cfg.environmentFiles != [ ] || cfg.environment ? DATABASE_URL;
-          message = "${opt}: when database.createLocally is disabled, provide DATABASE_URL through ${opt}.environmentFiles.";
+            !db.createLocally
+            -> db.host != null || cfg.environmentFiles != [ ] || cfg.environment ? DATABASE_URL;
+          message = "${opt}: when database.createLocally is disabled, set ${opt}.database.host or provide DATABASE_URL through ${opt}.environmentFiles.";
+        }
+        {
+          assertion = db.createLocally -> db.host == null && db.passwordFile == null;
+          message = "${opt}.database.host and database.passwordFile are for external servers. Disable database.createLocally to use them.";
+        }
+        {
+          assertion = db.passwordFile != null -> db.host != null;
+          message = "${opt}.database.passwordFile is only used together with ${opt}.database.host.";
         }
       ]
       ++ map (row: {
@@ -422,7 +502,11 @@ in
           WorkingDirectory = "/var/lib/split-pro";
           ReadWritePaths = lib.optional (!uploadDirInState) uploadDir;
           EnvironmentFile = cfg.environmentFiles;
-          LoadCredential = mapAttrsToList (var: path: "${var}:${path}") secretFiles;
+          LoadCredential =
+            mapAttrsToList (var: path: "${var}:${path}") secretFiles
+            ++ optional (
+              buildDatabaseUrl && db.passwordFile != null
+            ) "DATABASE_PASSWORD:${toString db.passwordFile}";
           Restart = "on-failure";
           RestartSec = 5;
 
@@ -542,9 +626,13 @@ in
             --  * UPDATE on cron.job.schedule, because a migration rewrites that column.
             --  * REFERENCES on cron.job(jobid), because "ExpenseRecurrence"."jobId" has a foreign
             --    key to it.
+            --  * Membership in pg_read_all_settings, because pg_cron lets only superusers read
+            --    cron.timezone. A migration, the recurrence function and the expense router read
+            --    it to work out calendar dates.
             GRANT USAGE ON SCHEMA cron TO :"role";
             GRANT EXECUTE ON FUNCTION cron.alter_job(bigint, text, text, text, text, boolean) TO :"role";
             GRANT UPDATE (schedule), REFERENCES (jobid) ON cron.job TO :"role";
+            GRANT pg_read_all_settings TO :"role";
           EOF
         '';
       };

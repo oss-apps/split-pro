@@ -36,6 +36,7 @@ If SplitPro connects to an external/managed PostgreSQL instance, make sure your 
    GRANT USAGE ON SCHEMA cron TO <app_user>;
    GRANT SELECT, UPDATE, REFERENCES ON cron.job TO <app_user>;
    GRANT SELECT ON cron.job_run_details TO <app_user>;
+   GRANT pg_read_all_settings TO <app_user>; -- read cron.timezone, which pg_cron limits to superusers
    ```
 
 3. Verify setup:

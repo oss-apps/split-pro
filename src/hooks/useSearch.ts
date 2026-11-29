@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useDeferredValue, useEffect, useState } from 'react';
 
 /**
  * State for a search box that drives a backend query.
@@ -17,8 +17,13 @@ export const useSearch = (delay = 300) => {
 
   // Clearing the box restores the full list right away, without waiting for the debounce.
   const search = value.trim() && debounced ? debounced : undefined;
+  // Keep edits (including clearing) responsive while the list catches up to its query input.
+  const deferredSearch = useDeferredValue(search);
+  const isDebouncing = '' !== value.trim() && value.trim() !== debounced;
+  const isDeferred = search !== deferredSearch;
+  const isSearchPending = isDebouncing || isDeferred;
 
-  return { value, setValue, search };
+  return { value, setValue, search: deferredSearch, isDebouncing, isDeferred, isSearchPending };
 };
 
 /**

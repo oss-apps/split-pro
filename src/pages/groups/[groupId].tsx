@@ -68,7 +68,7 @@ const BalancePage: NextPageWithUser<{
     { groupId },
     { enabled: router.isReady && Boolean(groupId) },
   );
-  const { value: searchValue, setValue: setSearchValue, search } = useSearch();
+  const { value: searchValue, setValue: setSearchValue, search, isSearchPending } = useSearch();
   const expensesQuery = api.expense.getGroupExpenses.useInfiniteQuery(
     { groupId, search },
     {
@@ -521,6 +521,8 @@ const BalancePage: NextPageWithUser<{
       >
         {1 === groupDetailQuery.data?.groupUsers.length &&
         !searchValue &&
+        !isSearchPending &&
+        !expensesQuery.isFetching &&
         !expensesQuery.isError &&
         !expenseItems.length ? (
           <div className="h-[85vh]">
@@ -584,9 +586,15 @@ const BalancePage: NextPageWithUser<{
                 <TabsTrigger value="balances">{t('group_details.tabs.balances')}</TabsTrigger>
               </TabsList>
               <TabsContent value="expenses">
-                {searchValue || expenseItems.length ? (
-                  <SearchInput value={searchValue} onChange={setSearchValue} className="mb-2" />
-                ) : null}
+                <SearchInput
+                  isLoading={
+                    isSearchPending ||
+                    (expensesQuery.isFetching && !expensesQuery.isFetchingNextPage)
+                  }
+                  value={searchValue}
+                  onChange={setSearchValue}
+                  className="mb-2"
+                />
                 <ExpenseList
                   userId={user.id}
                   expenses={expenseItems}

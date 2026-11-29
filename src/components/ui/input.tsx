@@ -4,6 +4,7 @@ import { cn } from '~/lib/utils';
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
   rightIcon?: React.ReactNode;
+  ref?: React.Ref<HTMLInputElement>;
 };
 
 const inputStyles =

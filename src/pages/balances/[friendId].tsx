@@ -38,7 +38,7 @@ const FriendPage: NextPageWithUser = ({ user }) => {
     { enabled: Boolean(parsedFriendId) },
   );
 
-  const { value: searchValue, setValue: setSearchValue, search } = useSearch();
+  const { value: searchValue, setValue: setSearchValue, search, isSearchPending } = useSearch();
   const expenses = api.expense.getExpensesWithFriend.useInfiniteQuery(
     { friendId: parsedFriendId, search },
     {
@@ -225,9 +225,11 @@ const FriendPage: NextPageWithUser = ({ user }) => {
                 />
               }
             />
-            {searchValue || expenseItems.length ? (
-              <SearchInput value={searchValue} onChange={setSearchValue} />
-            ) : null}
+            <SearchInput
+              isLoading={isSearchPending || (expenses.isFetching && !expenses.isFetchingNextPage)}
+              value={searchValue}
+              onChange={setSearchValue}
+            />
             <ExpenseList
               expenses={expenseItems}
               contactId={parsedFriendId}

@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Másold ki a kulcsodat most – később már nem jelenítjük meg újra.",
+      "create": "Létrehozás",
+      "description": "Használj API-kulcsokat a SplitPro API eléréséhez. Küldd el a kulcsot a következőképpen",
+      "docs_prefix": "A dokumentáció itt érhető el",
+      "empty": "Még nincsenek API-kulcsok.",
+      "expires_hint": "A helyi időzónád szerinti nap végén jár le.",
+      "expires_label": "Lejárat (opcionális)",
+      "expires_on": "lejár {date}",
+      "last_used": "használva {date}",
+      "messages": {
+        "copied": "Vágólapra másolva",
+        "copy_failed": "Nem sikerült a másolás",
+        "create_failed": "Nem sikerült létrehozni az API-kulcsot",
+        "name_required": "Kérlek, adj meg egy nevet a kulcsnak",
+        "revoke_failed": "Nem sikerült visszavonni az API-kulcsot"
+      },
+      "name_label": "Új kulcs neve",
+      "name_placeholder": "pl. Actual Budget",
+      "never_used": "még nem használt",
+      "title": "API-kulcsok"
+    },
     "change_language": "Nyelv módosítása",
     "change_language_details": {
       "messages": {
@@ -144,7 +166,9 @@
   },
   "balance_list": {
     "gets": "{receiverRole, select, you {Kapsz {amount} összeget tőle: {payer}} other {{receiver} kap {amount} összeget tőle: {payerRole, select, you {tőled} other {{payer}}}}}",
-    "pays": "{payerRole, select, you {Fizetsz {amount} összeget neki: {receiver}} other {{payer} fizet {amount} összeget neki: {receiverRole, select, you {neked} other {{receiver}}}}}"
+    "gets_amount": "{receiverRole, select, you {Te <amount/> összeget kapsz tőle: {payer}} other {{receiver} <amount/> összeget kap {payerRole, select, you {tőled} other {tőle: {payer}}}}}",
+    "pays": "{payerRole, select, you {Fizetsz {amount} összeget neki: {receiver}} other {{payer} fizet {amount} összeget neki: {receiverRole, select, you {neked} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Te <amount/> összeget fizetsz neki: {receiver}} other {{payer} <amount/> összeget fizet {receiverRole, select, you {neked} other {neki: {receiver}}}}}"
   },
   "balance_summary": {
     "friend_owes_you": "{friend} tartozik neked {amount}",
@@ -206,6 +230,7 @@
     "email_invalid": "Az email-cím érvénytelen, kérjük, próbáld újra a bejelentkezési folyamatot.",
     "email_required": "Email-cím megadása kötelező",
     "expense_deletion_failed": "Váratlan hiba történt a kiadás törlése során.",
+    "expense_invalid_input": "Ellenőrizd a kiadás adatait, majd próbáld újra.",
     "expense_submission_failed": "Váratlan hiba történt a kiadás beküldése során.",
     "feedback_min_length": "A visszajelzésnek legalább 10 karakterből kell állnia",
     "feedback_required": "Visszajelzés szükséges",
@@ -355,6 +380,7 @@
   "expense_participant": {
     "gets": "{actor, select, you {<person/> kapsz <amount/>} other {<person/> kap <amount/>}}",
     "owes": "{actor, select, you {<person/> tartozol <amount/>} other {<person/> tartozik <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> <share/> összeggel tartozol, és visszakapsz <amount/> összeget} other {<person/> <share/> összeggel tartozik, és visszakap <amount/> összeget}}",
     "paid": "<person/> fizetett <amount/>",
     "received": "<person/> kapott <amount/>"
   },
@@ -414,6 +440,9 @@
     },
     "group_statistics": {
       "first_expense": "Első kiadás",
+      "paid": "Fizetve",
+      "per_person": "Költés személyenként",
+      "share": "Költséghányad",
       "title": "Csoportstatisztikák",
       "total_expenses": "Összes költség"
     },
@@ -439,6 +468,7 @@
       "invite_link": "Meghívólink",
       "no_members": "Még nincsenek tagok a csoportban."
     },
+    "share_invite_link": "Meghívóhivatkozás megosztása",
     "tabs": {
       "balances": "Egyenlegek",
       "expenses": "Költségek"
@@ -512,6 +542,21 @@
     "title": "Ismétlődés",
     "toggle_options": "Ismétlődő kiadás opcióinak ki-/bekapcsolása",
     "view_recurring_page": "Ismétlés oldal megtekintése"
+  },
+  "settlement": {
+    "amount": "Összeg",
+    "convert_needs_balance": "Válassz egy nyitott egyenleget, hogy átváltsd egy másik pénznemre.",
+    "from": "Erről",
+    "mode_convert": "Átváltás",
+    "mode_settle": "Rendezés",
+    "no_group": "Nincs csoport",
+    "no_open_balances": "Nincs tartozás közöttük. Bármilyen rögzített összeg új egyenlegként jelenik meg.",
+    "open_balances": "Nyitott egyenlegek",
+    "overpay_hint": "{receiverRole, select, you {Ezt követően {payerRole, select, you {magadnak} other {neki: {payer}}} fogsz tartozni ennyivel: <amount/>} other {Ezt követően {receiver} {payerRole, select, you {neked} other {neki: {payer}}} fog tartozni ennyivel: <amount/>}}",
+    "record_in": "Rögzítés itt",
+    "select_person": "Kiválasztás",
+    "swap": "Irány megfordítása",
+    "to": "Erre"
   },
   "ui": {
     "added_by": "Hozzáadta",

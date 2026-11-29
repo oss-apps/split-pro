@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Copia subito la tua chiave — non verrà più visualizzata.",
+      "create": "Crea",
+      "description": "Utilizza le chiavi API per accedere all'API di SplitPro. Invia la chiave come",
+      "docs_prefix": "La documentazione è disponibile all'indirizzo",
+      "empty": "Ancora nessuna chiave API.",
+      "expires_hint": "Scade alla fine della giornata secondo il tuo fuso orario locale.",
+      "expires_label": "Scadenza (facoltativo)",
+      "expires_on": "scaduta il {date}",
+      "last_used": "usata il {date}",
+      "messages": {
+        "copied": "Copiato negli appunti",
+        "copy_failed": "Impossibile copiare",
+        "create_failed": "Impossibile creare la chiave API",
+        "name_required": "Inserisci un nome per la chiave",
+        "revoke_failed": "Impossibile revocare la chiave API"
+      },
+      "name_label": "Nuovo nome chiave",
+      "name_placeholder": "es. Bilancio attuale",
+      "never_used": "mai usata",
+      "title": "Chiavi API"
+    },
     "change_language": "Cambia lingua",
     "change_language_details": {
       "messages": {
@@ -146,10 +168,13 @@
   },
   "balance_list": {
     "gets": "{receiverRole, select, you {Hai ricevuto {amount} da {payer}} other {{receiver} ha ricevuto {amount} da {payerRole, select, you {te} other {{payer}}}}}",
-    "pays": "{payerRole, select, you {Hai pagato {amount} a {receiver}} other {{payer} ha pagato {amount} a {receiverRole, select, you {te} other {{receiver}}}}}"
+    "gets_amount": "{receiverRole, select, you {Hai ricevuto <amount/> da {payer}} other {{receiver} ha ricevuto <amount/> da {payerRole, select, you {te} other {{payer}}}}}",
+    "pays": "{payerRole, select, you {Hai pagato {amount} a {receiver}} other {{payer} ha pagato {amount} a {receiverRole, select, you {te} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Hai pagato <amount/> a {receiver}} other {{payer} ha pagato <amount/> a {receiverRole, select, you {te} other {{receiver}}}}}"
   },
   "balance_summary": {
     "friend_owes_you": "{friend} ti deve {amount}",
+    "member_count": "{count, plural, =1 {# membro} other {# membri}}",
     "more": "{count, plural, one {# altro saldo} other {# altri saldi}}",
     "you_owe_friend": "Devi {amount} a {friend}"
   },
@@ -207,6 +232,7 @@
     "email_invalid": "L'e-mail non è valida, si prega di riprovare l'accesso.",
     "email_required": "Email richiesta",
     "expense_deletion_failed": "Si è verificato un errore imprevisto durante l'eliminazione della spesa.",
+    "expense_invalid_input": "Controlla i dettagli della spesa e riprova.",
     "expense_submission_failed": "Si è verificato un errore imprevisto durante l'invio della spesa.",
     "feedback_min_length": "Il feedback deve contenere almeno 10 caratteri",
     "feedback_required": "Il feedback è obbligatorio",
@@ -311,7 +337,9 @@
       "are_settled_up": "siete pari",
       "is_settled_up": "è pari",
       "lent": "{actor, select, you {Hai prestato} other {{person} ha prestato}}",
+      "lent_amount": "{actor, select, you {Hai prestato <amount/>} other {<person/> ha prestato <amount/>}}",
       "owes": "{actor, select, you {Devi} other {{person} deve}}",
+      "owes_amount": "{actor, select, you {Devi <amount/>} other {<person/> deve <amount/>}}",
       "press_balance_info": "Premi sul saldo individuale per avviare il regolamento",
       "settled": "{actor, select, you {Hai saldato tutti i conti} other {{person} ha saldato tutti i conti}}"
     },
@@ -355,6 +383,7 @@
   "expense_participant": {
     "gets": "{actor, select, you {<person/> hai ricevuto <amount/>} other {<person/> ha ricevuto <amount/>}}",
     "owes": "{actor, select, you {<person/> devi <amount/>} other {<person/> deve <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> devi <share/> e ricevi <amount/>} other {<person/> deve <share/> e riceve <amount/>}}",
     "paid": "<person/> ha pagato <amount/>",
     "received": "<person/> ha ricevuto <amount/>"
   },
@@ -414,6 +443,9 @@
     },
     "group_statistics": {
       "first_expense": "Prima spesa",
+      "paid": "Pagato",
+      "per_person": "Spese per persona",
+      "share": "Ripartizione delle spese",
       "title": "Statistiche gruppo",
       "total_expenses": "Spese totali"
     },
@@ -440,6 +472,7 @@
       "invite_link": "Condividi il link d'invito",
       "no_members": "Nessun membro nel gruppo ancora."
     },
+    "share_invite_link": "Condividi il link di invito",
     "tabs": {
       "balances": "Saldi",
       "expenses": "Spese"
@@ -515,6 +548,21 @@
     "toggle_options": "Attiva/disattiva le opzioni per le spese ricorrenti",
     "view_recurring_page": "Visualizza pagina ricorrenze"
   },
+  "settlement": {
+    "amount": "Importo",
+    "convert_needs_balance": "Scegli un saldo aperto per convertirlo in un'altra valuta.",
+    "from": "Da",
+    "mode_convert": "Converti",
+    "mode_settle": "Salda",
+    "no_group": "Nessun gruppo",
+    "no_open_balances": "Non c'è alcun debito tra loro. Qualsiasi importo registrato diventa il nuovo saldo.",
+    "open_balances": "Saldi in sospeso",
+    "overpay_hint": "{receiverRole, select, you {Dopo dovrai {payerRole, select, you {yourself} other {{payer}}} <amount/>} other {{receiver} Dopo dovrà {payerRole, select, you {you} other {{payer}}} <amount/>}}",
+    "record_in": "Registrato in",
+    "select_person": "Seleziona",
+    "swap": "Inverti direzione",
+    "to": "A"
+  },
   "ui": {
     "added_by": "Aggiunto da",
     "and": "e",
@@ -524,6 +572,7 @@
     "deleted_by": "Eliminato da",
     "edited_by": "Modificato da",
     "expense": {
+      "fetch_rate_date": "Data del tasso di cambio",
       "for": "per",
       "from": "da",
       "paid_by": "Pagato da",

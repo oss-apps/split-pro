@@ -2,693 +2,555 @@
   "currency_list": {
     "AED": {
       "name": "Dirham arabes",
-      "name_plural": "Dirhams arabes",
-      "name_2": "Dirhams arabes"
+      "name_plural": "Dirhams arabes"
     },
     "AFN": {
       "name": "Afghani",
-      "name_plural": "Afghanis",
-      "name_2": "Afghanis"
+      "name_plural": "Afghanis"
     },
     "ALL": {
       "name": "Lek albanais",
-      "name_plural": "Leks albanais",
-      "name_2": "Leks albanais"
+      "name_plural": "Leks albanais"
     },
     "AMD": {
       "name": "Dram arménien",
-      "name_plural": "Drams arméniens",
-      "name_2": "Drams arméniens"
+      "name_plural": "Drams arméniens"
     },
     "ARS": {
       "name": "Peso argentin",
-      "name_plural": "Pesos argentins",
-      "name_2": "Pesos argentins"
+      "name_plural": "Pesos argentins"
     },
     "AUD": {
       "name": "Dollar australien",
-      "name_plural": "Dollars australiens",
-      "name_2": "Dollars australiens"
+      "name_plural": "Dollars australiens"
     },
     "AZN": {
       "name": "Manat azerbaïdjanais",
-      "name_plural": "Manats azerbaïdjanais",
-      "name_2": "Manats azerbaïdjanais"
+      "name_plural": "Manats azerbaïdjanais"
     },
     "BAM": {
       "name": "Mark convertible",
-      "name_plural": "Marks convertibles",
-      "name_2": "Marks convertibles"
+      "name_plural": "Marks convertibles"
     },
     "BDT": {
       "name": "Taka bangladais",
-      "name_plural": "Takas bangladais",
-      "name_2": "Takas bangladais"
+      "name_plural": "Takas bangladais"
     },
     "BGN": {
       "name": "Lev bulgare",
-      "name_plural": "Leva bulgares",
-      "name_2": "Leva bulgares"
+      "name_plural": "Leva bulgares"
     },
     "BHD": {
       "name": "Dinar bahreïni",
-      "name_plural": "Dinars bahreïnis",
-      "name_2": "Dinars bahreïnis"
+      "name_plural": "Dinars bahreïnis"
     },
     "BIF": {
       "name": "Franc burundais",
-      "name_plural": "Francs burundais",
-      "name_2": "Francs burundais"
+      "name_plural": "Francs burundais"
     },
     "BND": {
       "name": "Dollar Brunei",
-      "name_plural": "Dollars Brunei",
-      "name_2": "Dollars Brunei"
+      "name_plural": "Dollars Brunei"
     },
     "BOB": {
       "name": "Boliviano",
-      "name_plural": "Bolivianos",
-      "name_2": "Bolivianos"
+      "name_plural": "Bolivianos"
     },
     "BRL": {
       "name": "Réal brésilien",
-      "name_plural": "Réaux brésiliens",
-      "name_2": "Réaux brésiliens"
+      "name_plural": "Réaux brésiliens"
     },
     "BWP": {
       "name": "Pula botswanais",
-      "name_plural": "Pulas botswanais",
-      "name_2": "Pulas botswanais"
+      "name_plural": "Pulas botswanais"
     },
     "BYN": {
       "name": "Rouble biélorusse",
-      "name_plural": "Roubles biélorusses",
-      "name_2": "Roubles biélorusses"
+      "name_plural": "Roubles biélorusses"
     },
     "BZD": {
       "name": "Dollar du Belize",
-      "name_plural": "Dollars du Belize",
-      "name_2": "Dollars du Belize"
+      "name_plural": "Dollars du Belize"
     },
     "CAD": {
       "name": "Dollar canadien",
-      "name_plural": "Dollars canadiens",
-      "name_2": "Dollars canadiens"
+      "name_plural": "Dollars canadiens"
     },
     "CDF": {
       "name": "Franc congolais",
-      "name_plural": "Francs congolais",
-      "name_2": "Francs congolais"
+      "name_plural": "Francs congolais"
     },
     "CHF": {
       "name": "Franc suisse",
-      "name_plural": "Francs suisses",
-      "name_2": "Francs suisses"
+      "name_plural": "Francs suisses"
     },
     "CLP": {
       "name": "Peso chilien",
-      "name_plural": "Pesos chiliens",
-      "name_2": "Pesos chiliens"
+      "name_plural": "Pesos chiliens"
     },
     "CNY": {
       "name": "Yuan renminbi",
-      "name_plural": "Yuans renminbi",
-      "name_2": "Yuans renminbi"
+      "name_plural": "Yuans renminbi"
     },
     "COP": {
       "name": "Peso colombien",
-      "name_plural": "Pesos colombiens",
-      "name_2": "Pesos colombiens"
+      "name_plural": "Pesos colombiens"
     },
     "CRC": {
       "name": "Colón costaricien",
-      "name_plural": "Colones costariciens",
-      "name_2": "Colones costariciens"
+      "name_plural": "Colones costariciens"
     },
     "CVE": {
       "name": "Escudo cap-verdien",
-      "name_plural": "Escudos cap-verdiens",
-      "name_2": "Escudos cap-verdiens"
+      "name_plural": "Escudos cap-verdiens"
     },
     "CZK": {
       "name": "Couronne tchèque",
-      "name_plural": "Couronnes tchèques",
-      "name_2": "Couronnes tchèques"
+      "name_plural": "Couronnes tchèques"
     },
     "DJF": {
       "name": "Franc djiboutien",
-      "name_plural": "Francs djiboutiens",
-      "name_2": "Francs djiboutiens"
+      "name_plural": "Francs djiboutiens"
     },
     "DKK": {
       "name": "Couronne danoise",
-      "name_plural": "Couronnes danoises",
-      "name_2": "Couronnes danoises"
+      "name_plural": "Couronnes danoises"
     },
     "DOP": {
       "name": "Peso dominicain",
-      "name_plural": "Pesos dominicains",
-      "name_2": "Pesos dominicains"
+      "name_plural": "Pesos dominicains"
     },
     "DZD": {
       "name": "Dinar algérien",
-      "name_plural": "Dinars algériens",
-      "name_2": "Dinars algériens"
+      "name_plural": "Dinars algériens"
     },
     "EEK": {
       "name": "Couronne estonienne",
-      "name_plural": "Couronnes estoniennes",
-      "name_2": "Couronnes estoniennes"
+      "name_plural": "Couronnes estoniennes"
     },
     "EGP": {
       "name": "Livre égyptien",
-      "name_plural": "Livres égyptiens",
-      "name_2": "Livres égyptiens"
+      "name_plural": "Livres égyptiens"
     },
     "ERN": {
       "name": "Nakfa érythréen",
-      "name_plural": "Nakfas érythréens",
-      "name_2": "Nakfas érythréens"
+      "name_plural": "Nakfas érythréens"
     },
     "ETB": {
       "name": "Birr éthiopien",
-      "name_plural": "Birrs éthiopiens",
-      "name_2": "Birrs éthiopiens"
+      "name_plural": "Birrs éthiopiens"
     },
     "EUR": {
       "name": "Euro",
-      "name_plural": "Euros",
-      "name_2": "Euros"
+      "name_plural": "Euros"
     },
     "GBP": {
       "name": "Livre sterling",
-      "name_plural": "Livres sterling",
-      "name_2": "Livres sterling"
+      "name_plural": "Livres sterling"
     },
     "GEL": {
       "name": "Lari géorgien",
-      "name_plural": "Lari géorgiens",
-      "name_2": "Lari géorgiens"
+      "name_plural": "Lari géorgiens"
     },
     "GHS": {
       "name": "Cedi ghanéen",
-      "name_plural": "Cedis ghanéens",
-      "name_2": "Cedis ghanéens"
+      "name_plural": "Cedis ghanéens"
     },
     "GNF": {
       "name": "Franc guinéen",
-      "name_plural": "Francs guinéens",
-      "name_2": "Francs guinéens"
+      "name_plural": "Francs guinéens"
     },
     "GTQ": {
       "name": "Quetzal guatémaltèque",
-      "name_plural": "Quetzals guatémaltèques",
-      "name_2": "Quetzals guatémaltèques"
+      "name_plural": "Quetzals guatémaltèques"
     },
     "HKD": {
       "name": "Dollar de Hong Kong",
-      "name_plural": "Dollars de Hong Kong",
-      "name_2": "Dollars de Hong Kong"
+      "name_plural": "Dollars de Hong Kong"
     },
     "HNL": {
       "name": "Lempira hondurien",
-      "name_plural": "Lempiras honduriens",
-      "name_2": "Lempiras honduriens"
+      "name_plural": "Lempiras honduriens"
     },
     "HRK": {
       "name": "Kuna croate",
-      "name_plural": "Kunas croates",
-      "name_2": "Kunas croates"
+      "name_plural": "Kunas croates"
     },
     "HUF": {
       "name": "Forint hongrois",
-      "name_plural": "Forints hongrois",
-      "name_2": "Forints hongrois"
+      "name_plural": "Forints hongrois"
     },
     "IDR": {
       "name": "Roupie indonésienne",
-      "name_plural": "Roupies indonésiennes",
-      "name_2": "Roupies indonésiennes"
+      "name_plural": "Roupies indonésiennes"
     },
     "ILS": {
       "name": "Shekel israélien",
-      "name_plural": "Shekels israéliens",
-      "name_2": "Shekels israéliens"
+      "name_plural": "Shekels israéliens"
     },
     "INR": {
       "name": "Roupie indienne",
-      "name_plural": "Roupies indiennes",
-      "name_2": "Roupies indiennes"
+      "name_plural": "Roupies indiennes"
     },
     "IQD": {
       "name": "Dinar irakien",
-      "name_plural": "Dinars irakiens",
-      "name_2": "Dinars irakiens"
+      "name_plural": "Dinars irakiens"
     },
     "IRR": {
       "name": "Rial iranien",
-      "name_plural": "Rials iraniens",
-      "name_2": "Rials iraniens"
+      "name_plural": "Rials iraniens"
     },
     "ISK": {
       "name": "Couronne islandaise",
-      "name_plural": "Couronnes islandaises",
-      "name_2": "Couronnes islandaises"
+      "name_plural": "Couronnes islandaises"
     },
     "JMD": {
       "name": "Dollar jamaïcain",
-      "name_plural": "Dollars jamaïcains",
-      "name_2": "Dollars jamaïcains"
+      "name_plural": "Dollars jamaïcains"
     },
     "JOD": {
       "name": "Dinar jordanien",
-      "name_plural": "Dinars jordaniens",
-      "name_2": "Dinars jordaniens"
+      "name_plural": "Dinars jordaniens"
     },
     "JPY": {
       "name": "Yen japonais",
-      "name_plural": "Yens japonais",
-      "name_2": "Yens japonais"
+      "name_plural": "Yens japonais"
     },
     "KES": {
       "name": "Shilling kényan",
-      "name_plural": "Shillings kényans",
-      "name_2": "Shillings kényans"
+      "name_plural": "Shillings kényans"
     },
     "KHR": {
       "name": "Riel",
-      "name_plural": "Riels",
-      "name_2": "Riels"
+      "name_plural": "Riels"
     },
     "KMF": {
       "name": "Franc comorien",
-      "name_plural": "Francs comoriens",
-      "name_2": "Francs comoriens"
+      "name_plural": "Francs comoriens"
     },
     "KRW": {
       "name": "Won sud-coréen",
-      "name_plural": "Won sud-coréens",
-      "name_2": "Won sud-coréens"
+      "name_plural": "Won sud-coréens"
     },
     "KWD": {
       "name": "Dinar koweïtien",
-      "name_plural": "Dinars koweïtiens",
-      "name_2": "Dinars koweïtiens"
+      "name_plural": "Dinars koweïtiens"
     },
     "KZT": {
       "name": "Tenge kazakh",
-      "name_plural": "Tenges kazakhs",
-      "name_2": "Tenges kazakhs"
+      "name_plural": "Tenges kazakhs"
     },
     "LAK": {
       "name": "Kip laotien",
-      "name_plural": "Kips laotiens",
-      "name_2": "Kips laotiens"
+      "name_plural": "Kips laotiens"
     },
     "LBP": {
       "name": "Livre libanaise",
-      "name_plural": "Livres libanaises",
-      "name_2": "Livres libanaises"
+      "name_plural": "Livres libanaises"
     },
     "LKR": {
       "name": "Roupie srilankaise",
-      "name_plural": "Roupies srilankaises",
-      "name_2": "Roupies srilankaises"
+      "name_plural": "Roupies srilankaises"
     },
     "LRD": {
       "name": "Dollar libérien",
-      "name_plural": "Dollars libériens",
-      "name_2": "Dollars libériens"
+      "name_plural": "Dollars libériens"
     },
     "LSL": {
       "name": "Loti",
-      "name_plural": "Maloti",
-      "name_2": "Maloti"
+      "name_plural": "Maloti"
     },
     "LYD": {
       "name": "Dinar libyen",
-      "name_plural": "Dinars libyens",
-      "name_2": "Dinars libyens"
+      "name_plural": "Dinars libyens"
     },
     "MAD": {
       "name": "Dirham marocain",
-      "name_plural": "Dirhams marocains",
-      "name_2": "Dirhams marocains"
+      "name_plural": "Dirhams marocains"
     },
     "MDL": {
       "name": "Leu moldave",
-      "name_plural": "Lei moldaves",
-      "name_2": "Lei moldaves"
+      "name_plural": "Lei moldaves"
     },
     "MGA": {
       "name": "Ariary malgache",
-      "name_plural": "Ariary malgaches",
-      "name_2": "Ariary malgaches"
+      "name_plural": "Ariary malgaches"
     },
     "MKD": {
       "name": "Denar macédonien",
-      "name_plural": "Denars macédoniens",
-      "name_2": "Denars macédoniens"
+      "name_plural": "Denars macédoniens"
     },
     "MMK": {
       "name": "Kyat",
-      "name_plural": "Kyat",
-      "name_2": "Kyat"
+      "name_plural": "Kyat"
     },
     "MNT": {
       "name": "Tugrik",
-      "name_plural": "Tugrik",
-      "name_2": "Tugrik"
+      "name_plural": "Tugrik"
     },
     "MOP": {
       "name": "Pataca",
-      "name_plural": "Pataca",
-      "name_2": "Pataca"
+      "name_plural": "Pataca"
     },
     "MUR": {
       "name": "Roupie mauricienne",
-      "name_plural": "Roupies mauriciennes",
-      "name_2": "Roupies mauriciennes"
+      "name_plural": "Roupies mauriciennes"
     },
     "MVR": {
       "name": "Roupie maldivienne",
-      "name_plural": "Roupies maldiviennes",
-      "name_2": "Roupies maldiviennes"
+      "name_plural": "Roupies maldiviennes"
     },
     "MWK": {
       "name": "Kwacha malawien",
-      "name_plural": "Kwacha malawiens",
-      "name_2": "Kwacha malawiens"
+      "name_plural": "Kwacha malawiens"
     },
     "MXN": {
       "name": "Peso mexicain",
-      "name_plural": "Pesos mexicains",
-      "name_2": "Pesos mexicains"
+      "name_plural": "Pesos mexicains"
     },
     "MYR": {
       "name": "Ringgit malaisien",
-      "name_plural": "Ringgit malaisiens",
-      "name_2": "Ringgit malaisiens"
+      "name_plural": "Ringgit malaisiens"
     },
     "MZN": {
       "name": "Metical",
-      "name_plural": "Meticais",
-      "name_2": "Meticais"
+      "name_plural": "Meticais"
     },
     "NAD": {
       "name": "Dollar namibien",
-      "name_plural": "Dollars namibiens",
-      "name_2": "Dollars namibiens"
+      "name_plural": "Dollars namibiens"
     },
     "NGN": {
       "name": "Naira",
-      "name_plural": "Nairas",
-      "name_2": "Nairas"
+      "name_plural": "Nairas"
     },
     "NIO": {
       "name": "Córdoba d'or",
-      "name_plural": "Córdobas d'or",
-      "name_2": "Córdobas d'or"
+      "name_plural": "Córdobas d'or"
     },
     "NOK": {
       "name": "Couronne norvégienne",
-      "name_plural": "Couronnes norvégiennes",
-      "name_2": "Couronnes norvégiennes"
+      "name_plural": "Couronnes norvégiennes"
     },
     "NPR": {
       "name": "Roupie népalaise",
-      "name_plural": "Roupies népalaises",
-      "name_2": "Roupies népalaises"
+      "name_plural": "Roupies népalaises"
     },
     "NZD": {
       "name": "Dollar néo-zélandais",
-      "name_plural": "Dollars néo-zélandais",
-      "name_2": "Dollars néo-zélandais"
+      "name_plural": "Dollars néo-zélandais"
     },
     "OMR": {
       "name": "Rial omanais",
-      "name_plural": "Rials omanais",
-      "name_2": "Rials omanais"
+      "name_plural": "Rials omanais"
     },
     "PAB": {
       "name": "Balboa",
-      "name_plural": "Balboa",
-      "name_2": "Balboa"
+      "name_plural": "Balboa"
     },
     "PEN": {
       "name": "Sol",
-      "name_plural": "Soles",
-      "name_2": "Soles"
+      "name_plural": "Soles"
     },
     "PGK": {
       "name": "Kina",
-      "name_plural": "Kinas",
-      "name_2": "Kinas"
+      "name_plural": "Kinas"
     },
     "PHP": {
       "name": "Peso philippin",
-      "name_plural": "Pesos philippins",
-      "name_2": "Pesos philippins"
+      "name_plural": "Pesos philippins"
     },
     "PKR": {
       "name": "Roupie pakistanaise",
-      "name_plural": "Roupies pakistanaises",
-      "name_2": "Roupies pakistanaises"
+      "name_plural": "Roupies pakistanaises"
     },
     "PLN": {
       "name": "Złoty",
-      "name_plural": "Złotys",
-      "name_2": "Złotys"
+      "name_plural": "Złotys"
     },
     "PYG": {
       "name": "Guaraní",
-      "name_plural": "Guaranis",
-      "name_2": "Guaranis"
+      "name_plural": "Guaranis"
     },
     "QAR": {
       "name": "Riyal qatarien",
-      "name_plural": "Riyals qatariens",
-      "name_2": "Riyals qatariens"
+      "name_plural": "Riyals qatariens"
     },
     "RON": {
       "name": "Leu roumain",
-      "name_plural": "Lei roumains",
-      "name_2": "Lei roumains"
+      "name_plural": "Lei roumains"
     },
     "RSD": {
       "name": "Dinar serbe",
-      "name_plural": "Dinars serbes",
-      "name_2": "Dinars serbes"
+      "name_plural": "Dinars serbes"
     },
     "RUB": {
       "name": "Roupie russe",
-      "name_plural": "Roupies russes",
-      "name_2": "Roupies russes"
+      "name_plural": "Roupies russes"
     },
     "RWF": {
       "name": "Franc rwandais",
-      "name_plural": "Francs rwandais",
-      "name_2": "Francs rwandais"
+      "name_plural": "Francs rwandais"
     },
     "SAR": {
       "name": "Riyal saoudien",
-      "name_plural": "Riyals saoudiens",
-      "name_2": "Riyals saoudiens"
+      "name_plural": "Riyals saoudiens"
     },
     "SBD": {
       "name": "Dollar des Îles Salomon",
-      "name_plural": "Dollars des Îles Salomon",
-      "name_2": "Dollars des Îles Salomon"
+      "name_plural": "Dollars des Îles Salomon"
     },
     "SCR": {
       "name": "Roupie seychelloise",
-      "name_plural": "Roupies seychelloises",
-      "name_2": "Roupies seychelloises"
+      "name_plural": "Roupies seychelloises"
     },
     "SDG": {
       "name": "Livre soudanaise",
-      "name_plural": "Livres soudanaises",
-      "name_2": "Livres soudanaises"
+      "name_plural": "Livres soudanaises"
     },
     "SEK": {
       "name": "Couronne suédoise",
-      "name_plural": "Couronnes suédoises",
-      "name_2": "Couronnes suédoises"
+      "name_plural": "Couronnes suédoises"
     },
     "SGD": {
       "name": "Dollar de Singapour",
-      "name_plural": "Dollars de Singapour",
-      "name_2": "Dollars de Singapour"
+      "name_plural": "Dollars de Singapour"
     },
     "SHP": {
       "name": "Livre de Sainte-Hélène",
-      "name_plural": "Livres de Sainte-Hélène",
-      "name_2": "Livres de Sainte-Hélène"
+      "name_plural": "Livres de Sainte-Hélène"
     },
     "SLL": {
       "name": "Leone",
-      "name_plural": "Leones",
-      "name_2": "Leones"
+      "name_plural": "Leones"
     },
     "SOS": {
       "name": "Shilling somalien",
-      "name_plural": "Shillings somaliens",
-      "name_2": "Shillings somaliens"
+      "name_plural": "Shillings somaliens"
     },
     "SRD": {
       "name": "Dollar du Suriname",
-      "name_plural": "Dollars du Suriname",
-      "name_2": "Dollars du Suriname"
+      "name_plural": "Dollars du Suriname"
     },
     "SSP": {
       "name": "Livre sud-soudanaise",
-      "name_plural": "Livres sud-soudanaises",
-      "name_2": "Livres sud-soudanaises"
+      "name_plural": "Livres sud-soudanaises"
     },
     "STD": {
       "name": "Dobra",
-      "name_plural": "Dobras",
-      "name_2": "Dobras"
+      "name_plural": "Dobras"
     },
     "SYP": {
       "name": "Livre syrienne",
-      "name_plural": "Livres syriennes",
-      "name_2": "Livres syriennes"
+      "name_plural": "Livres syriennes"
     },
     "SZL": {
       "name": "Lilangeni",
-      "name_plural": "Emalangeni",
-      "name_2": "Emalangeni"
+      "name_plural": "Emalangeni"
     },
     "THB": {
       "name": "Baht",
-      "name_plural": "Bahts",
-      "name_2": "Bahts"
+      "name_plural": "Bahts"
     },
     "TJS": {
       "name": "Somoni",
-      "name_plural": "Somonis",
-      "name_2": "Somonis"
+      "name_plural": "Somonis"
     },
     "TMT": {
       "name": "Manat turkmène",
-      "name_plural": "Manats turkmènes",
-      "name_2": "Manats turkmènes"
+      "name_plural": "Manats turkmènes"
     },
     "TND": {
       "name": "Dinar tunisien",
-      "name_plural": "Dinars tunisiens",
-      "name_2": "Dinars tunisiens"
+      "name_plural": "Dinars tunisiens"
     },
     "TOP": {
       "name": "Paʻanga",
-      "name_plural": "Paʻanga",
-      "name_2": "Paʻanga"
+      "name_plural": "Paʻanga"
     },
     "TRY": {
       "name": "Livre turque",
-      "name_plural": "Livres turques",
-      "name_2": "Livres turques"
+      "name_plural": "Livres turques"
     },
     "TTD": {
       "name": "Dollar de Trinité-et-Tobago",
-      "name_plural": "Dollars de Trinité-et-Tobago",
-      "name_2": "Dollars de Trinité-et-Tobago"
+      "name_plural": "Dollars de Trinité-et-Tobago"
     },
     "TWD": {
       "name": "Nouveau dollar de Taïwan",
-      "name_plural": "Nouveaux dollars de Taïwan",
-      "name_2": "Nouveaux dollars de Taïwan"
+      "name_plural": "Nouveaux dollars de Taïwan"
     },
     "TZS": {
       "name": "Shilling tanzanien",
-      "name_plural": "Shillings tanzaniens",
-      "name_2": "Shillings tanzaniens"
+      "name_plural": "Shillings tanzaniens"
     },
     "UAH": {
       "name": "Hryvnia",
-      "name_plural": "Hryvnias",
-      "name_2": "Hryvnias"
+      "name_plural": "Hryvnias"
     },
     "UGX": {
       "name": "Shilling ougandais",
-      "name_plural": "Shillings ougandais",
-      "name_2": "Shillings ougandais"
+      "name_plural": "Shillings ougandais"
     },
     "USD": {
       "name": "Dollar américain",
-      "name_plural": "Dollars américains",
-      "name_2": "Dollars américains"
+      "name_plural": "Dollars américains"
     },
     "UYU": {
       "name": "Peso uruguayen",
-      "name_plural": "Pesos uruguayens",
-      "name_2": "Pesos uruguayens"
+      "name_plural": "Pesos uruguayens"
     },
     "UZS": {
       "name": "Sum",
-      "name_plural": "Sums",
-      "name_2": "Sums"
+      "name_plural": "Sums"
     },
     "VEF": {
       "name": "Bolivar souverain",
-      "name_plural": "Bolivars souverains",
-      "name_2": "Bolivars souverains"
+      "name_plural": "Bolivars souverains"
     },
     "VND": {
       "name": "Đồng",
-      "name_plural": "Đồngs",
-      "name_2": "Đồngs"
+      "name_plural": "Đồngs"
     },
     "VUV": {
       "name": "Vatu",
-      "name_plural": "Vatus",
-      "name_2": "Vatus"
+      "name_plural": "Vatus"
     },
     "WST": {
       "name": "Tālā",
-      "name_plural": "Tālā",
-      "name_2": "Tālā"
+      "name_plural": "Tālā"
     },
     "XAF": {
       "name": "Franc CFA (CEMAC)",
-      "name_plural": "Francs CFA (CEMAC)",
-      "name_2": "Francs CFA (CEMAC)"
+      "name_plural": "Francs CFA (CEMAC)"
     },
     "XCD": {
       "name": "Dollar est-caribéen",
-      "name_plural": "Dollars est-caribéens",
-      "name_2": "Dollars est-caribéens"
+      "name_plural": "Dollars est-caribéens"
     },
     "XOF": {
       "name": "Franc CFA (UEMOA)",
-      "name_plural": "Francs CFA (UEMOA)",
-      "name_2": "Francs CFA (UEMOA)"
+      "name_plural": "Francs CFA (UEMOA)"
     },
     "XPF": {
       "name": "Franc Pacifique",
-      "name_plural": "Francs Pacifique",
-      "name_2": "Francs Pacifique"
+      "name_plural": "Francs Pacifique"
     },
     "YER": {
       "name": "Riyal yéménite",
-      "name_plural": "Riyals yéménites",
-      "name_2": "Riyals yéménites"
+      "name_plural": "Riyals yéménites"
     },
     "ZAR": {
       "name": "Rand",
-      "name_plural": "Rands",
-      "name_2": "Rands"
+      "name_plural": "Rands"
     },
     "ZMW": {
       "name": "Kwacha zambien",
-      "name_plural": "Kwacha zambiens",
-      "name_2": "Kwacha zambiens"
+      "name_plural": "Kwacha zambiens"
     },
     "ZWL": {
       "name": "Dollar du Zimbabwe",
-      "name_plural": "Dollars du Zimbabwe",
-      "name_2": "Dollars du Zimbabwe"
+      "name_plural": "Dollars du Zimbabwe"
     }
   },
   "no_currency_found": "Aucune devise trouvée.",

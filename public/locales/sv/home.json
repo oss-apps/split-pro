@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Lägg till utgifter snabbare med en integration till GoCardless eller Plaid bank-API",
-      "title": "Bankanslutning"
-    },
     "currency_conversion": {
       "description": "Konvertera snabbt mellan olika valutor med hjälp av aktuella eller historiska växelkurser",
       "title": "Valutakonvertering"
+    },
+    "recurring_transactions": {
+      "description": "Skapa automatiska återkommande utgifter för hyra, prenumerationer eller andra regelbundna gemensamma kostnader",
+      "title": "Återkommande utgifter"
     },
     "debt_simplification": {
       "description": "Förenkla automatiskt gruppskulder för att minska antalet transaktioner som behövs mellan vänner",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Tillgänglig på flera språk för att göra utgiftsdelning tillgänglig över hela världen",
       "title": "Internationalisering"
+    },
+    "bank_connection": {
+      "title": "Bankanslutning",
+      "description": "Lägg till utgifter snabbare med en integration till GoCardless eller Plaid bank-API"
     },
     "import_splitwise": {
       "description": "Du behöver du inte manuellt migrera saldon. Du kan importera användare och grupper från splitwise",
@@ -40,10 +44,6 @@
       "description": "Älskar du mobila appar? Inga problem. Installera det som en PWA och du kommer inte ens att märka!",
       "title": "PWA support"
     },
-    "recurring_transactions": {
-      "description": "Skapa automatiska återkommande utgifter för hyra, prenumerationer eller andra regelbundna gemensamma kostnader",
-      "title": "Återkommande utgifter"
-    },
     "title": "Funktioner",
     "unequal_split": {
       "description": "Avancerade delningsalternativ. Efter andelar, procent eller exakta belopp.",
@@ -60,11 +60,9 @@
   "hero": {
     "add_expense_button": "Lägg till utgift",
     "star_github_button": "Betygsätt oss på github",
-    "subtitle_link": "open source",
-    "subtitle_part1": "Ett",
-    "subtitle_part2": "alternativ till SplitWise",
-    "title_highlight": "gratis",
-    "title_part1": "Dela utgifter med dina vänner helt"
+    "image_alt": "Förhandsvisning av SplitPro-appen",
+    "title_rich": "Dela utgifter med dina vänner helt <highlight>gratis</highlight>.",
+    "subtitle_rich": "Ett <sourceLink>open source</sourceLink>-alternativ till SplitWise."
   },
   "meta": {
     "description": "SplitPro: Dela utgifter med dina vänner gratis",

@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Voeg uitgaven sneller toe via een integratie met de api voor bankrekeningtransacties van GoCardless of Plaid",
-      "title": "Bank connectie"
-    },
     "currency_conversion": {
       "description": "Zet snel om tussen verschillende valuta met behulp van actuele of historische wisselkoersen",
       "title": "Valutaomrekening"
+    },
+    "recurring_transactions": {
+      "description": "Stel automatisch terugkerende kosten in voor huur, abonnementen, of andere regelmatig gedeelde kosten",
+      "title": "Terugkerende transacties"
     },
     "debt_simplification": {
       "description": "Vereenvoudig automatisch groepsuitgaven om het aantal verrichtingen tussen vrienden te verminderen",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Beschikbaar in meerdere talen zodat het delen van onkosten wereldwijd mogelijk is",
       "title": "Internationalisering"
+    },
+    "bank_connection": {
+      "title": "Bank connectie",
+      "description": "Voeg uitgaven sneller toe via een integratie met de api voor bankrekeningtransacties van GoCardless of Plaid"
     },
     "import_splitwise": {
       "description": "Saldos hoeven niet handmatig gemigreerd te worden. Je kan gebruikers en groepen importeren van Splitwise",
@@ -40,10 +44,6 @@
       "description": "Hou je van mobiele apps? We steunen je hierin. Installeer het als een PWA en je merkt geen verschil!",
       "title": "PWA ondersteuning"
     },
-    "recurring_transactions": {
-      "description": "Stel automatisch terugkerende kosten in voor huur, abonnementen, of andere regelmatig gedeelde kosten",
-      "title": "Terugkerende transacties"
-    },
     "title": "Functies",
     "unequal_split": {
       "description": "Geavanceerde deelopties. Per deel, percentage of exacte bedragen.",
@@ -60,11 +60,9 @@
   "hero": {
     "add_expense_button": "Voeg Uitgave Toe",
     "star_github_button": "Volg ons op github",
-    "subtitle_link": "open source",
-    "subtitle_part1": "Een",
-    "subtitle_part2": "alternatief voor SplitWise",
-    "title_highlight": "gratis",
-    "title_part1": "Deel uitgaven met je vrienden"
+    "image_alt": "Voorbeeld van de SplitPro-app",
+    "title_rich": "Deel uitgaven met je vrienden, helemaal <highlight>gratis</highlight>.",
+    "subtitle_rich": "Een <sourceLink>open source</sourceLink> alternatief voor SplitWise."
   },
   "meta": {
     "description": "SplitPro: Deel uitgaven gratis met je vrienden",

@@ -562,8 +562,8 @@
     "gets": "{actor, select, you {<person/> get <amount/>} other {<person/> gets <amount/>}}",
     "owes": "{actor, select, you {<person/> owe <amount/>} other {<person/> owes <amount/>}}",
     "owes_and_gets": "{actor, select, you {<person/> owe <share/> and get back <amount/>} other {<person/> owes <share/> and gets back <amount/>}}",
-    "paid": "<person/> paid <amount/>",
-    "received": "<person/> received <amount/>"
+    "paid": "{actor, select, you {<person/> paid <amount/>} other {<person/> paid <amount/>}}",
+    "received": "{actor, select, you {<person/> received <amount/>} other {<person/> received <amount/>}}"
   },
   "expense_metadata": {
     "edited_by": "{actor, select, you {Edited by you on {date}} other {Edited by {user} on {date}}}",

@@ -1,12 +1,12 @@
 {
   "features": {
-    "bank_connection": {
-      "description": "Agrega tus gastos más rápido con una integración al API de transacciones bancarias de GoCardless o Plaid",
-      "title": "Conexión con Banco"
-    },
     "currency_conversion": {
       "description": "Convierte rápidamente entre diferentes monedas usando tipos de cambio actuales o históricos",
       "title": "Conversión de moneda"
+    },
+    "recurring_transactions": {
+      "description": "Configura gastos recurrentes automáticos para la renta, suscripciones o cualquier gasto compartido regular",
+      "title": "Transacciones recurrentes"
     },
     "debt_simplification": {
       "description": "Simplifica automáticamente las deudas del grupo para reducir el número de transacciones necesarias entre amigos",
@@ -19,6 +19,10 @@
     "i18": {
       "description": "Disponible en múltiples idiomas para hacer que la división de gastos sea accesible en todo el mundo",
       "title": "Internacionalización"
+    },
+    "bank_connection": {
+      "title": "Conexión con Banco",
+      "description": "Agrega tus gastos más rápido con una integración al API de transacciones bancarias de GoCardless o Plaid"
     },
     "import_splitwise": {
       "description": "No tienes que migrar saldos manualmente. Puedes importar usuarios y grupos desde Splitwise",
@@ -56,11 +60,9 @@
   "hero": {
     "add_expense_button": "Añadir Gasto",
     "star_github_button": "Danos una estrella en GitHub",
-    "subtitle_link": "código abierto",
-    "subtitle_part1": "Una alternativa de",
-    "subtitle_part2": "a SplitWise",
-    "title_highlight": "gratis",
-    "title_part1": "Divide gastos con tus amigos"
+    "image_alt": "Vista previa de la aplicación SplitPro",
+    "title_rich": "Divide gastos con tus amigos <highlight>gratis</highlight>.",
+    "subtitle_rich": "Una alternativa de <sourceLink>código abierto</sourceLink> a SplitWise."
   },
   "meta": {
     "description": "SplitPro: Divide gastos con tus amigos gratis",

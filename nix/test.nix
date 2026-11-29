@@ -78,9 +78,10 @@ in
 
     app = {
       virtualisation.memorySize = 2048;
-      # As on osiris, the complete DATABASE_URL comes from a root-owned env file (a sops template).
-      environment.etc."split-pro/env" = {
-        text = "DATABASE_URL=postgresql://splitpro:${pkgs.lib.escapeURL dbPassword}@db:5432/splitpro\n";
+      # A root-owned password file, as from sops-nix. The trailing newline must be ignored, and
+      # the special characters must be percent-encoded in the generated DATABASE_URL.
+      environment.etc."split-pro/db-password" = {
+        text = "${dbPassword}\n";
         mode = "0400";
       };
       environment.etc."split-pro/nextauth-secret" = {
@@ -108,8 +109,13 @@ in
             issuer = "https://auth.example.com/application/o/split-pro/";
           };
         };
-        database.createLocally = false;
-        environmentFiles = [ "/etc/split-pro/env" ];
+        database = {
+          createLocally = false;
+          host = "db";
+          name = "splitpro";
+          user = "splitpro";
+          passwordFile = "/etc/split-pro/db-password";
+        };
       };
     };
   };
@@ -185,10 +191,12 @@ in
           code = local.succeed(via_nginx("/api/v1/upload", "-o /dev/null -w '%{http_code}' -F file=@/tmp/big.bin")).strip()
           assert code == "413", f"upload over the nginx limit got {code}"
 
-      with subtest("external database via environmentFiles DATABASE_URL, *File secrets"):
+      with subtest("external database via database.host and passwordFile, *File secrets"):
           db.wait_for_unit("postgresql.target")
           wait_ready(app)
           app.succeed("test ! -e /var/lib/split-pro/nextauth-secret")
+          # The password stays out of the unit definition.
+          app.fail("systemctl cat split-pro.service | grep -F hunter2")
           app.succeed("curl -sf http://127.0.0.1:3000/api/auth/providers | grep -q authentik")
           db.succeed("sudo -u postgres psql -d splitpro -tAc 'SELECT count(*) FROM _prisma_migrations' | grep -qv '^0$'")
           assert_cron_runs(db, "PGPASSWORD='${dbPassword}' psql -h 127.0.0.1 -U splitpro -d splitpro")

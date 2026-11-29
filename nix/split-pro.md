@@ -67,20 +67,38 @@ need (`database.configurePgCron`).
 
 ### External database {#module-services-split-pro-database-external}
 
-To use any other server, put a complete connection URL in an environment file. TLS and other
-connection parameters then all go in the same place:
+To use any other server, disable `database.createLocally` and point the module at the server.
+SplitPro then builds `DATABASE_URL` when it starts, so the password never ends up in the Nix
+store:
+
+```nix
+{
+  services.split-pro.database = {
+    createLocally = false;
+    host = "db.example.com"; # or the directory of a Unix socket, such as "/run/postgresql"
+    port = 5432;
+    name = "splitpro";
+    user = "splitpro";
+    passwordFile = config.sops.secrets."split-pro/db-password".path;
+  };
+}
+```
+
+For TLS or other connection parameters, put a complete connection URL in an environment file
+instead. A `DATABASE_URL` from `environmentFiles` takes precedence over `database.host`:
 
 ```nix
 {
   services.split-pro = {
     database.createLocally = false;
-    # Contains DATABASE_URL=postgresql://splitpro:<url-encoded password>@db.example.com:5432/splitpro
+    # Contains DATABASE_URL=postgresql://splitpro:<url-encoded password>@db.example.com:5432/splitpro?sslmode=require
     environmentFiles = [ config.sops.templates."split-pro.env".path ];
   };
 }
 ```
 
-Percent-encode special characters in the user name and password (`@` is `%40`, `/` is `%2F`).
+In that URL, percent-encode special characters in the user name and password (`@` is `%40`,
+`/` is `%2F`). The module does that for you with `database.host`.
 
 The server must load pg_cron, point `cron.database_name` at the SplitPro database and run jobs
 in background workers. These are the settings the module applies to a local server:

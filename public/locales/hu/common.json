@@ -395,7 +395,7 @@
       "expenses": "Költségek"
     },
     "title": "Csoportszintű kintlévőségek",
-    "share_invite_link": "Meghívólink megosztása"
+    "share_invite_link": "Meghívóhivatkozás megosztása"
   },
   "invite_message": {
     "in_splitpro": "a SplitPro-ban",
@@ -555,8 +555,8 @@
   "balance_list": {
     "pays": "{payerRole, select, you {Fizetsz {amount} összeget neki: {receiver}} other {{payer} fizet {amount} összeget neki: {receiverRole, select, you {neked} other {{receiver}}}}}",
     "gets": "{receiverRole, select, you {Kapsz {amount} összeget tőle: {payer}} other {{receiver} kap {amount} összeget tőle: {payerRole, select, you {tőled} other {{payer}}}}}",
-    "pays_amount": "{payerRole, select, you {Fizetsz <amount/> összeget neki: {receiver}} other {{payer} fizet <amount/> összeget neki: {receiverRole, select, you {neked} other {{receiver}}}}}",
-    "gets_amount": "{receiverRole, select, you {Kapsz <amount/> összeget tőle: {payer}} other {{receiver} kap <amount/> összeget tőle: {payerRole, select, you {tőled} other {{payer}}}}}"
+    "pays_amount": "{payerRole, select, you {Te <amount/> összeget fizetsz neki: {receiver}} other {{payer} <amount/> összeget fizet {receiverRole, select, you {neked} other {neki: {receiver}}}}}",
+    "gets_amount": "{receiverRole, select, you {Te <amount/> összeget kapsz tőle: {payer}} other {{receiver} <amount/> összeget kap {payerRole, select, you {tőled} other {tőle: {payer}}}}}"
   },
   "expense_participant": {
     "gets": "{actor, select, you {<person/> kapsz <amount/>} other {<person/> kap <amount/>}}",
@@ -606,16 +606,16 @@
   "settlement": {
     "amount": "Összeg",
     "convert_needs_balance": "Válassz egy nyitott egyenleget, hogy átváltsd egy másik pénznemre.",
-    "from": "Kitől",
+    "from": "Erről",
     "mode_convert": "Átváltás",
     "mode_settle": "Rendezés",
     "no_group": "Nincs csoport",
-    "no_open_balances": "Nincs köztük tartozás. Bármelyik rögzített összeg új egyenleg lesz.",
+    "no_open_balances": "Nincs tartozás közöttük. Bármilyen rögzített összeg új egyenlegként jelenik meg.",
     "open_balances": "Nyitott egyenlegek",
-    "overpay_hint": "{receiverRole, select, you {Ezután <amount/> összeggel tartozol {payerRole, select, you {magadnak} other {neki: {payer}}}} other {Ezután {receiver} <amount/> összeggel tartozik {payerRole, select, you {neked} other {neki: {payer}}}}}",
-    "record_in": "Rögzítés ide",
-    "select_person": "Válassz",
+    "overpay_hint": "{receiverRole, select, you {Ezt követően {payerRole, select, you {magadnak} other {neki: {payer}}} fogsz tartozni ennyivel: <amount/>} other {Ezt követően {receiver} {payerRole, select, you {neked} other {neki: {payer}}} fog tartozni ennyivel: <amount/>}}",
+    "record_in": "Rögzítés itt",
+    "select_person": "Kiválasztás",
     "swap": "Irány megfordítása",
-    "to": "Kinek"
+    "to": "Erre"
   }
 }

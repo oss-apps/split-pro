@@ -32,24 +32,24 @@
     "follow_on_x": "Seguici su X",
     "api_keys": {
       "title": "Chiavi API",
-      "description": "Usa le chiavi API per accedere all'API di SplitPro. Invia la chiave come",
-      "docs_prefix": "La documentazione è disponibile qui:",
-      "copy_now_notice": "Copia subito la chiave: non verrà mostrata di nuovo.",
-      "name_label": "Nome della nuova chiave",
+      "description": "Utilizza le chiavi API per accedere all'API di SplitPro. Invia la chiave come",
+      "docs_prefix": "La documentazione è disponibile all'indirizzo",
+      "copy_now_notice": "Copia subito la tua chiave — non verrà più visualizzata.",
+      "name_label": "Nuovo nome chiave",
       "name_placeholder": "es. Actual Budget",
-      "expires_label": "Scadenza (facoltativa)",
-      "expires_hint": "Scade alla fine della giornata, nel tuo fuso orario locale.",
+      "expires_label": "Scadenza (facoltativo)",
+      "expires_hint": "Scade alla fine della giornata secondo il tuo fuso orario locale.",
       "create": "Crea",
-      "last_used": "usata {date}",
+      "last_used": "usata il {date}",
       "never_used": "mai usata",
-      "expires_on": "scade {date}",
-      "empty": "Nessuna chiave API per ora.",
+      "expires_on": "scade il {date}",
+      "empty": "Ancora nessuna chiave API.",
       "messages": {
         "name_required": "Inserisci un nome per la chiave",
-        "create_failed": "Creazione della chiave API non riuscita",
-        "revoke_failed": "Revoca della chiave API non riuscita",
+        "create_failed": "Impossibile creare la chiave API",
+        "revoke_failed": "Impossibile revocare la chiave API",
         "copied": "Copiato negli appunti",
-        "copy_failed": "Copia non riuscita"
+        "copy_failed": "Impossibile copiare"
       }
     },
     "import_from_splitwise": "Importa da Splitwise",
@@ -363,8 +363,8 @@
     "group_statistics": {
       "first_expense": "Prima spesa",
       "paid": "Pagato",
-      "per_person": "Spesa per persona",
-      "share": "Quota dei costi",
+      "per_person": "Spese per persona",
+      "share": "Ripartizione delle spese",
       "title": "Statistiche gruppo",
       "total_expenses": "Spese totali"
     },
@@ -395,7 +395,7 @@
       "expenses": "Spese"
     },
     "title": "Saldi in sospeso del gruppo",
-    "share_invite_link": "Condividi il link d'invito"
+    "share_invite_link": "Condividi il link di invito"
   },
   "invite_message": {
     "in_splitpro": "in Splitpro",
@@ -555,13 +555,13 @@
   "balance_list": {
     "pays": "{payerRole, select, you {Hai pagato {amount} a {receiver}} other {{payer} ha pagato {amount} a {receiverRole, select, you {te} other {{receiver}}}}}",
     "gets": "{receiverRole, select, you {Hai ricevuto {amount} da {payer}} other {{receiver} ha ricevuto {amount} da {payerRole, select, you {te} other {{payer}}}}}",
-    "pays_amount": "{payerRole, select, you {Paghi <amount/> a {receiver}} other {{payer} paga <amount/> a {receiverRole, select, you {te} other {{receiver}}}}}",
-    "gets_amount": "{receiverRole, select, you {Ricevi <amount/> da {payer}} other {{receiver} riceve <amount/> da {payerRole, select, you {te} other {{payer}}}}}"
+    "pays_amount": "{payerRole, select, you {Hai pagato <amount/> a {receiver}} other {{payer} ha pagato <amount/> a {receiverRole, select, you {te} other {{receiver}}}}}",
+    "gets_amount": "{receiverRole, select, you {Hai ricevuto <amount/> da {payer}} other {{receiver} ha ricevuto <amount/> da {payerRole, select, you {te} other {{payer}}}}}"
   },
   "expense_participant": {
     "gets": "{actor, select, you {<person/> hai ricevuto <amount/>} other {<person/> ha ricevuto <amount/>}}",
     "owes": "{actor, select, you {<person/> devi <amount/>} other {<person/> deve <amount/>}}",
-    "owes_and_gets": "{actor, select, you {<person/> devi <share/> e ricevi indietro <amount/>} other {<person/> deve <share/> e riceve indietro <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> devi <share/> e ricevi <amount/>} other {<person/> deve <share/> e riceve <amount/>}}",
     "paid": "{actor, select, you {<person/> hai pagato <amount/>} other {<person/> ha pagato <amount/>}}",
     "received": "{actor, select, you {<person/> hai ricevuto <amount/>} other {<person/> ha ricevuto <amount/>}}"
   },
@@ -610,8 +610,8 @@
     "mode_convert": "Converti",
     "mode_settle": "Salda",
     "no_group": "Nessun gruppo",
-    "no_open_balances": "Non c'è nulla da dare o avere tra le due persone. Qualsiasi importo registrato diventa un nuovo saldo.",
-    "open_balances": "Saldi aperti",
+    "no_open_balances": "Non c'è alcun debito tra loro. Qualsiasi importo registrato diventa il nuovo saldo.",
+    "open_balances": "Saldi in sospeso",
     "overpay_hint": "{receiverRole, select, you {Dopo questa operazione dovrai <amount/> a {payerRole, select, you {te} other {{payer}}}} other {{receiver} dovrà <amount/> a {payerRole, select, you {te} other {{payer}}} dopo questa operazione}}",
     "record_in": "Registra in",
     "select_person": "Seleziona",

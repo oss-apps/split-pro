@@ -179,7 +179,8 @@ let
 in
 {
   meta = {
-    # nixpkgs: `maintainers = [ lib.maintainers.krokosik ];` once the maintainer entry exists.
+    # The maintainer entry is added in NixOS/nixpkgs#595003. In nixpkgs this is simply
+    # `maintainers = [ lib.maintainers.krokosik ];`.
     maintainers = lib.optional (lib.maintainers ? krokosik) lib.maintainers.krokosik;
     doc = ./split-pro.md;
   };
@@ -187,12 +188,7 @@ in
   options.services.split-pro = recursiveUpdate tableOptions {
     enable = lib.mkEnableOption "SplitPro, an open source alternative to Splitwise";
 
-    package = mkOption {
-      type = types.package;
-      default = pkgs.split-pro;
-      defaultText = literalExpression "pkgs.split-pro";
-      description = "The SplitPro package to use.";
-    };
+    package = lib.mkPackageOption pkgs "split-pro" { };
 
     openFirewall = mkOption {
       type = types.bool;

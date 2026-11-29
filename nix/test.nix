@@ -1,10 +1,12 @@
-# Imported by `runNixOSTest`. Expects `defaults` to import the module.
-{ pkgs, ... }:
+# Imported by `runNixOSTest`. Expects `defaults` to import the module. In nixpkgs the module
+# is in the module list already, so the copy there drops that expectation.
+{ lib, pkgs, ... }:
 let
   dbPassword = "hunter2-with/special@chars";
 in
 {
   name = "split-pro";
+  meta.maintainers = lib.optional (lib.maintainers ? krokosik) lib.maintainers.krokosik;
 
   nodes = {
     # Zero-config: local database, generated NEXTAUTH_SECRET, managed nginx in front.

@@ -153,12 +153,13 @@ pg_cron, and the app connects to its `splitpro` database as the `postgres` super
 below use these default names and run as root. Compose prefixes volume names with the project name,
 `split-pro-prod` by default.
 
-Before you start, back up the database and stop the app container, so that only one SplitPro
-instance uses the database. In the Compose project directory:
+Before you start, stop the app container and back up the database. Stopping the app first makes
+sure that the backup has every change, and that only one SplitPro instance uses the database. In
+the Compose project directory:
 
 ```console
-# docker exec splitpro-db pg_dump -U postgres -Fc splitpro > splitpro.dump
 # docker compose stop splitpro
+# docker exec splitpro-db pg_dump -U postgres -Fc splitpro > splitpro.dump
 ```
 
 Then enable the module and deploy. Move the uploads as described below, and either keep the
@@ -202,40 +203,46 @@ pg_cron is already set up in the container, so leave
 
 With the default {option}`services.split-pro.database.createLocally`, the first deploy starts
 SplitPro on an empty `split-pro` database. The app creates its tables there and schedules a
-maintenance job. Remove both before you copy the data:
+maintenance job. The steps below replace both with the data from the container.
 
-```console
-# systemctl stop split-pro
-# runuser -u postgres -- psql -d split-pro -c "DELETE FROM cron.job WHERE database = 'split-pro'"
-# runuser -u split-pro -- psql -d split-pro -c 'DROP SCHEMA public CASCADE'
-```
-
-Copy the pg_cron jobs next. Each recurring expense refers to its job by ID, so the commands below
-keep the job IDs and change only the database and role of each job:
+First export the pg_cron jobs and the app's tables to files. Run the two commands separately, and
+stop if either of them fails:
 
 ```console
 # docker exec splitpro-db psql -U postgres -d splitpro \
-    -c "COPY (SELECT jobid, schedule, command, active, jobname FROM cron.job) TO STDOUT CSV" \
-  | runuser -u postgres -- psql -d split-pro -v ON_ERROR_STOP=1 \
-    -c "CREATE TEMP TABLE old_job (jobid bigint, schedule text, command text, active boolean, jobname text)" \
-    -c "COPY old_job FROM STDIN CSV" \
-    -c "INSERT INTO cron.job (jobid, schedule, command, active, jobname, database, username, nodeport)
-        SELECT jobid, schedule, command, active, jobname, current_database(), 'split-pro', current_setting('port')::int
-        FROM old_job" \
-    -c "SELECT setval('cron.jobid_seq', (SELECT max(jobid) FROM cron.job))"
+    -c "COPY (SELECT jobid, schedule, command, active, jobname FROM cron.job) TO STDOUT CSV" > jobs.csv
+# docker exec splitpro-db pg_dump -U postgres --schema=public --no-owner --no-privileges splitpro > public.sql
 ```
 
-Then copy the tables. Load them as the `split-pro` role, so that the role owns them. The app's
-later migrations change these tables, and in PostgreSQL only the owner of a table can change it:
+Then load both in a single transaction. If any statement fails, nothing changes, and pg_cron sees
+the copied jobs only after the tables exist. Each recurring expense refers to its job by ID, so the
+jobs keep their IDs and change only their database and role. The tables are loaded as the
+`split-pro` role, so that the role owns them: the app's later migrations change these tables, and in
+PostgreSQL only the owner of a table can change it. The last query fails if `public.sql` didn't
+contain the app's tables, which rolls back the whole transaction.
 
 ```console
-# docker exec splitpro-db pg_dump -U postgres --schema=public --no-owner --no-privileges splitpro \
-  | runuser -u split-pro -- psql -d split-pro -v ON_ERROR_STOP=1 --single-transaction
+# systemctl stop split-pro
+# {
+    echo "DELETE FROM cron.job WHERE database = current_database();"
+    echo "CREATE TEMP TABLE old_job (jobid bigint, schedule text, command text, active boolean, jobname text);"
+    echo "COPY old_job FROM STDIN CSV;"; cat jobs.csv; printf '%s\n' '\.'
+    echo "INSERT INTO cron.job (jobid, schedule, command, active, jobname, database, username, nodeport)"
+    echo "  SELECT jobid, schedule, command, active, jobname, current_database(), 'split-pro',"
+    echo "    current_setting('port')::int FROM old_job;"
+    echo "SELECT setval('cron.jobid_seq', (SELECT max(jobid) FROM cron.job));"
+    echo 'SET ROLE "split-pro";'
+    echo "DROP SCHEMA public CASCADE;"
+    cat public.sql
+    echo 'SELECT count(*) FROM public."_prisma_migrations";'
+  } | runuser -u postgres -- psql -d split-pro -v ON_ERROR_STOP=1 --single-transaction -f -
 # systemctl start split-pro
 ```
 
+The files contain user data, including sessions and email addresses, so delete them afterwards.
+
 If `services.postgresql` doesn't listen on port 5432, add `-p` with its port to the `psql`
-commands. The module now sets the time zone for recurring expenses
+command. The module now sets the time zone for recurring expenses
 through {option}`services.split-pro.recurrence.timeZone`. If you changed `RECURRENCE_TIME_ZONE` or
 `RECURRENCE_TIME` in `.env`, set {option}`services.split-pro.recurrence.timeZone` and
 {option}`services.split-pro.recurrence.time` to the same values.

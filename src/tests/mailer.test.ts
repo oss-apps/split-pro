@@ -3,7 +3,7 @@ import EmailProvider from 'next-auth/providers/email';
 
 import { env } from '~/env';
 import { sendToDiscord } from '~/server/service-notification';
-import { sendInviteEmail } from '~/server/mailer';
+import { buildSignInEmail, sendInviteEmail, sendSignUpEmail } from '~/server/mailer';
 
 jest.mock('~/env', () => ({
   env: {
@@ -133,6 +133,99 @@ describe('sendInviteEmail', () => {
         'Sending invites is not enabled',
       );
     });
+  });
+});
+
+describe('buildSignInEmail', () => {
+  const code = '040046';
+  const url = `https://splitpro.example.com/api/auth/callback/email?callbackUrl=https%3A%2F%2Fsplitpro.example.com&token=${code}&email=friend%40example.com`;
+
+  // Apple does not document email code detection; this layout mirrors emails that get AutoFill.
+  describe('Apple AutoFill layout (heuristic)', () => {
+    it('labels the code as a "login code" in the subject', () => {
+      expect(buildSignInEmail(url, code).subject).toBe('Your SplitPro login code');
+    });
+
+    it('puts the code alone on its own line in the plain-text part', () => {
+      const { text } = buildSignInEmail(url, code);
+      const lines = text.split('\n');
+
+      expect(lines).toContain(code);
+      expect(lines[lines.indexOf(code) - 2]).toBe('Your SplitPro login code:');
+    });
+
+    it('puts the code alone in its own element in the HTML part', () => {
+      const { html } = buildSignInEmail(url, code);
+
+      expect(html).toEqual(
+        expect.stringContaining(`<p style="font-size:26px;font-weight:bold;">${code}</p>`),
+      );
+    });
+
+    it('includes a hidden preheader repeating the labelled code', () => {
+      const { html } = buildSignInEmail(url, code);
+
+      expect(html).toMatch(/^<div style="display:none;[^"]*">Your login code: 040046<\/div>/);
+    });
+  });
+
+  describe('content', () => {
+    it('states the expiry derived from the code lifetime', () => {
+      const { text, html } = buildSignInEmail(url, code);
+
+      expect(text).toEqual(expect.stringContaining('expires in 10 minutes'));
+      expect(html).toEqual(expect.stringContaining('expires in 10 minutes'));
+    });
+
+    it('still offers the magic link in both parts', () => {
+      const { text, html } = buildSignInEmail(url, code);
+
+      expect(text).toEqual(expect.stringContaining(`\n${url}\n`));
+      expect(html).toEqual(expect.stringContaining('>Sign in to splitpro.example.com</a>'));
+    });
+
+    it('escapes the URL in the HTML href so query separators stay valid', () => {
+      const { html } = buildSignInEmail(url, code);
+
+      expect(html).toEqual(
+        expect.stringContaining(
+          'callbackUrl=https%3A%2F%2Fsplitpro.example.com&amp;token=040046&amp;email=',
+        ),
+      );
+      expect(html).not.toEqual(expect.stringContaining('&token='));
+    });
+
+    it('escapes HTML special characters in the token', () => {
+      const { html } = buildSignInEmail(url, '<b>');
+
+      expect(html).not.toEqual(expect.stringContaining('<b>'));
+      expect(html).toEqual(expect.stringContaining('&lt;b&gt;'));
+    });
+  });
+});
+
+describe('sendSignUpEmail', () => {
+  const url = 'https://splitpro.example.com/api/auth/callback/email?token=123456';
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (env as { NODE_ENV: string }).NODE_ENV = 'production';
+  });
+
+  it('sends the AutoFill-friendly content built by buildSignInEmail', async () => {
+    mockSendMail.mockResolvedValue(mockSentMessageInfo);
+
+    await expect(sendSignUpEmail('friend@example.com', url, '123456')).resolves.toBe(true);
+
+    expect(mockSendMail).toHaveBeenCalledWith(
+      expect.objectContaining({
+        to: 'friend@example.com',
+        from: 'noreply@example.com',
+        subject: 'Your SplitPro login code',
+        text: expect.stringContaining('\n123456\n'),
+        html: expect.stringContaining('>123456</p>'),
+      }),
+    );
   });
 });
 

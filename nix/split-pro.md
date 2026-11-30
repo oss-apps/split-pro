@@ -145,23 +145,99 @@ you already have in `services.postgresql.settings.shared_preload_libraries`.
 
 Recurring expenses run at `recurrence.time` in `recurrence.timeZone` (pg_cron's `cron.timezone`).
 
-## Migrating from the Docker image {#module-services-split-pro-migrating}
+## Migrating from Docker {#module-services-split-pro-migrating}
 
-You can keep the existing database: set `DATABASE_URL` to its connection URL, as described
-above. SplitPro applies any pending schema migrations on start.
+SplitPro's Compose setup (`docker/prod/compose.yml`) runs two containers. `splitpro` is the app
+and keeps receipts and avatars in the `uploads` volume. `splitpro-db` runs PostgreSQL with
+pg_cron, and the app connects to its `splitpro` database as the `postgres` superuser. The commands
+below use these default names and run as root. Compose prefixes volume names with the project name,
+`split-pro-prod` by default.
 
-The database refers to uploaded receipts and avatars by file name, so the files have to move
-too. The Docker image
-keeps them in `/app/uploads`, usually a volume or bind mount such as
-`/var/lib/splitpro/uploads`. With the container stopped:
+Before you start, back up the database and stop the app container, so that only one SplitPro
+instance uses the database. In the Compose project directory:
+
+```console
+# docker exec splitpro-db pg_dump -U postgres -Fc splitpro > splitpro.dump
+# docker compose stop splitpro
+```
+
+Then enable the module and deploy. Move the uploads as described below, and either keep the
+database container or move the data into `services.postgresql`.
+
+### Uploads {#module-services-split-pro-migrating-uploads}
+
+The database refers to uploaded files by name, so the files have to move as well:
 
 ```console
 # systemctl stop split-pro
-# mkdir -p /var/lib/split-pro
-# cp -aT /var/lib/splitpro/uploads /var/lib/split-pro/uploads
+# cp -aT "$(docker volume inspect -f '{{.Mountpoint}}' split-pro-prod_uploads)" /var/lib/split-pro/uploads
 # chown -R split-pro:split-pro /var/lib/split-pro/uploads
 # systemctl start split-pro
 ```
 
-Or keep the old location with `uploads.directory = "/var/lib/splitpro/uploads";` and only
-change the ownership. The container usually ran as a different UID.
+### Keeping the database container {#module-services-split-pro-migrating-keep-database}
+
+In `compose.yml`, publish the database port on the loopback interface (`127.0.0.1:5432:5432`) and
+recreate the `splitpro-db` container. Then point the module at it:
+
+```nix
+{
+  services.split-pro.database = {
+    createLocally = false;
+    host = "127.0.0.1";
+    name = "splitpro";
+    user = "postgres";
+    # Contains POSTGRES_PASSWORD from the Compose .env file.
+    passwordFile = "/run/secrets/split-pro/db-password";
+  };
+}
+```
+
+pg_cron is already set up in the container, so leave
+{option}`services.split-pro.database.configurePgCron` disabled. The container's
+`RECURRENCE_TIME_ZONE` setting still applies. If you changed `RECURRENCE_TIME` in `.env`, set
+{option}`services.split-pro.recurrence.time` to the same value.
+
+### Moving the data into services.postgresql {#module-services-split-pro-migrating-move-database}
+
+With the default {option}`services.split-pro.database.createLocally`, the first deploy starts
+SplitPro on an empty `split-pro` database. The app creates its tables there and schedules a
+maintenance job. Remove both before you copy the data:
+
+```console
+# systemctl stop split-pro
+# runuser -u postgres -- psql -d split-pro -c "DELETE FROM cron.job WHERE database = 'split-pro'"
+# runuser -u split-pro -- psql -d split-pro -c 'DROP SCHEMA public CASCADE'
+```
+
+Copy the pg_cron jobs next. Each recurring expense refers to its job by ID, so the commands below
+keep the job IDs and change only the database and role of each job:
+
+```console
+# docker exec splitpro-db psql -U postgres -d splitpro \
+    -c "COPY (SELECT jobid, schedule, command, active, jobname FROM cron.job) TO STDOUT CSV" \
+  | runuser -u postgres -- psql -d split-pro -v ON_ERROR_STOP=1 \
+    -c "CREATE TEMP TABLE old_job (jobid bigint, schedule text, command text, active boolean, jobname text)" \
+    -c "COPY old_job FROM STDIN CSV" \
+    -c "INSERT INTO cron.job (jobid, schedule, command, active, jobname, database, username, nodeport)
+        SELECT jobid, schedule, command, active, jobname, current_database(), 'split-pro', current_setting('port')::int
+        FROM old_job" \
+    -c "SELECT setval('cron.jobid_seq', (SELECT max(jobid) FROM cron.job))"
+```
+
+Then copy the tables. Load them as the `split-pro` role, so that the role owns them. The app's
+later migrations change these tables, and in PostgreSQL only the owner of a table can change it:
+
+```console
+# docker exec splitpro-db pg_dump -U postgres --schema=public --no-owner --no-privileges splitpro \
+  | runuser -u split-pro -- psql -d split-pro -v ON_ERROR_STOP=1 --single-transaction
+# systemctl start split-pro
+```
+
+If `services.postgresql` doesn't listen on port 5432, add `-p` with its port to the `psql`
+commands. The module now sets the time zone for recurring expenses
+through {option}`services.split-pro.recurrence.timeZone`. If you changed `RECURRENCE_TIME_ZONE` or
+`RECURRENCE_TIME` in `.env`, set {option}`services.split-pro.recurrence.timeZone` and
+{option}`services.split-pro.recurrence.time` to the same values.
+
+Once everything works, remove the containers and their volumes with `docker compose down -v`.

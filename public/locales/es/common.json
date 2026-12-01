@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Copia tu clave ahora: no se volverá a mostrar.",
+      "create": "Crear",
+      "description": "Usa las claves de API para acceder a la API de SplitPro. Envía la clave como",
+      "docs_prefix": "La documentación está en",
+      "empty": "Aún no hay claves de API.",
+      "expires_hint": "Caduca al final del día en tu zona horaria local.",
+      "expires_label": "Caducidad (opcional)",
+      "expires_on": "caduca {date}",
+      "last_used": "usada {date}",
+      "messages": {
+        "copied": "Copiado al portapapeles",
+        "copy_failed": "No se pudo copiar",
+        "create_failed": "No se pudo crear la clave de API",
+        "name_required": "Introduce un nombre para la clave",
+        "revoke_failed": "No se pudo revocar la clave de API"
+      },
+      "name_label": "Nombre de la nueva clave",
+      "name_placeholder": "p. ej., Actual Budget",
+      "never_used": "sin usar",
+      "title": "Claves de API"
+    },
     "change_language": "Modificar idioma",
     "change_language_details": {
       "messages": {
@@ -8,6 +30,27 @@
       "no_language_found": "No se encontró ningún idioma.",
       "placeholder": "Seleccionar idioma",
       "title": "Seleccionar idioma"
+    },
+    "debug_info": "Información de depuración",
+    "debug_info_details": {
+      "copy_failed": "No se pudo copiar la información de depuración al portapapeles",
+      "description": "Copie la siguiente información cuando cree una solicitud de soporte:",
+      "git": "Git",
+      "new_version_available": "Hay una nueva versión disponible:",
+      "send_test_notification": "Enviar notificación de prueba",
+      "test_notification_failed": "No se pudo enviar la notificación de prueba",
+      "test_notification_sent": "Notificación de prueba enviada",
+      "title": "Información de Depuración",
+      "user_agent": "UserAgent",
+      "version": "Versión"
+    },
+    "default_balance_currency": "Moneda de saldo predeterminada",
+    "deletion": {
+      "action": "Eliminar cuenta",
+      "confirm": "Eliminar cuenta definitivamente",
+      "description": "Esta acción no se puede deshacer. Se eliminarán tu identidad y tus datos de inicio de sesión, y se cerrará tu sesión en todos los dispositivos. Los gastos compartidos, las notas, los recibos, la pertenencia a grupos y los saldos pendientes seguirán asociados a “Usuario eliminado”. La información personal escrita en el contenido compartido se conservará. La propiedad de los grupos pasará a otro miembro disponible cuando sea posible. Los gastos recurrentes que hayas creado se detendrán. Puedes descargar tus datos de SplitPro desde la página de la cuenta antes de continuar.",
+      "error": "No se pudo eliminar tu cuenta. Inténtalo de nuevo.",
+      "title": "¿Eliminar tu cuenta?"
     },
     "download_app": "Descargar aplicación",
     "download_app_details": {
@@ -18,7 +61,6 @@
       "video": "video"
     },
     "download_splitpro_data": "Descargar datos de SplitPro",
-    "default_balance_currency": "Moneda de saldo predeterminada",
     "edit_name": {
       "apply_avatar": "Aplicar imagen",
       "avatar_label": "Foto de perfil",
@@ -26,32 +68,10 @@
       "placeholder": "Nombre",
       "remove_avatar": "Quitar imagen",
       "select_avatar": "Seleccionar foto",
-      "zoom": "Zoom",
-      "title": "Editar nombre"
+      "title": "Editar nombre",
+      "zoom": "Zoom"
     },
     "follow_on_x": "Síguenos en X",
-    "api_keys": {
-      "title": "Claves de API",
-      "description": "Usa las claves de API para acceder a la API de SplitPro. Envía la clave como",
-      "docs_prefix": "La documentación está en",
-      "copy_now_notice": "Copia tu clave ahora: no se volverá a mostrar.",
-      "name_label": "Nombre de la nueva clave",
-      "name_placeholder": "p. ej., Actual Budget",
-      "expires_label": "Caducidad (opcional)",
-      "expires_hint": "Caduca al final del día en tu zona horaria local.",
-      "create": "Crear",
-      "last_used": "usada {date}",
-      "never_used": "sin usar",
-      "expires_on": "caduca {date}",
-      "empty": "Aún no hay claves de API.",
-      "messages": {
-        "name_required": "Introduce un nombre para la clave",
-        "create_failed": "No se pudo crear la clave de API",
-        "revoke_failed": "No se pudo revocar la clave de API",
-        "copied": "Copiado al portapapeles",
-        "copy_failed": "No se pudo copiar"
-      }
-    },
     "import_from_splitwise": "Importar Splitwise",
     "import_from_splitwise_details": {
       "choose_file": "Elegir archivo",
@@ -78,44 +98,25 @@
     "star_on_github": "Danos una estrella en GitHub",
     "submit_feedback": "Enviar comentario",
     "submit_feedback_details": {
-      "placeholder": "Introduce tus comentarios",
-      "title": "Enviar comentarios",
       "messages": {
         "submit_error": "Error al enviar los comentarios",
         "submit_success": "Comentarios enviados"
-      }
+      },
+      "placeholder": "Introduce tus comentarios",
+      "title": "Enviar comentarios"
     },
     "support_us": "Patrocínanos",
     "title": "Cuenta",
-    "write_review": "Escribir una reseña",
-    "debug_info": "Información de depuración",
-    "debug_info_details": {
-      "title": "Información de Depuración",
-      "description": "Copie la siguiente información cuando cree una solicitud de soporte:",
-      "user_agent": "UserAgent",
-      "git": "Git",
-      "version": "Versión",
-      "new_version_available": "Hay una nueva versión disponible:",
-      "copy_failed": "No se pudo copiar la información de depuración al portapapeles",
-      "send_test_notification": "Enviar notificación de prueba",
-      "test_notification_sent": "Notificación de prueba enviada",
-      "test_notification_failed": "No se pudo enviar la notificación de prueba"
-    },
-    "deletion": {
-      "action": "Eliminar cuenta",
-      "title": "¿Eliminar tu cuenta?",
-      "description": "Esta acción no se puede deshacer. Se eliminarán tu identidad y tus datos de inicio de sesión, y se cerrará tu sesión en todos los dispositivos. Los gastos compartidos, las notas, los recibos, la pertenencia a grupos y los saldos pendientes seguirán asociados a “Usuario eliminado”. La información personal escrita en el contenido compartido se conservará. La propiedad de los grupos pasará a otro miembro disponible cuando sea posible. Los gastos recurrentes que hayas creado se detendrán. Puedes descargar tus datos de SplitPro desde la página de la cuenta antes de continuar.",
-      "confirm": "Eliminar cuenta definitivamente",
-      "error": "No se pudo eliminar tu cuenta. Inténtalo de nuevo."
-    }
+    "write_review": "Escribir una reseña"
   },
   "actions": {
     "add_expense": "Añadir gasto",
     "back": "Volver",
     "cancel": "Cancelar",
     "close": "Cerrar",
-    "copy": "Copiar",
     "confirm": "Confirmar",
+    "connect": "Conectar",
+    "copy": "Copiar",
     "create": "Crear",
     "edit_expense": "Editar gasto",
     "export": "Exportar",
@@ -124,20 +125,28 @@
     "invite": "Invitar",
     "leave": "Salir",
     "next": "Siguiente",
+    "reconnect": "Reconectar",
+    "remind_later": "Recordármelo más tarde",
+    "retry": "Reintentar",
     "save": "Guardar",
     "settle_up": "Liquidar deuda",
-    "submit": "Aplicar",
-    "reconnect": "Reconectar",
-    "connect": "Conectar",
-    "remind_later": "Recordármelo más tarde",
-    "retry": "Reintentar"
+    "submit": "Aplicar"
+  },
+  "activity": {
+    "user_deleted_expense": "{actor, select, you {Eliminaste {expense}} other {{user} eliminó {expense}}}",
+    "user_paid_for_expense": "{user} pagó {amount} por {expense}",
+    "user_received_for_expense": "{user} recibió {amount} por {expense}",
+    "you_paid_amount": "Pagaste {amount}",
+    "you_paid_for_expense": "Pagaste {amount} por {expense}",
+    "you_received_amount": "Recibiste {amount}",
+    "you_received_for_expense": "Recibiste {amount} por {expense}"
   },
   "actors": {
-    "deleted_user": "Usuario eliminado",
     "all": "Todos",
+    "deleted_user": "Usuario eliminado",
     "friends": "Amigos",
-    "other_users": "Otros usuarios",
     "groups": "Grupos",
+    "other_users": "Otros usuarios",
     "owner": "Propietario",
     "you": "Tú"
   },
@@ -148,77 +157,112 @@
     "no_providers_instructions": "Configure al menos un provedor de autenticación para iniciar sesión. Consulte las",
     "otp_sent": "Hemos enviado un correo electrónico con el OTP. Por favor, revisa tu bandeja de entrada y haz clic en el enlace del correo electrónico para iniciar sesión.",
     "send_magic_link": "Envair enlace mágico",
-    "sending": "Enviando...",
+    "sending": "Enviando…",
     "setup_instructions": "intrucciones de configuración de Docker",
     "trouble_logging_in": "¿Problemas para iniciar sesión? Contacta a"
   },
+  "balance_list": {
+    "gets": "{receiverRole, select, you {Recibes {amount} de {payer}} other {{receiver} recibe {amount} de {payerRole, select, you {ti} other {{payer}}}}}",
+    "gets_amount": "{receiverRole, select, you {Recibes <amount/> de {payer}} other {{receiver} recibe <amount/> de {payerRole, select, you {ti} other {{payer}}}}}",
+    "pays": "{payerRole, select, you {Pagas {amount} a {receiver}} other {{payer} paga {amount} a {receiverRole, select, you {ti} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Pagas <amount/> a {receiver}} other {{payer} paga <amount/> a {receiverRole, select, you {ti} other {{receiver}}}}}"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} te debe {amount}",
+    "member_count": "{count, plural, =1 {# miembro} many {# miembros} other {# miembros}}",
+    "more": "{count, plural, one {# saldo más} many {# saldos más} other {# saldos más}}",
+    "you_owe_friend": "Debes {amount} a {friend}"
+  },
+  "balances": {
+    "default_split": {
+      "cleared": "División predeterminada borrada",
+      "configure": "División predeterminada",
+      "updated": "División predeterminada actualizada"
+    },
+    "user_preferences": {
+      "title": "Preferencias"
+    }
+  },
+  "bank_transactions": {
+    "choose_bank_provider": "Elija proveedor bancario",
+    "no_bank_providers_found": "No se encontraron proveedores bancarios",
+    "plaid": {
+      "bank_connected_successfully": "Banco conectado exitosamente",
+      "bank_connection_cancelled": "Conexión bancaria cancelada",
+      "bank_connection_failed": "No se pudo conectar al banco"
+    },
+    "search_bank": "Buscar banco",
+    "select_bank_provider": "Seleccionar el proveedor bancario",
+    "to_bank": "al banco"
+  },
+  "comments": {
+    "add": "Añadir un comentario",
+    "delete": "Eliminar",
+    "delete_confirm": "¿Eliminar este comentario?",
+    "edit": "Editar",
+    "edit_label": "Editar comentario",
+    "error": "No se pudo guardar el comentario",
+    "initial_label": "Añadir una nota (opcional)",
+    "initial_placeholder": "Añade detalles sobre este gasto…",
+    "placeholder": "Escribe un comentario…",
+    "post": "Publicar comentario",
+    "title": "Comentarios"
+  },
   "currency_conversion": {
+    "amount_aria_label": "Cantidad",
     "amount_to_receive": "Cantidad a recibir",
+    "converted_amount_aria_label": "Cantidad convertida",
     "description": "Convertir la cantidad a una moneda diferente.",
     "exchange_rate": "Tipo de cambio",
-    "fetching_rate": "Obteniendo tipo de cambio...",
+    "fetching_rate": "Obteniendo tipo de cambio…",
     "rate": "Tipo",
     "success_toast": "Conversión de moneda establecida exitosamente",
-    "title": "Conversión de moneda",
-    "amount_aria_label": "Cantidad",
-    "converted_amount_aria_label": "Cantidad convertida"
+    "title": "Conversión de moneda"
   },
   "errors": {
+    "add_member_failed": "No se pudo añadir al miembro al grupo",
     "currency_conversion_error": "Error al establecer la conversión de moneda",
+    "currency_conversion_failed": "Error al convertir monedas",
+    "currency_conversion_malformed": "El formato de la conversión de moneda es incorrecto",
     "email_invalid": "El correo electrónico no es válido, por favor, intenta el proceso de inicio de sesión de nuevo.",
-    "no_providers": "Error al obtener los proveedores de autenticación. Compruebe los logs del servidor.",
     "email_required": "El correo electrónico es obligatorio",
+    "expense_deletion_failed": "Se produjo un error inesperado al eliminar el gasto.",
+    "expense_invalid_input": "Revisa los datos del gasto e inténtalo de nuevo.",
+    "expense_submission_failed": "Se produjo un error inesperado al enviar el gasto.",
     "feedback_min_length": "Los comentarios deben tener al menos 10 caracteres",
     "feedback_required": "Los comentarios son obligatorios",
-    "add_member_failed": "No se pudo añadir al miembro al grupo",
+    "friend_deletion_failed": "No se pudo eliminar al amigo",
+    "group_balances_malformed": "El formato de los datos de los saldos de grupo es incorrecto. Informe del problema o intente recalcular.",
     "group_name_update_failed": "Error al actualizar el nombre del grupo",
+    "image_compression_failed": "Error al comprimir la imagen; se intentará subir el archivo original",
     "import_failed": "Error al importar el archivo",
+    "invalid_cron_expression": "Expresión \"cron\" inválida",
     "invalid_currency_code": "Código de moneda inválido {code}",
     "invalid_split": "Ajusta quién debe en este gasto antes de guardar.",
+    "invite_email_failed": "No se pudo enviar el correo de invitación. Revisa la configuración SMTP.",
     "language_change_failed": "Error al cambiar de idioma",
     "less_than": "El archivo debe ser menor que {size}MB",
-    "image_compression_failed": "Error al comprimir la imagen; se intentará subir el archivo original",
     "name_required": "El nombre es obligatorio",
+    "no_providers": "Error al obtener los proveedores de autenticación. Compruebe los logs del servidor.",
     "notification_not_supported": "Las notificaciones no están soportadas",
+    "notification_request_failed": "Error al solicitar el permiso de notificaciones",
+    "notification_subscribe_failed": "No se pudo activar la suscripción a las notificaciones",
     "otp_invalid": "OTP inválido",
     "otp_required": "El OTP es obligatorio",
+    "recurrence_delete_failed": "No fue posible eliminar la recurrencia",
+    "recurrence_update_failed": "No fue posible actualizar la recurrencia",
     "request_error": "Error al solicitar notificaciones",
     "saving_expense": "Error al guardar el gasto",
     "setting_update_failed": "Error al actualizar los ajustes",
     "signin_error": "Error al iniciar sesión: {error}",
+    "signin_failed": "Error al iniciar sesión. Inténtalo de nuevo.",
     "signup_disabled": "El registro de nuevas cuentas está deshabilitado",
     "something_went_wrong": "Algo salió mal",
     "subscribe_error": "No se pudo suscribir a la notificación",
     "unsubscribe_error": "Error al cancelar la suscripción a la notificación",
     "upload_failed": "Error al subir el archivo",
     "uploading_error": "Error al subir el fichero",
-    "valid_email": "Introduce un correo electrónico válido",
-    "group_balances_malformed": "El formato de los datos de los saldos de grupo es incorrecto. Informe del problema o intente recalcular.",
-    "currency_conversion_malformed": "El formato de la conversión de moneda es incorrecto",
-    "invalid_cron_expression": "Expresión \"cron\" inválida",
-    "currency_conversion_failed": "Error al convertir monedas",
-    "recurrence_delete_failed": "No fue posible eliminar la recurrencia",
-    "recurrence_update_failed": "No fue posible actualizar la recurrencia",
-    "notification_request_failed": "Error al solicitar el permiso de notificaciones",
-    "notification_subscribe_failed": "No se pudo activar la suscripción a las notificaciones",
-    "expense_invalid_input": "Revisa los datos del gasto e inténtalo de nuevo.",
-    "expense_submission_failed": "Se produjo un error inesperado al enviar el gasto.",
-    "expense_deletion_failed": "Se produjo un error inesperado al eliminar el gasto.",
-    "friend_deletion_failed": "No se pudo eliminar al amigo",
-    "signin_failed": "Error al iniciar sesión. Inténtalo de nuevo.",
-    "invite_email_failed": "No se pudo enviar el correo de invitación. Revisa la configuración SMTP."
-  },
-  "bank_transactions": {
-    "choose_bank_provider": "Elija proveedor bancario",
-    "select_bank_provider": "Seleccionar el proveedor bancario",
-    "search_bank": "Buscar banco",
-    "no_bank_providers_found": "No se encontraron proveedores bancarios",
-    "to_bank": "al banco",
-    "plaid": {
-      "bank_connected_successfully": "Banco conectado exitosamente",
-      "bank_connection_failed": "No se pudo conectar al banco",
-      "bank_connection_cancelled": "Conexión bancaria cancelada"
-    }
+    "valid_email": "Introduce un correo electrónico válido"
   },
   "expense_details": {
     "add_expense": "Añadir gasto",
@@ -229,11 +273,11 @@
       "pick_a_date": "Fecha",
       "select_user_or_group": {
         "add_to_split_pro": "Añadir a SplitPro",
+        "empty_image_alt": "No se encontraron usuarios",
         "note": "Nota: el envío de invitaciones está deshabilitado por ahora debido al spam",
         "only_one_group_time": "Solo puedes tener un grupo a la vez",
         "send_invite": "Enviar invitación",
-        "warning": "Advertencia: No uses enviar invitación si el correo electrónico no es válido. Usa añadir a SplitPro en su lugar. Tu cuenta será bloqueada si se abusa de esta función",
-        "empty_image_alt": "No se encontraron usuarios"
+        "warning": "Advertencia: No uses enviar invitación si el correo electrónico no es válido. Usa añadir a SplitPro en su lugar. Tu cuenta será bloqueada si se abusa de esta función"
       },
       "split_type_section": {
         "direction": {
@@ -243,6 +287,7 @@
           "you_owe": "Debes a {payer}"
         },
         "split_equally": "dividir por igual",
+        "split_equally_with_count": "dividir por igual entre {count, plural, one {# persona} many {# personas} other {# personas}}",
         "split_unequally": "dividir de forma desigual",
         "types": {
           "adjustment": {
@@ -266,8 +311,7 @@
             "title": "Cuota",
             "total_shares": "Total de cuotas"
           }
-        },
-        "split_equally_with_count": "dividir por igual entre {count, plural, one {# persona} many {# personas} other {# personas}}"
+        }
       },
       "sponsor_us": "Patrocinanos",
       "upload_file": {
@@ -282,36 +326,63 @@
         "search_friends": "Buscar amigos, grupos o añadir correo electrónico"
       }
     },
+    "already_added": "Ya se añadió",
     "balance_list": {
-      "press_balance_info": "Pulsa en el saldo individual para iniciar la liquidación de deuda",
-      "settled": "{actor, select, you {Estás al día} other {{person} está al día}}",
       "lent_amount": "{actor, select, you {Prestaste <amount/>} other {<person/> prestó <amount/>}}",
-      "owes_amount": "{actor, select, you {Debes <amount/>} other {<person/> debe <amount/>}}"
+      "owes_amount": "{actor, select, you {Debes <amount/>} other {<person/> debe <amount/>}}",
+      "press_balance_info": "Pulsa en el saldo individual para iniciar la liquidación de deuda",
+      "settled": "{actor, select, you {Estás al día} other {{person} está al día}}"
     },
+    "bank_transactions": "Transacciones bancarias",
+    "clear": "Limpiar",
     "delete_expense_details": {
       "text": "Esta acción no se puede deshacer. Esto eliminará permanentemente tu gasto.",
       "title": "¿Estás seguro?"
     },
+    "empty_state_image_alt": "Sin gastos",
     "multiple_transactions": {
-      "title": "Añadir multiples transacciones",
-      "description": "Has seleccionado varias transacciones. Elije si quieres añadirlas usando el ajuste de división actual o si quieres ajustar cada una por separado.",
       "add_all": "Añadir todas",
-      "add_one_by_one": "Añadir una por una"
+      "add_one_by_one": "Añadir una por una",
+      "description": "Has seleccionado varias transacciones. Elije si quieres añadirlas usando el ajuste de división actual o si quieres ajustar cada una por separado.",
+      "title": "Añadir multiples transacciones"
     },
-    "title": "Añadir gasto",
-    "title_mobile": "Añadir",
-    "clear": "Limpiar",
-    "bank_transactions": "Transacciones bancarias",
-    "submit_all": "Enviar todo",
-    "pending": "Pendiente",
     "no_transactions_yet": "Sin transacciones",
-    "already_added": "Ya se añadió",
+    "pending": "Pendiente",
     "receipt": {
-      "title": "Recibo del gasto",
+      "image_alt": "Recibo del gasto",
       "thumbnail_alt": "Miniatura del recibo del gasto",
-      "image_alt": "Recibo del gasto"
+      "title": "Recibo del gasto"
     },
-    "empty_state_image_alt": "Sin gastos"
+    "submit_all": "Enviar todo",
+    "title": "Añadir gasto",
+    "title_mobile": "Añadir"
+  },
+  "expense_list": {
+    "conversion_for_users": "Conversión de moneda para {payerRole, select, you {ti} other {{payer}}} y {receiverRole, select, you {ti} other {{receiver}}}",
+    "future_expense": "Gasto futuro: aún no incluido en los saldos",
+    "settlement": "{payerRole, select, you {Pagaste {amount} a {receiver}} other {{receiverRole, select, you {{payer} te pagó {amount}} other {{payer} pagó {amount} a {receiver}}}}}",
+    "upcoming_expenses": "Próximos gastos",
+    "user_paid": "{actor, select, you {Pagaste {amount}} other {{user} pagó {amount}}}",
+    "user_received": "{actor, select, you {Recibiste {amount}} other {{user} recibió {amount}}}"
+  },
+  "expense_metadata": {
+    "added_by": "{actor, select, you {Añadido por ti el {date}} other {Añadido por {user} el {date}}}",
+    "deleted_by": "{actor, select, you {Eliminado por ti el {date}} other {Eliminado por {user} el {date}}}",
+    "edited_by": "{actor, select, you {Editado por ti el {date}} other {Editado por {user} el {date}}}"
+  },
+  "expense_participant": {
+    "gets": "{actor, select, you {<person/> recibes <amount/>} other {<person/> recibe <amount/>}}",
+    "owes": "{actor, select, you {<person/> debes <amount/>} other {<person/> debe <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> debes <share/> y recuperas <amount/>} other {<person/> debe <share/> y recupera <amount/>}}",
+    "paid": "{actor, select, you {<person/> pagaste <amount/>} other {<person/> pagó <amount/>}}",
+    "received": "{actor, select, you {<person/> recibiste <amount/>} other {<person/> recibió <amount/>}}"
+  },
+  "friend": {
+    "delete_confirmation": {
+      "description": "¿Seguro que quieres continuar?",
+      "outstanding_balance": "No puedes eliminar a un amigo con saldos pendientes. Liquida primero.",
+      "title": "¿Confirmas que quieres continuar?"
+    }
   },
   "group_details": {
     "add_members": "Añadir miembros",
@@ -323,22 +394,22 @@
     "group_info": {
       "actions": "Acciones",
       "archive_group": "Archivar grupo",
-      "configure_default_split": "Configurar división predeterminada",
-      "default_split": "División predeterminada",
-      "default_balance_currency": "Moneda de saldo predeterminada",
-      "edit_group": "Editar grupo",
       "archive_group_details": {
         "can_archive": "Este grupo será archivado y ocultado de tu lista principal de grupos. Podrás acceder a él más tarde si es necesario.",
         "cant_archive": "No se puede archivar el grupo con saldos pendientes. Todos los saldos deben liquidarse primero.",
         "title": "¿Seguro que quieres archivar este grupo?"
       },
       "archived": "Archivado",
+      "configure_default_split": "Configurar división predeterminada",
+      "default_balance_currency": "Moneda de saldo predeterminada",
+      "default_split": "División predeterminada",
       "delete_group": "Eliminar grupo",
       "delete_group_details": {
         "can_delete": "Esta acción no puede deshacerse",
         "cant_delete": "No se puede eliminar el grupo hasta que todos liquiden el saldo",
         "title": "¿Estás seguro?"
       },
+      "edit_group": "Editar grupo",
       "group_created": "Grupo creado",
       "leave_group": "Abandonar grupo",
       "leave_group_details": {
@@ -369,11 +440,11 @@
       "total_expenses": "Gastos totales"
     },
     "messages": {
-      "default_split_cleared": "División predeterminada borrada",
-      "default_split_updated": "División predeterminada actualizada",
+      "balances_recalculated": "Saldos recalculados",
       "default_balance_currency_cleared": "Moneda de saldo predeterminada borrada",
       "default_balance_currency_updated": "Moneda de saldo predeterminada actualizada",
-      "balances_recalculated": "Saldos recalculados",
+      "default_split_cleared": "División predeterminada borrada",
+      "default_split_updated": "División predeterminada actualizada",
       "group_archived": "Grupo archivado",
       "group_name_updated": "Nombre del grupo actualizado"
     },
@@ -390,12 +461,12 @@
       "invite_link": "Invitar miembros",
       "no_members": "Aún no hay miembros en el grupo."
     },
+    "share_invite_link": "Compartir enlace de invitación",
     "tabs": {
       "balances": "Saldos",
       "expenses": "Gastos"
     },
-    "title": "Saldos pendientes del grupo",
-    "share_invite_link": "Compartir enlace de invitación"
+    "title": "Saldos pendientes del grupo"
   },
   "invite_message": {
     "in_splitpro": "en SlipPro",
@@ -407,201 +478,63 @@
     "description": "Divide gastos con tus amigos gratis",
     "title": "SplitPro: Divide gastos con tus amigos gratis"
   },
-  "balances": {
-    "user_preferences": {
-      "title": "Preferencias"
-    },
-    "default_split": {
-      "cleared": "División predeterminada borrada",
-      "configure": "División predeterminada",
-      "updated": "División predeterminada actualizada"
-    }
-  },
   "navigation": {
     "account": "Cuenta",
     "activity": "Actividad",
     "add": "Añadir",
     "add_expense": "Añadir Gasto",
-    "recurring": "Recurrente",
     "balances": "Saldos",
-    "groups": "Grupos"
-  },
-  "recurrence": {
-    "title": "Recurrencia",
-    "description": "Configurar recurrencia para este gasto.",
-    "cron_expression": "Expresión \"Cron\"",
-    "time_of_day": "Hora del Día",
-    "days_of_week": "Días de la Semana",
-    "days_of_month": "Días del Mes",
-    "months": "Meses",
-    "last_day": "Último día",
-    "never": "Sin recurrencia",
-    "empty": "Sin gastos recurrentes",
-    "recurring": "Recurrente",
-    "expense_for_the_amount_of": "Gasto {name} por la cantidad de {amount} {currency}",
-    "delete_title": "Eliminar Recurrencia",
-    "delete_description": "Esto detendrá futuras creaciones de gastos. Los gastos existentes creados por esta recurrencia no serán eliminados.",
-    "edit_title": "Editar Recurrencia",
-    "edit_description": "Esto modificará la programación de futuros gastos. Los gastos existentes no serán modificados.",
-    "schedule_type": {
-      "never": "Nunca",
-      "custom": "Personalizado",
-      "day": "Diariamente",
-      "month": "Mensualmente",
-      "week": "Semanalmente",
-      "year": "Anualmente"
-    },
-    "edit_confirmation_title": "Editar Gasto Recurrente",
-    "template_edit_warning": "Esto es una plantilla de un gasto recurrente. Cambios serán aplicados a todos los gastos recurrentes futuros.",
-    "derived_edit_warning": "Este gasto es parte de una recurrencia. Cambios solo afectarán este gasto.",
-    "template_delete_warning": "Esto es una plantilla de un gasto recurrente. Eliminarlo detendrá todos los gastos recurrentes futuros.",
-    "derived_delete_warning": "Este gasto es parte de una recurrencia. Solamente este gasto será eliminado. Futuros gastos recurrentes continuarán.",
-    "view_recurring_page": "Ver Página de Recurrencia",
-    "toggle_options": "Mostrar u ocultar las opciones del gasto recurrente",
-    "execution_time_loading": "Cargando la hora de ejecución…",
-    "execution_time_unavailable": "La hora de ejecución no está disponible.",
-    "next_local_run": "Próxima ejecución programada: {date} ({timeZone}, tu zona horaria).",
-    "instance_schedule": "Programación: {schedule} ({timeZone})."
-  },
-  "ui": {
-    "and": "y",
-    "delete": "Eliminar",
-    "expense": {
-      "from": "de",
-      "paid_by": "Pagado por",
-      "received_by": "Recibido por",
-      "to": "a",
-      "payer": {
-        "current_user": "Tú"
-      },
-      "recipient": {
-        "current_user": "Tú"
-      },
-      "statements": {
-        "you_lent": "Prestaste",
-        "you_owe": "Debes",
-        "you_lent_amount": "Prestaste {amount}",
-        "you_owe_amount": "Debes {amount}",
-        "you_pay_user": "Pagas a {user}",
-        "user_pays_you": "{user} te paga",
-        "user_pays_user": "{payer} paga a {receiver}"
-      },
-      "fetch_rate_date": "Fecha del tipo de cambio"
-    },
-    "expense_details": "Detalles del gasto",
-    "no_activity": "Sin actividad",
-    "search_expenses_placeholder": "Buscar gastos",
-    "clear_search": "Borrar búsqueda",
-    "not_involved": "No involucrado",
-    "not_set": "No establecido",
-    "on": "el",
-    "or": "o",
-    "outstanding_balances": "Saldos pendientes",
-    "group_people_list_empty": {
-      "no_contacts": "No hay contactos guardados que mostrar",
-      "no_matches": "Ningún contacto disponible coincide con tu búsqueda",
-      "all_added": "Todos tus contactos guardados ya están en este grupo"
-    },
-    "people_list_load_error": "No se pudieron cargar los contactos. Inténtalo de nuevo.",
-    "people_list_empty": {
-      "no_contacts": "No hay contactos ni grupos guardados que mostrar",
-      "no_matches": "Ningún contacto o grupo disponible coincide con tu búsqueda",
-      "all_added": "Todos tus contactos guardados ya están en este grupo"
-    },
-    "total_balance": "Saldo total",
-    "select_currency": "Seleccionar moneda",
-    "select_balance": "Seleccionar balance",
-    "settle_up_name": "Liquidar deuda",
-    "settled_up": "Deuda liquidada",
-    "settlement": "Liquidación",
-    "share_text": "Echa un vistazo a SplitPro. Una alternativa gratuita de código abierto a Splitwise",
-    "show_all_currencies": "Mostrar todas las monedas",
-    "today": "Hoy",
-    "in_group": "En grupo",
-    "transfer": "{senderRole, select, you {Pagas a {receiver}} other {{receiverRole, select, you {{sender} te paga} other {{sender} paga a {receiver}}}}}",
-    "invitation": {
-      "send_email": "Enviar un correo de invitación",
-      "adding": "Añadiendo…",
-      "email_help": "Solo enviaremos un enlace a SplitPro a la dirección de correo que introduzcas si aún no está verificada. Esto no inicia sesión en su nombre.",
-      "no_email_help": "No se enviará ningún correo de invitación. Quien aún no se haya registrado podrá iniciar sesión más tarde con esta dirección de correo.",
-      "disabled_help": "Los correos de invitación están deshabilitados en este servidor. Aun así, puedes añadir a alguien por correo electrónico.",
-      "draft_help": "Añadir a un participante no guarda el gasto. Si estás editando, guarda también el gasto.",
-      "group_partial_success": "Añadido al grupo, pero no se pudo enviar el correo de invitación.",
-      "expense_partial_success": "Añadido al borrador del gasto, pero no se pudo enviar el correo de invitación."
-    }
-  },
-  "friend": {
-    "delete_confirmation": {
-      "title": "¿Confirmas que quieres continuar?",
-      "description": "¿Seguro que quieres continuar?",
-      "outstanding_balance": "No puedes eliminar a un amigo con saldos pendientes. Liquida primero."
-    }
-  },
-  "activity": {
-    "you_paid_for_expense": "Pagaste {amount} por {expense}",
-    "you_received_for_expense": "Recibiste {amount} por {expense}",
-    "user_paid_for_expense": "{user} pagó {amount} por {expense}",
-    "user_received_for_expense": "{user} recibió {amount} por {expense}",
-    "user_deleted_expense": "{actor, select, you {Eliminaste {expense}} other {{user} eliminó {expense}}}",
-    "you_paid_amount": "Pagaste {amount}",
-    "you_received_amount": "Recibiste {amount}"
-  },
-  "balance_summary": {
-    "friend_owes_you": "{friend} te debe {amount}",
-    "you_owe_friend": "Debes {amount} a {friend}",
-    "more": "{count, plural, one {# saldo más} many {# saldos más} other {# saldos más}}",
-    "member_count": "{count, plural, =1 {# miembro} many {# miembros} other {# miembros}}"
-  },
-  "balance_list": {
-    "pays": "{payerRole, select, you {Pagas {amount} a {receiver}} other {{payer} paga {amount} a {receiverRole, select, you {ti} other {{receiver}}}}}",
-    "gets": "{receiverRole, select, you {Recibes {amount} de {payer}} other {{receiver} recibe {amount} de {payerRole, select, you {ti} other {{payer}}}}}",
-    "pays_amount": "{payerRole, select, you {Pagas <amount/> a {receiver}} other {{payer} paga <amount/> a {receiverRole, select, you {ti} other {{receiver}}}}}",
-    "gets_amount": "{receiverRole, select, you {Recibes <amount/> de {payer}} other {{receiver} recibe <amount/> de {payerRole, select, you {ti} other {{payer}}}}}"
-  },
-  "expense_participant": {
-    "gets": "{actor, select, you {<person/> recibes <amount/>} other {<person/> recibe <amount/>}}",
-    "owes": "{actor, select, you {<person/> debes <amount/>} other {<person/> debe <amount/>}}",
-    "owes_and_gets": "{actor, select, you {<person/> debes <share/> y recuperas <amount/>} other {<person/> debe <share/> y recupera <amount/>}}",
-    "paid": "{actor, select, you {<person/> pagaste <amount/>} other {<person/> pagó <amount/>}}",
-    "received": "{actor, select, you {<person/> recibiste <amount/>} other {<person/> recibió <amount/>}}"
-  },
-  "expense_metadata": {
-    "edited_by": "{actor, select, you {Editado por ti el {date}} other {Editado por {user} el {date}}}",
-    "deleted_by": "{actor, select, you {Eliminado por ti el {date}} other {Eliminado por {user} el {date}}}",
-    "added_by": "{actor, select, you {Añadido por ti el {date}} other {Añadido por {user} el {date}}}"
-  },
-  "expense_list": {
-    "upcoming_expenses": "Próximos gastos",
-    "future_expense": "Gasto futuro: aún no incluido en los saldos",
-    "user_paid": "{actor, select, you {Pagaste {amount}} other {{user} pagó {amount}}}",
-    "user_received": "{actor, select, you {Recibiste {amount}} other {{user} recibió {amount}}}",
-    "settlement": "{payerRole, select, you {Pagaste {amount} a {receiver}} other {{receiverRole, select, you {{payer} te pagó {amount}} other {{payer} pagó {amount} a {receiver}}}}}",
-    "conversion_for_users": "Conversión de moneda para {payerRole, select, you {ti} other {{payer}}} y {receiverRole, select, you {ti} other {{receiver}}}"
+    "groups": "Grupos",
+    "recurring": "Recurrente"
   },
   "notifications": {
-    "enable_title": "Activar notificaciones",
     "enable_description": "No te pierdas eventos importantes. Suscríbete para recibir notificaciones cuando se añadan o actualicen gastos.",
+    "enable_title": "Activar notificaciones",
     "permission_granted": "Ahora recibirás notificaciones",
     "subscribe": "Suscribirme"
   },
   "pagination": {
+    "error": "No se pudieron cargar los gastos. Inténtalo de nuevo.",
     "load_more": "Cargar más",
     "loading": "Cargando gastos",
-    "retry": "Reintentar",
-    "error": "No se pudieron cargar los gastos. Inténtalo de nuevo."
+    "retry": "Reintentar"
   },
-  "comments": {
-    "title": "Comentarios",
-    "initial_label": "Añadir una nota (opcional)",
-    "initial_placeholder": "Añade detalles sobre este gasto…",
-    "add": "Añadir un comentario",
-    "placeholder": "Escribe un comentario…",
-    "post": "Publicar comentario",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "edit_label": "Editar comentario",
-    "delete_confirm": "¿Eliminar este comentario?",
-    "error": "No se pudo guardar el comentario"
+  "recurrence": {
+    "cron_expression": "Expresión \"Cron\"",
+    "days_of_month": "Días del Mes",
+    "days_of_week": "Días de la Semana",
+    "delete_description": "Esto detendrá futuras creaciones de gastos. Los gastos existentes creados por esta recurrencia no serán eliminados.",
+    "delete_title": "Eliminar Recurrencia",
+    "derived_delete_warning": "Este gasto es parte de una recurrencia. Solamente este gasto será eliminado. Futuros gastos recurrentes continuarán.",
+    "derived_edit_warning": "Este gasto es parte de una recurrencia. Cambios solo afectarán este gasto.",
+    "description": "Configurar recurrencia para este gasto.",
+    "edit_confirmation_title": "Editar Gasto Recurrente",
+    "edit_description": "Esto modificará la programación de futuros gastos. Los gastos existentes no serán modificados.",
+    "edit_title": "Editar Recurrencia",
+    "empty": "Sin gastos recurrentes",
+    "execution_time_loading": "Cargando la hora de ejecución…",
+    "execution_time_unavailable": "La hora de ejecución no está disponible.",
+    "expense_for_the_amount_of": "Gasto {name} por la cantidad de {amount} {currency}",
+    "instance_schedule": "Programación: {schedule} ({timeZone}).",
+    "last_day": "Último día",
+    "months": "Meses",
+    "never": "Sin recurrencia",
+    "next_local_run": "Próxima ejecución programada: {date} ({timeZone}, tu zona horaria).",
+    "recurring": "Recurrente",
+    "schedule_type": {
+      "custom": "Personalizado",
+      "day": "Diariamente",
+      "month": "Mensualmente",
+      "never": "Nunca",
+      "week": "Semanalmente",
+      "year": "Anualmente"
+    },
+    "template_delete_warning": "Esto es una plantilla de un gasto recurrente. Eliminarlo detendrá todos los gastos recurrentes futuros.",
+    "template_edit_warning": "Esto es una plantilla de un gasto recurrente. Cambios serán aplicados a todos los gastos recurrentes futuros.",
+    "time_of_day": "Hora del Día",
+    "title": "Recurrencia",
+    "toggle_options": "Mostrar u ocultar las opciones del gasto recurrente",
+    "view_recurring_page": "Ver Página de Recurrencia"
   },
   "settlement": {
     "amount": "Cantidad",
@@ -617,5 +550,72 @@
     "select_person": "Seleccionar",
     "swap": "Invertir dirección",
     "to": "A"
+  },
+  "ui": {
+    "and": "y",
+    "clear_search": "Borrar búsqueda",
+    "delete": "Eliminar",
+    "expense": {
+      "fetch_rate_date": "Fecha del tipo de cambio",
+      "from": "de",
+      "paid_by": "Pagado por",
+      "payer": {
+        "current_user": "Tú"
+      },
+      "received_by": "Recibido por",
+      "recipient": {
+        "current_user": "Tú"
+      },
+      "statements": {
+        "user_pays_user": "{payer} paga a {receiver}",
+        "user_pays_you": "{user} te paga",
+        "you_lent": "Prestaste",
+        "you_lent_amount": "Prestaste {amount}",
+        "you_owe": "Debes",
+        "you_owe_amount": "Debes {amount}",
+        "you_pay_user": "Pagas a {user}"
+      },
+      "to": "a"
+    },
+    "expense_details": "Detalles del gasto",
+    "group_people_list_empty": {
+      "all_added": "Todos tus contactos guardados ya están en este grupo",
+      "no_contacts": "No hay contactos guardados que mostrar",
+      "no_matches": "Ningún contacto disponible coincide con tu búsqueda"
+    },
+    "in_group": "En grupo",
+    "invitation": {
+      "adding": "Añadiendo…",
+      "disabled_help": "Los correos de invitación están deshabilitados en este servidor. Aun así, puedes añadir a alguien por correo electrónico.",
+      "draft_help": "Añadir a un participante no guarda el gasto. Si estás editando, guarda también el gasto.",
+      "email_help": "Solo enviaremos un enlace a SplitPro a la dirección de correo que introduzcas si aún no está verificada. Esto no inicia sesión en su nombre.",
+      "expense_partial_success": "Añadido al borrador del gasto, pero no se pudo enviar el correo de invitación.",
+      "group_partial_success": "Añadido al grupo, pero no se pudo enviar el correo de invitación.",
+      "no_email_help": "No se enviará ningún correo de invitación. Quien aún no se haya registrado podrá iniciar sesión más tarde con esta dirección de correo.",
+      "send_email": "Enviar un correo de invitación"
+    },
+    "no_activity": "Sin actividad",
+    "not_involved": "No involucrado",
+    "not_set": "No establecido",
+    "on": "el",
+    "or": "o",
+    "outstanding_balances": "Saldos pendientes",
+    "people_list_empty": {
+      "all_added": "Todos tus contactos guardados ya están en este grupo",
+      "no_contacts": "No hay contactos ni grupos guardados que mostrar",
+      "no_matches": "Ningún contacto o grupo disponible coincide con tu búsqueda"
+    },
+    "people_list_load_error": "No se pudieron cargar los contactos. Inténtalo de nuevo.",
+    "search_expenses_placeholder": "Buscar gastos",
+    "select_balance": "Seleccionar balance",
+    "select_currency": "Seleccionar moneda",
+    "settle_up_name": "Liquidar deuda",
+    "settled_up": "Deuda liquidada",
+    "settlement": "Liquidación",
+    "share_text": "Echa un vistazo a SplitPro. Una alternativa gratuita de código abierto a Splitwise",
+    "show_all_currencies": "Mostrar todas las monedas",
+    "today": "Hoy",
+    "total_balance": "Saldo total",
+    "transfer": "{senderRole, select, you {Pagas a {receiver}} other {{receiverRole, select, you {{sender} te paga} other {{sender} paga a {receiver}}}}}"
   }
 }

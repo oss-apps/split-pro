@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Kopiera nyckeln nu — den visas inte igen.",
+      "create": "Skapa",
+      "description": "Använd API-nycklar för att komma åt SplitPro API. Skicka nyckeln som",
+      "docs_prefix": "Dokumentation finns på",
+      "empty": "Inga API-nycklar ännu.",
+      "expires_hint": "Går ut i slutet av dagen i din lokala tidszon.",
+      "expires_label": "Går ut (valfritt)",
+      "expires_on": "går ut {date}",
+      "last_used": "använd {date}",
+      "messages": {
+        "copied": "Kopierat till urklipp",
+        "copy_failed": "Det gick inte att kopiera",
+        "create_failed": "Det gick inte att skapa API-nyckeln",
+        "name_required": "Ange ett namn för nyckeln",
+        "revoke_failed": "Det gick inte att återkalla API-nyckeln"
+      },
+      "name_label": "Namn på ny nyckel",
+      "name_placeholder": "t.ex. Actual Budget",
+      "never_used": "aldrig använd",
+      "title": "API-nycklar"
+    },
     "change_language": "Ändra språk",
     "change_language_details": {
       "messages": {
@@ -8,6 +30,27 @@
       "no_language_found": "Inget språk hittades.",
       "placeholder": "Välj ett språk",
       "title": "Välj ett språk"
+    },
+    "debug_info": "Debug info",
+    "debug_info_details": {
+      "copy_failed": "Misslyckades med att kopiera felsökningsinformation till urklipp",
+      "description": "Klistra in informationen nedan när du skapar en supportförfrågan:",
+      "git": "Git",
+      "new_version_available": "En ny version finns tillgänglig:",
+      "send_test_notification": "Skicka test notifikation",
+      "test_notification_failed": "Kunde inte skicka test notifikation",
+      "test_notification_sent": "Test notifikation skickat",
+      "title": "Debug Information",
+      "user_agent": "Användaragent",
+      "version": "Version"
+    },
+    "default_balance_currency": "Standardsaldovaluta",
+    "deletion": {
+      "action": "Radera konto",
+      "confirm": "Radera kontot permanent",
+      "description": "Detta kan inte ångras. Din identitet och dina inloggningsuppgifter tas bort, och du loggas ut på alla enheter. Delade utgifter, anteckningar, kvitton, gruppmedlemskap och utestående saldon finns kvar under ”Raderad användare”. Personlig information som skrivits i delat innehåll finns kvar. Gruppägarskap överförs till en annan tillgänglig medlem där det är möjligt. Återkommande utgifter som du har skapat upphör. Du kan ladda ner dina SplitPro-data från kontosidan innan du fortsätter.",
+      "error": "Det gick inte att radera ditt konto. Försök igen.",
+      "title": "Radera ditt konto?"
     },
     "download_app": "Ladda ner app",
     "download_app_details": {
@@ -18,7 +61,6 @@
       "video": "video"
     },
     "download_splitpro_data": "Ladda ner SplitPro data",
-    "default_balance_currency": "Standardsaldovaluta",
     "edit_name": {
       "apply_avatar": "Använd avatar",
       "avatar_label": "Profil bild",
@@ -26,32 +68,10 @@
       "placeholder": "Ange namn",
       "remove_avatar": "Ta bort avatar",
       "select_avatar": "Välj bild",
-      "zoom": "Zooma",
-      "title": "Redigera detaljer"
+      "title": "Redigera detaljer",
+      "zoom": "Zooma"
     },
     "follow_on_x": "Följ oss på X",
-    "api_keys": {
-      "title": "API-nycklar",
-      "description": "Använd API-nycklar för att komma åt SplitPro API. Skicka nyckeln som",
-      "docs_prefix": "Dokumentation finns på",
-      "copy_now_notice": "Kopiera nyckeln nu — den visas inte igen.",
-      "name_label": "Namn på ny nyckel",
-      "name_placeholder": "t.ex. Actual Budget",
-      "expires_label": "Går ut (valfritt)",
-      "expires_hint": "Går ut i slutet av dagen i din lokala tidszon.",
-      "create": "Skapa",
-      "last_used": "använd {date}",
-      "never_used": "aldrig använd",
-      "expires_on": "går ut {date}",
-      "empty": "Inga API-nycklar ännu.",
-      "messages": {
-        "name_required": "Ange ett namn för nyckeln",
-        "create_failed": "Det gick inte att skapa API-nyckeln",
-        "revoke_failed": "Det gick inte att återkalla API-nyckeln",
-        "copied": "Kopierat till urklipp",
-        "copy_failed": "Det gick inte att kopiera"
-      }
-    },
     "import_from_splitwise": "Importera från Splitwise",
     "import_from_splitwise_details": {
       "choose_file": "Välj fil",
@@ -78,44 +98,25 @@
     "star_on_github": "Betygsätt oss på GitHub",
     "submit_feedback": "Skicka feedback",
     "submit_feedback_details": {
-      "placeholder": "Skriv din feedback",
-      "title": "Skicka feedback",
       "messages": {
         "submit_error": "Det gick inte att skicka feedback",
         "submit_success": "Feedback skickad"
-      }
+      },
+      "placeholder": "Skriv din feedback",
+      "title": "Skicka feedback"
     },
     "support_us": "Sponsra oss",
     "title": "Konto",
-    "write_review": "Skriv en recension",
-    "debug_info": "Debug info",
-    "debug_info_details": {
-      "title": "Debug Information",
-      "description": "Klistra in informationen nedan när du skapar en supportförfrågan:",
-      "user_agent": "Användaragent",
-      "git": "Git",
-      "version": "Version",
-      "new_version_available": "En ny version finns tillgänglig:",
-      "copy_failed": "Misslyckades med att kopiera felsökningsinformation till urklipp",
-      "send_test_notification": "Skicka test notifikation",
-      "test_notification_sent": "Test notifikation skickat",
-      "test_notification_failed": "Kunde inte skicka test notifikation"
-    },
-    "deletion": {
-      "action": "Radera konto",
-      "title": "Radera ditt konto?",
-      "description": "Detta kan inte ångras. Din identitet och dina inloggningsuppgifter tas bort, och du loggas ut på alla enheter. Delade utgifter, anteckningar, kvitton, gruppmedlemskap och utestående saldon finns kvar under ”Raderad användare”. Personlig information som skrivits i delat innehåll finns kvar. Gruppägarskap överförs till en annan tillgänglig medlem där det är möjligt. Återkommande utgifter som du har skapat upphör. Du kan ladda ner dina SplitPro-data från kontosidan innan du fortsätter.",
-      "confirm": "Radera kontot permanent",
-      "error": "Det gick inte att radera ditt konto. Försök igen."
-    }
+    "write_review": "Skriv en recension"
   },
   "actions": {
     "add_expense": "Lägg till utgift",
     "back": "Tillbaka",
     "cancel": "Avbryt",
     "close": "Stäng",
-    "copy": "Kopiera",
     "confirm": "Bekräfta",
+    "connect": "Anslut",
+    "copy": "Kopiera",
     "create": "Skapa",
     "edit_expense": "Redigera utgift",
     "export": "Exportera",
@@ -124,20 +125,28 @@
     "invite": "Bjud in",
     "leave": "Lämna",
     "next": "Nästa",
+    "reconnect": "Återanslut",
+    "remind_later": "Påminn mig senare",
+    "retry": "Försök igen",
     "save": "Spara",
     "settle_up": "Gör kvitt",
-    "submit": "Skicka",
-    "reconnect": "Återanslut",
-    "connect": "Anslut",
-    "remind_later": "Påminn mig senare",
-    "retry": "Försök igen"
+    "submit": "Skicka"
+  },
+  "activity": {
+    "user_deleted_expense": "{actor, select, you {Du raderade {expense}} other {{user} raderade {expense}}}",
+    "user_paid_for_expense": "{user} betalade {amount} för {expense}",
+    "user_received_for_expense": "{user} fick {amount} för {expense}",
+    "you_paid_amount": "Du betalade {amount}",
+    "you_paid_for_expense": "Du betalade {amount} för {expense}",
+    "you_received_amount": "Du fick {amount}",
+    "you_received_for_expense": "Du fick {amount} för {expense}"
   },
   "actors": {
-    "deleted_user": "Raderad användare",
     "all": "Alla",
+    "deleted_user": "Raderad användare",
     "friends": "Vänner",
-    "other_users": "Andra användare",
     "groups": "Grupper",
+    "other_users": "Andra användare",
     "owner": "Ägare",
     "you": "Du"
   },
@@ -148,77 +157,112 @@
     "no_providers_instructions": "Vänligen konfigurera minst en autentiseringsleverantör för att logga in. Se",
     "otp_sent": "Vi har skickat ett mail med OTP. Kontrollera din inkorg och klicka på länken i mailet för att logga in.",
     "send_magic_link": "Skicka magisk länk",
-    "sending": "Skickar...",
+    "sending": "Skickar…",
     "setup_instructions": "Docker-installationsinstruktioner",
     "trouble_logging_in": "Problem med att logga in? Kontakta"
   },
+  "balance_list": {
+    "gets": "{receiverRole, select, you {Du får {amount} från {payer}} other {{receiver} får {amount} från {payerRole, select, you {dig} other {{payer}}}}}",
+    "gets_amount": "{receiverRole, select, you {Du får <amount/> från {payer}} other {{receiver} får <amount/> från {payerRole, select, you {dig} other {{payer}}}}}",
+    "pays": "{payerRole, select, you {Du betalar {amount} till {receiver}} other {{payer} betalar {amount} till {receiverRole, select, you {dig} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Du betalar <amount/> till {receiver}} other {{payer} betalar <amount/> till {receiverRole, select, you {dig} other {{receiver}}}}}"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} är skyldig dig {amount}",
+    "member_count": "{count, plural, =1 {# medlem} other {# medlemmar}}",
+    "more": "{count, plural, one {# saldo till} other {# saldon till}}",
+    "you_owe_friend": "Du är skyldig {friend} {amount}"
+  },
+  "balances": {
+    "default_split": {
+      "cleared": "Standard delning rensad",
+      "configure": "Standard delning",
+      "updated": "Standard delning uppdaterad"
+    },
+    "user_preferences": {
+      "title": "Egenskaper"
+    }
+  },
+  "bank_transactions": {
+    "choose_bank_provider": "Välj bank",
+    "no_bank_providers_found": "Ingen bank hittades",
+    "plaid": {
+      "bank_connected_successfully": "Bank ansluten",
+      "bank_connection_cancelled": "Anslutning till banken blev avbruten",
+      "bank_connection_failed": "Kunde inte ansluta till banken"
+    },
+    "search_bank": "Sök bank",
+    "select_bank_provider": "Välj bank",
+    "to_bank": "bank"
+  },
+  "comments": {
+    "add": "Lägg till en kommentar",
+    "delete": "Radera",
+    "delete_confirm": "Radera den här kommentaren?",
+    "edit": "Redigera",
+    "edit_label": "Redigera kommentar",
+    "error": "Det gick inte att spara kommentaren",
+    "initial_label": "Lägg till en anteckning (valfritt)",
+    "initial_placeholder": "Lägg till detaljer om den här utgiften…",
+    "placeholder": "Skriv en kommentar…",
+    "post": "Publicera kommentar",
+    "title": "Kommentarer"
+  },
   "currency_conversion": {
+    "amount_aria_label": "Belopp",
     "amount_to_receive": "Belopp att ta emot",
+    "converted_amount_aria_label": "Omräknat belopp",
     "description": "Konvertera beloppet till en annan valuta.",
     "exchange_rate": "Växelkurs",
-    "fetching_rate": "Hämtar kurs...",
+    "fetching_rate": "Hämtar kurs…",
     "rate": "Kurs",
     "success_toast": "Valutaomvandling inställd",
-    "title": "Valutaomvandling",
-    "amount_aria_label": "Belopp",
-    "converted_amount_aria_label": "Omräknat belopp"
+    "title": "Valutaomvandling"
   },
   "errors": {
+    "add_member_failed": "Misslyckades med att lägga till medlem till grupp",
     "currency_conversion_error": "Fel vid valutaomvandling",
+    "currency_conversion_failed": "Misslyckades med att konvertera valutor",
+    "currency_conversion_malformed": "Valutakonverteringsdata är felaktig",
     "email_invalid": "Email är ogiltlig, försök igen.",
-    "no_providers": "Fel vid hämtning av autentiseringsleverantörer. Kontrollera serverloggarna.",
     "email_required": "Email krävs",
+    "expense_deletion_failed": "Ett oväntat fel uppstod när utgiften raderades.",
+    "expense_invalid_input": "Kontrollera utgiftsuppgifterna och försök igen.",
+    "expense_submission_failed": "Ett oväntat fel uppstod när utgiften skickades.",
     "feedback_min_length": "Feedback måste vara minst 10 tecken",
     "feedback_required": "Feedback krävs",
-    "add_member_failed": "Misslyckades med att lägga till medlem till grupp",
+    "friend_deletion_failed": "Det gick inte att ta bort vännen",
+    "group_balances_malformed": "Gruppens saldon är felaktiga. Vänligen rapportera ett problem eller försök räkna om.",
     "group_name_update_failed": "Fel vid uppdatering av gruppnamn",
+    "image_compression_failed": "Bildkomprimering misslyckades, försöker ladda upp originalfilen",
     "import_failed": "Fel vid import",
+    "invalid_cron_expression": "Ogiltigt cron‑uttryck",
     "invalid_currency_code": "Ogiltig valutakod {code}",
     "invalid_split": "Justera vem som står för denna utgift innan du sparar.",
+    "invite_email_failed": "Det gick inte att skicka inbjudan via e-post. Kontrollera SMTP-konfigurationen.",
     "language_change_failed": "Fel vid ändring av språk",
     "less_than": "Filen ska vara mindre än {size}MB",
-    "image_compression_failed": "Bildkomprimering misslyckades, försöker ladda upp originalfilen",
     "name_required": "Namn krävs",
+    "no_providers": "Fel vid hämtning av autentiseringsleverantörer. Kontrollera serverloggarna.",
     "notification_not_supported": "Notifikationer stöds inte",
+    "notification_request_failed": "Fel vid begäran om aviseringsbehörighet",
+    "notification_subscribe_failed": "Det går inte att prenumerera på aviseringar",
     "otp_invalid": "Ogiltlig OTP",
     "otp_required": "OTP krävs",
+    "recurrence_delete_failed": "Misslyckades med att ta bort återkommande händelse",
+    "recurrence_update_failed": "Misslyckades med att uppdatera återkommande händelse",
     "request_error": "Fel vid begäran om notifikationer",
     "saving_expense": "Fel vid sparande av utgift",
     "setting_update_failed": "Misslyckades med att uppdatera inställning",
     "signin_error": "Ett fel uppstod vid inloggning: {error}",
+    "signin_failed": "Inloggningen misslyckades. Försök igen.",
     "signup_disabled": "Registrering av nya konton är inaktiverat",
     "something_went_wrong": "Något gick fel",
     "subscribe_error": "Kan inte prenumerera på notifikationer",
     "unsubscribe_error": "Fel vid avslutning av prenumeration",
     "upload_failed": "Uppladdning misslyckades",
     "uploading_error": "Fel vid uppladdning av fil",
-    "valid_email": "Ange giltig e-post",
-    "group_balances_malformed": "Gruppens saldon är felaktiga. Vänligen rapportera ett problem eller försök räkna om.",
-    "currency_conversion_malformed": "Valutakonverteringsdata är felaktig",
-    "invalid_cron_expression": "Ogiltigt cron‑uttryck",
-    "currency_conversion_failed": "Misslyckades med att konvertera valutor",
-    "recurrence_delete_failed": "Misslyckades med att ta bort återkommande händelse",
-    "recurrence_update_failed": "Misslyckades med att uppdatera återkommande händelse",
-    "notification_request_failed": "Fel vid begäran om aviseringsbehörighet",
-    "notification_subscribe_failed": "Det går inte att prenumerera på aviseringar",
-    "expense_invalid_input": "Kontrollera utgiftsuppgifterna och försök igen.",
-    "expense_submission_failed": "Ett oväntat fel uppstod när utgiften skickades.",
-    "expense_deletion_failed": "Ett oväntat fel uppstod när utgiften raderades.",
-    "friend_deletion_failed": "Det gick inte att ta bort vännen",
-    "signin_failed": "Inloggningen misslyckades. Försök igen.",
-    "invite_email_failed": "Det gick inte att skicka inbjudan via e-post. Kontrollera SMTP-konfigurationen."
-  },
-  "bank_transactions": {
-    "choose_bank_provider": "Välj bank",
-    "select_bank_provider": "Välj bank",
-    "search_bank": "Sök bank",
-    "no_bank_providers_found": "Ingen bank hittades",
-    "to_bank": "bank",
-    "plaid": {
-      "bank_connected_successfully": "Bank ansluten",
-      "bank_connection_failed": "Kunde inte ansluta till banken",
-      "bank_connection_cancelled": "Anslutning till banken blev avbruten"
-    }
+    "valid_email": "Ange giltig e-post"
   },
   "expense_details": {
     "add_expense": "Lägg till utgift",
@@ -228,12 +272,12 @@
       "description_placeholder": "Ange beskrivning",
       "pick_a_date": "Välj datum",
       "select_user_or_group": {
-        "add_to_split_pro": "Lägg till i SplitPro",
-        "note": "Notera: Skicka inbjudan är för tillfället inaktiverat på grund av spam",
+        "add_to_split_pro": "Lägg till utgift",
+        "empty_image_alt": "Inga användare hittades",
+        "note": "E-postinbjudningar är inaktiverade. Du kan fortfarande lägga till någon via e-post utan att skicka en inbjudan.",
         "only_one_group_time": "Du kan bara välja en grupp åt gången",
-        "send_invite": "Skicka inbjudan till användare",
-        "warning": "Varning: Skicka inte en inbjudan om det är ogiltig e-postadress. Använd istället lägg till i SplitPro. Ditt konto kommer att blockeras om denna funktion används felaktigt",
-        "empty_image_alt": "Inga användare hittades"
+        "send_invite": "Lägg till med e-postinbjudan",
+        "warning": "Båda knapparna lägger till personen i denna utkastsutgift. Spara utgiften när du är klar. Alternativet för inbjudan skickar en länk till SplitPro via e-post, men endast om personens e-postadress inte är verifierad; det innebär inte att personen loggas in."
       },
       "split_type_section": {
         "direction": {
@@ -243,6 +287,7 @@
           "you_owe": "Du är skyldig {payer}"
         },
         "split_equally": "dela lika",
+        "split_equally_with_count": "dela lika mellan {count, plural, one {# person} other {# personer}}",
         "split_unequally": "dela ojämnt",
         "types": {
           "adjustment": {
@@ -266,8 +311,7 @@
             "title": "Dela",
             "total_shares": "Totala delningar"
           }
-        },
-        "split_equally_with_count": "dela lika mellan {count, plural, one {# person} other {# personer}}"
+        }
       },
       "sponsor_us": "Sponsra oss",
       "upload_file": {
@@ -282,36 +326,63 @@
         "search_friends": "Sök vänner, grupper eller lägg till via email"
       }
     },
+    "already_added": "Redan tillagd",
     "balance_list": {
-      "press_balance_info": "Tryck på enskild saldo för att göra kvitt",
-      "settled": "{actor, select, you {Du är kvitt} other {{person} är kvitt}}",
       "lent_amount": "{actor, select, you {Du lånade ut <amount/>} other {<person/> lånade ut <amount/>}}",
-      "owes_amount": "{actor, select, you {Du är skyldig <amount/>} other {<person/> är skyldig <amount/>}}"
+      "owes_amount": "{actor, select, you {Du är skyldig <amount/>} other {<person/> är skyldig <amount/>}}",
+      "press_balance_info": "Tryck på enskild saldo för att göra kvitt",
+      "settled": "{actor, select, you {Du är kvitt} other {{person} är kvitt}}"
     },
+    "bank_transactions": "Transaktioner",
+    "clear": "Rensa",
     "delete_expense_details": {
       "text": "Denna åtgärd går inte att ångra. Denna utgift kommer att raderas permanent.",
       "title": "Är du helt säker?"
     },
+    "empty_state_image_alt": "Inga utgifter",
     "multiple_transactions": {
-      "title": "Lägg till flera transaktioner",
-      "description": "Du har valt flera transaktioner. Välj om du vill lägga till alla direkt med de nuvarande inställningar eller justera en och en.",
       "add_all": "Lägg till alla",
-      "add_one_by_one": "Lägg till en och en"
+      "add_one_by_one": "Lägg till en och en",
+      "description": "Du har valt flera transaktioner. Välj om du vill lägga till alla direkt med de nuvarande inställningar eller justera en och en.",
+      "title": "Lägg till flera transaktioner"
     },
-    "title": "Lägg till utgift",
-    "title_mobile": "Lägg till",
-    "clear": "Rensa",
-    "bank_transactions": "Transaktioner",
-    "submit_all": "Skicka alla",
-    "pending": "Reserverad",
     "no_transactions_yet": "Inga transaktioner ännu",
-    "already_added": "Redan tillagd",
+    "pending": "Reserverad",
     "receipt": {
-      "title": "Utgiftskvitto",
+      "image_alt": "Utgiftskvitto",
       "thumbnail_alt": "Miniatyr av utgiftskvitto",
-      "image_alt": "Utgiftskvitto"
+      "title": "Utgiftskvitto"
     },
-    "empty_state_image_alt": "Inga utgifter"
+    "submit_all": "Skicka alla",
+    "title": "Lägg till utgift",
+    "title_mobile": "Lägg till"
+  },
+  "expense_list": {
+    "conversion_for_users": "Valutaomräkning för {payerRole, select, you {dig} other {{payer}}} och {receiverRole, select, you {dig} other {{receiver}}}",
+    "future_expense": "Framtida utgift — ingår inte i saldona ännu",
+    "settlement": "{payerRole, select, you {Du betalade {amount} till {receiver}} other {{receiverRole, select, you {{payer} betalade dig {amount}} other {{payer} betalade {amount} till {receiver}}}}}",
+    "upcoming_expenses": "Kommande utgifter",
+    "user_paid": "{actor, select, you {Du betalade {amount}} other {{user} betalade {amount}}}",
+    "user_received": "{actor, select, you {Du fick {amount}} other {{user} fick {amount}}}"
+  },
+  "expense_metadata": {
+    "added_by": "{actor, select, you {Tillagd av dig den {date}} other {Tillagd av {user} den {date}}}",
+    "deleted_by": "{actor, select, you {Raderad av dig den {date}} other {Raderad av {user} den {date}}}",
+    "edited_by": "{actor, select, you {Redigerad av dig den {date}} other {Redigerad av {user} den {date}}}"
+  },
+  "expense_participant": {
+    "gets": "{actor, select, you {<person/> får <amount/>} other {<person/> får <amount/>}}",
+    "owes": "{actor, select, you {<person/> är skyldig <amount/>} other {<person/> är skyldig <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> är skyldig <share/> och får tillbaka <amount/>} other {<person/> är skyldig <share/> och får tillbaka <amount/>}}",
+    "paid": "{actor, select, you {<person/> betalade <amount/>} other {<person/> betalade <amount/>}}",
+    "received": "{actor, select, you {<person/> fick <amount/>} other {<person/> fick <amount/>}}"
+  },
+  "friend": {
+    "delete_confirmation": {
+      "description": "Vill du verkligen fortsätta?",
+      "outstanding_balance": "Du kan inte ta bort en vän med utestående saldon. Gör kvitt först.",
+      "title": "Är du helt säker?"
+    }
   },
   "group_details": {
     "add_members": "Lägg till medlemmar",
@@ -323,22 +394,22 @@
     "group_info": {
       "actions": "Åtgärder",
       "archive_group": "Arkivera grupp",
-      "configure_default_split": "Konfigurera standard delning",
-      "default_split": "Standard delning",
-      "default_balance_currency": "Standardsaldovaluta",
-      "edit_group": "Redigera grupp",
       "archive_group_details": {
         "can_archive": "Denna grupp kommer att arkiveras och döljas från din huvudlista över grupper. Du kan fortfarande komma åt den senare om det behövs.",
         "cant_archive": "Kan inte arkivera grupp med utestående saldon. Alla saldon måste kvittas först.",
         "title": "Är du säker på att du vill arkivera denna grupp?"
       },
       "archived": "Arkiverad",
+      "configure_default_split": "Konfigurera standard delning",
+      "default_balance_currency": "Standardsaldovaluta",
+      "default_split": "Standard delning",
       "delete_group": "Radera grupp",
       "delete_group_details": {
         "can_delete": "Denna åtgärd kan inte ångras",
         "cant_delete": "Kan inte radera gruppen förrän alla har kvittat sina saldon",
         "title": "Är du helt säker?"
       },
+      "edit_group": "Redigera grupp",
       "group_created": "Grupp skapad",
       "leave_group": "Lämna grupp",
       "leave_group_details": {
@@ -369,33 +440,33 @@
       "total_expenses": "Totala utgifter"
     },
     "messages": {
-      "default_split_cleared": "Standard delning rensad",
-      "default_split_updated": "Standard delning uppdaterad",
+      "balances_recalculated": "Saldon omräknade",
       "default_balance_currency_cleared": "Standardsaldovaluta rensad",
       "default_balance_currency_updated": "Standardsaldovaluta uppdaterad",
-      "balances_recalculated": "Saldon omräknade",
+      "default_split_cleared": "Standard delning rensad",
+      "default_split_updated": "Standard delning uppdaterad",
       "group_archived": "Grupp arkiverad framgångsrikt",
       "group_name_updated": "Uppdaterad gruppinformation"
     },
     "no_members": {
       "add_members": "Lägg till medlemmar",
       "add_members_details": {
-        "add_to_split_pro": "Lägg till i Split Pro",
-        "note": "Notera: Skicka inbjudan är inaktiverat för tillfället på grund av skräppost",
+        "add_to_split_pro": "Lägg till grupp",
+        "note": "E-postinbjudningar är inaktiverade. Du kan fortfarande lägga till någon via e-post utan att skicka en inbjudan.",
         "placeholder": "Ange namn eller email",
-        "send_invite": "Skicka inbjudan till användare",
+        "send_invite": "Lägg till med e-postinbjudan",
         "title": "Lägg till medlemmar",
-        "warning": "Varning: Skicka inte en inbjudan om det är ogiltlig email. Använd istället lägg till i Split Pro. Ditt konto kommer att blockeras om denna funktion används felaktigt"
+        "warning": "Båda knapparna lägger omedelbart till personen och eventuella valda kontakter i den här gruppen. ”Spara” lägger endast till de valda kontakterna, inte den e-postadress som angetts. Alternativet för inbjudan skickar en länk till SplitPro via e-post, men endast om e-postadressen inte är verifierad; det innebär inte att personen loggas in."
       },
       "invite_link": "Inbjudningslänk",
       "no_members": "Inga medlemmar i gruppen ännu."
     },
+    "share_invite_link": "Dela inbjudningslänk",
     "tabs": {
       "balances": "Saldon",
       "expenses": "Utgifter"
     },
-    "title": "Saldon",
-    "share_invite_link": "Dela inbjudningslänk"
+    "title": "Saldon"
   },
   "invite_message": {
     "in_splitpro": "i Splitpro",
@@ -407,201 +478,63 @@
     "description": "Dela utgifter med dina vänner gratis",
     "title": "SplitPro: Dela utgifter med dina vänner gratis"
   },
-  "balances": {
-    "user_preferences": {
-      "title": "Egenskaper"
-    },
-    "default_split": {
-      "cleared": "Standard delning rensad",
-      "configure": "Standard delning",
-      "updated": "Standard delning uppdaterad"
-    }
-  },
   "navigation": {
     "account": "Konto",
     "activity": "Aktivitet",
     "add": "Lägg till",
     "add_expense": "Lägg till utgift",
-    "recurring": "Återkommande",
     "balances": "Saldon",
-    "groups": "Grupper"
-  },
-  "recurrence": {
-    "title": "Upprepning",
-    "description": "Ställ in automatisk återkommande händelse för denna utgift.",
-    "cron_expression": "Cron‑uttryck",
-    "time_of_day": "Tid på dagen",
-    "days_of_week": "Veckodagar",
-    "days_of_month": "Dagar i månaden",
-    "months": "Månader",
-    "last_day": "Sista dagen",
-    "never": "Ingen schemaläggning är inställd",
-    "empty": "Inga återkommande utgifter",
-    "recurring": "Återkommande",
-    "expense_for_the_amount_of": "Utgift {name} på beloppet {amount} {currency}",
-    "delete_title": "Ta bort återkommande händelse",
-    "delete_description": "Detta kommer att stoppa skapandet av framtida utgifter. Befintliga utgifter som skapats av denna återkommande händelse kommer inte att tas bort.",
-    "edit_title": "Redigera återkommande händelse",
-    "edit_description": "Detta kommer att ändra schemat för framtida utgifter. Befintliga utgifter kommer inte att ändras.",
-    "schedule_type": {
-      "never": "Aldrig",
-      "custom": "Anpassad",
-      "day": "Daglig",
-      "month": "Månatlig",
-      "week": "Veckovis",
-      "year": "Årlig"
-    },
-    "edit_confirmation_title": "Redigera återkommande utgift",
-    "template_edit_warning": "Detta är en mall för återkommande utgifter. Ändringar kommer att gälla för alla framtida återkommande utgifter.",
-    "derived_edit_warning": "Denna utgift är en del av en återkommande händelse. Ändringar kommer endast att påverka denna utgift.",
-    "template_delete_warning": "Detta är en mall för återkommande utgifter. Att ta bort den kommer att stoppa alla framtida återkommande utgifter.",
-    "derived_delete_warning": "Denna utgift är en del av en återkommande händelse. Endast denna utgift kommer att tas bort. Framtida återkommande utgifter kommer att fortsätta.",
-    "view_recurring_page": "Visa sidan för återkommande utgifter",
-    "toggle_options": "Visa/dölj alternativ för återkommande utgift",
-    "execution_time_loading": "Läser in körningstid…",
-    "execution_time_unavailable": "Körningstiden är inte tillgänglig.",
-    "next_local_run": "Nästa schemalagda körning: {date} ({timeZone}, din tidszon).",
-    "instance_schedule": "Schema: {schedule} ({timeZone})."
-  },
-  "ui": {
-    "and": "och",
-    "delete": "Radera",
-    "expense": {
-      "from": "från",
-      "paid_by": "Betald av",
-      "received_by": "Mottagen av",
-      "to": "till",
-      "payer": {
-        "current_user": "Du"
-      },
-      "recipient": {
-        "current_user": "Du"
-      },
-      "statements": {
-        "you_lent": "Du lånade ut",
-        "you_owe": "Du är skyldig",
-        "you_lent_amount": "Du lånade ut {amount}",
-        "you_owe_amount": "Du är skyldig {amount}",
-        "you_pay_user": "Du betalar {user}",
-        "user_pays_you": "{user} betalar dig",
-        "user_pays_user": "{payer} betalar {receiver}"
-      },
-      "fetch_rate_date": "Datum för växelkurs"
-    },
-    "expense_details": "Utgiftsdetaljer",
-    "no_activity": "Inga aktiviteter än",
-    "search_expenses_placeholder": "Sök utgifter",
-    "clear_search": "Rensa sökning",
-    "not_involved": "Inte involverad",
-    "not_set": "Inte inställt",
-    "on": "på",
-    "or": "eller",
-    "outstanding_balances": "Saldon",
-    "group_people_list_empty": {
-      "no_contacts": "Inga sparade kontakter att visa",
-      "no_matches": "Inga tillgängliga kontakter matchar din sökning",
-      "all_added": "Alla dina sparade kontakter finns redan i den här gruppen"
-    },
-    "people_list_load_error": "Det gick inte att läsa in kontakter. Försök igen.",
-    "people_list_empty": {
-      "no_contacts": "Inga sparade kontakter eller grupper att visa",
-      "no_matches": "Inga tillgängliga kontakter eller grupper matchar din sökning",
-      "all_added": "Alla dina sparade kontakter finns redan i den här gruppen"
-    },
-    "total_balance": "Totalt saldo",
-    "select_currency": "Välj valuta",
-    "select_balance": "Välj saldo",
-    "settle_up_name": "Gör kvitt",
-    "settled_up": "Kvitt",
-    "settlement": "Kvittning",
-    "share_text": "Kolla in SplitPro. Det är ett gratis open source-alternativ till Splitwise",
-    "show_all_currencies": "Visa alla valutor",
-    "today": "Idag",
-    "in_group": "I grupp",
-    "transfer": "{senderRole, select, you {Du betalar {receiver}} other {{receiverRole, select, you {{sender} betalar dig} other {{sender} betalar {receiver}}}}}",
-    "invitation": {
-      "send_email": "Skicka ett inbjudningsmejl",
-      "adding": "Lägger till…",
-      "email_help": "Till den e-postadress du anger skickar vi en länk till SplitPro, men bara om den inte är verifierad. Detta loggar inte in personen.",
-      "no_email_help": "Inget inbjudningsmejl skickas. Användare som ännu inte har registrerat sig kan logga in senare med den här e-postadressen.",
-      "disabled_help": "Inbjudningsmejl är inaktiverade på den här servern. Du kan fortfarande lägga till någon via e-post.",
-      "draft_help": "Att lägga till en deltagare sparar inte utgiften. Spara även utgiften när du redigerar.",
-      "group_partial_success": "Tillagd i gruppen, men inbjudningsmejlet kunde inte skickas.",
-      "expense_partial_success": "Tillagd i utgiftsutkastet, men inbjudningsmejlet kunde inte skickas."
-    }
-  },
-  "friend": {
-    "delete_confirmation": {
-      "title": "Är du helt säker?",
-      "description": "Vill du verkligen fortsätta?",
-      "outstanding_balance": "Du kan inte ta bort en vän med utestående saldon. Gör kvitt först."
-    }
-  },
-  "activity": {
-    "you_paid_for_expense": "Du betalade {amount} för {expense}",
-    "you_received_for_expense": "Du fick {amount} för {expense}",
-    "user_paid_for_expense": "{user} betalade {amount} för {expense}",
-    "user_received_for_expense": "{user} fick {amount} för {expense}",
-    "user_deleted_expense": "{actor, select, you {Du raderade {expense}} other {{user} raderade {expense}}}",
-    "you_paid_amount": "Du betalade {amount}",
-    "you_received_amount": "Du fick {amount}"
-  },
-  "balance_summary": {
-    "friend_owes_you": "{friend} är skyldig dig {amount}",
-    "you_owe_friend": "Du är skyldig {friend} {amount}",
-    "more": "{count, plural, one {# saldo till} other {# saldon till}}",
-    "member_count": "{count, plural, =1 {# medlem} other {# medlemmar}}"
-  },
-  "balance_list": {
-    "pays": "{payerRole, select, you {Du betalar {amount} till {receiver}} other {{payer} betalar {amount} till {receiverRole, select, you {dig} other {{receiver}}}}}",
-    "gets": "{receiverRole, select, you {Du får {amount} från {payer}} other {{receiver} får {amount} från {payerRole, select, you {dig} other {{payer}}}}}",
-    "pays_amount": "{payerRole, select, you {Du betalar <amount/> till {receiver}} other {{payer} betalar <amount/> till {receiverRole, select, you {dig} other {{receiver}}}}}",
-    "gets_amount": "{receiverRole, select, you {Du får <amount/> från {payer}} other {{receiver} får <amount/> från {payerRole, select, you {dig} other {{payer}}}}}"
-  },
-  "expense_participant": {
-    "gets": "{actor, select, you {<person/> får <amount/>} other {<person/> får <amount/>}}",
-    "owes": "{actor, select, you {<person/> är skyldig <amount/>} other {<person/> är skyldig <amount/>}}",
-    "owes_and_gets": "{actor, select, you {<person/> är skyldig <share/> och får tillbaka <amount/>} other {<person/> är skyldig <share/> och får tillbaka <amount/>}}",
-    "paid": "{actor, select, you {<person/> betalade <amount/>} other {<person/> betalade <amount/>}}",
-    "received": "{actor, select, you {<person/> fick <amount/>} other {<person/> fick <amount/>}}"
-  },
-  "expense_metadata": {
-    "edited_by": "{actor, select, you {Redigerad av dig den {date}} other {Redigerad av {user} den {date}}}",
-    "deleted_by": "{actor, select, you {Raderad av dig den {date}} other {Raderad av {user} den {date}}}",
-    "added_by": "{actor, select, you {Tillagd av dig den {date}} other {Tillagd av {user} den {date}}}"
-  },
-  "expense_list": {
-    "upcoming_expenses": "Kommande utgifter",
-    "future_expense": "Framtida utgift — ingår inte i saldona ännu",
-    "user_paid": "{actor, select, you {Du betalade {amount}} other {{user} betalade {amount}}}",
-    "user_received": "{actor, select, you {Du fick {amount}} other {{user} fick {amount}}}",
-    "settlement": "{payerRole, select, you {Du betalade {amount} till {receiver}} other {{receiverRole, select, you {{payer} betalade dig {amount}} other {{payer} betalade {amount} till {receiver}}}}}",
-    "conversion_for_users": "Valutaomräkning för {payerRole, select, you {dig} other {{payer}}} och {receiverRole, select, you {dig} other {{receiver}}}"
+    "groups": "Grupper",
+    "recurring": "Återkommande"
   },
   "notifications": {
-    "enable_title": "Aktivera aviseringar",
     "enable_description": "Missa inte viktiga händelser. Prenumerera för att få aviseringar när utgifter läggs till eller uppdateras.",
+    "enable_title": "Aktivera aviseringar",
     "permission_granted": "Du kommer nu att få aviseringar",
     "subscribe": "Prenumerera"
   },
   "pagination": {
+    "error": "Det gick inte att läsa in utgifter. Försök igen.",
     "load_more": "Visa fler",
     "loading": "Läser in utgifter",
-    "retry": "Försök igen",
-    "error": "Det gick inte att läsa in utgifter. Försök igen."
+    "retry": "Försök igen"
   },
-  "comments": {
-    "title": "Kommentarer",
-    "initial_label": "Lägg till en anteckning (valfritt)",
-    "initial_placeholder": "Lägg till detaljer om den här utgiften…",
-    "add": "Lägg till en kommentar",
-    "placeholder": "Skriv en kommentar…",
-    "post": "Publicera kommentar",
-    "edit": "Redigera",
-    "delete": "Radera",
-    "edit_label": "Redigera kommentar",
-    "delete_confirm": "Radera den här kommentaren?",
-    "error": "Det gick inte att spara kommentaren"
+  "recurrence": {
+    "cron_expression": "Cron‑uttryck",
+    "days_of_month": "Dagar i månaden",
+    "days_of_week": "Veckodagar",
+    "delete_description": "Detta kommer att stoppa skapandet av framtida utgifter. Befintliga utgifter som skapats av denna återkommande händelse kommer inte att tas bort.",
+    "delete_title": "Ta bort återkommande händelse",
+    "derived_delete_warning": "Denna utgift är en del av en återkommande händelse. Endast denna utgift kommer att tas bort. Framtida återkommande utgifter kommer att fortsätta.",
+    "derived_edit_warning": "Denna utgift är en del av en återkommande händelse. Ändringar kommer endast att påverka denna utgift.",
+    "description": "Ställ in automatisk återkommande händelse för denna utgift.",
+    "edit_confirmation_title": "Redigera återkommande utgift",
+    "edit_description": "Detta kommer att ändra schemat för framtida utgifter. Befintliga utgifter kommer inte att ändras.",
+    "edit_title": "Redigera återkommande händelse",
+    "empty": "Inga återkommande utgifter",
+    "execution_time_loading": "Läser in körningstid…",
+    "execution_time_unavailable": "Körningstiden är inte tillgänglig.",
+    "expense_for_the_amount_of": "Utgift {name} på beloppet {amount} {currency}",
+    "instance_schedule": "Schema: {schedule} ({timeZone}).",
+    "last_day": "Sista dagen",
+    "months": "Månader",
+    "never": "Ingen schemaläggning är inställd",
+    "next_local_run": "Nästa schemalagda körning: {date} ({timeZone}, din tidszon).",
+    "recurring": "Återkommande",
+    "schedule_type": {
+      "custom": "Anpassad",
+      "day": "Daglig",
+      "month": "Månatlig",
+      "never": "Aldrig",
+      "week": "Veckovis",
+      "year": "Årlig"
+    },
+    "template_delete_warning": "Detta är en mall för återkommande utgifter. Att ta bort den kommer att stoppa alla framtida återkommande utgifter.",
+    "template_edit_warning": "Detta är en mall för återkommande utgifter. Ändringar kommer att gälla för alla återkommande utgifter som skapas i framtiden.",
+    "time_of_day": "Tid på dagen",
+    "title": "Upprepning",
+    "toggle_options": "Visa/dölj alternativ för återkommande utgift",
+    "view_recurring_page": "Visa sidan för återkommande utgifter"
   },
   "settlement": {
     "amount": "Belopp",
@@ -617,5 +550,72 @@
     "select_person": "Välj",
     "swap": "Byt riktning",
     "to": "Till"
+  },
+  "ui": {
+    "and": "och",
+    "clear_search": "Rensa sökning",
+    "delete": "Radera",
+    "expense": {
+      "fetch_rate_date": "Datum för växelkurs",
+      "from": "från",
+      "paid_by": "Betald av",
+      "payer": {
+        "current_user": "Du"
+      },
+      "received_by": "Mottagen av",
+      "recipient": {
+        "current_user": "Du"
+      },
+      "statements": {
+        "user_pays_user": "{payer} betalar {receiver}",
+        "user_pays_you": "{user} betalar dig",
+        "you_lent": "Du lånade ut",
+        "you_lent_amount": "Du lånade ut {amount}",
+        "you_owe": "Du är skyldig",
+        "you_owe_amount": "Du är skyldig {amount}",
+        "you_pay_user": "Du betalar {user}"
+      },
+      "to": "till"
+    },
+    "expense_details": "Utgiftsdetaljer",
+    "group_people_list_empty": {
+      "all_added": "Alla dina sparade kontakter finns redan i den här gruppen",
+      "no_contacts": "Inga sparade kontakter att visa",
+      "no_matches": "Inga tillgängliga kontakter matchar din sökning"
+    },
+    "in_group": "I grupp",
+    "invitation": {
+      "adding": "Lägger till…",
+      "disabled_help": "Inbjudningsmejl är inaktiverade på den här servern. Du kan fortfarande lägga till någon via e-post.",
+      "draft_help": "Att lägga till en deltagare sparar inte utgiften. Spara även utgiften när du redigerar.",
+      "email_help": "Till den e-postadress du anger skickar vi en länk till SplitPro, men bara om den inte är verifierad. Detta loggar inte in personen.",
+      "expense_partial_success": "Tillagd i utgiftsutkastet, men inbjudningsmejlet kunde inte skickas.",
+      "group_partial_success": "Tillagd i gruppen, men inbjudningsmejlet kunde inte skickas.",
+      "no_email_help": "Inget inbjudningsmejl skickas. Användare som ännu inte har registrerat sig kan logga in senare med den här e-postadressen.",
+      "send_email": "Skicka ett inbjudningsmejl"
+    },
+    "no_activity": "Inga aktiviteter än",
+    "not_involved": "Inte involverad",
+    "not_set": "Inte inställt",
+    "on": "på",
+    "or": "eller",
+    "outstanding_balances": "Saldon",
+    "people_list_empty": {
+      "all_added": "Alla dina sparade kontakter finns redan i den här gruppen",
+      "no_contacts": "Inga sparade kontakter eller grupper att visa",
+      "no_matches": "Inga tillgängliga kontakter eller grupper matchar din sökning"
+    },
+    "people_list_load_error": "Det gick inte att läsa in kontakter. Försök igen.",
+    "search_expenses_placeholder": "Sök utgifter",
+    "select_balance": "Välj saldo",
+    "select_currency": "Välj valuta",
+    "settle_up_name": "Gör kvitt",
+    "settled_up": "Kvitt",
+    "settlement": "Kvittning",
+    "share_text": "Kolla in SplitPro. Det är ett gratis open source-alternativ till Splitwise",
+    "show_all_currencies": "Visa alla valutor",
+    "today": "Idag",
+    "total_balance": "Totalt saldo",
+    "transfer": "{senderRole, select, you {Du betalar {receiver}} other {{receiverRole, select, you {{sender} betalar dig} other {{sender} betalar {receiver}}}}}"
   }
 }

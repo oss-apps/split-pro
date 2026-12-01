@@ -1,5 +1,27 @@
 {
   "account": {
+    "api_keys": {
+      "copy_now_notice": "Skopiuj klucz teraz — nie zostanie ponownie wyświetlony.",
+      "create": "Utwórz",
+      "description": "Użyj kluczy API, aby uzyskać dostęp do API SplitPro. Wyślij klucz jako",
+      "docs_prefix": "Dokumentacja jest dostępna pod adresem",
+      "empty": "Brak kluczy API.",
+      "expires_hint": "Wygasa na koniec dnia w Twojej strefie czasowej.",
+      "expires_label": "Wygasa (opcjonalnie)",
+      "expires_on": "wygasa {date}",
+      "last_used": "użyto {date}",
+      "messages": {
+        "copied": "Skopiowano do schowka",
+        "copy_failed": "Nie udało się skopiować",
+        "create_failed": "Nie udało się utworzyć klucza API",
+        "name_required": "Wpisz nazwę klucza",
+        "revoke_failed": "Nie udało się unieważnić klucza API"
+      },
+      "name_label": "Nazwa nowego klucza",
+      "name_placeholder": "np. Actual Budget",
+      "never_used": "nigdy nie użyto",
+      "title": "Klucze API"
+    },
     "change_language": "Zmień język",
     "change_language_details": {
       "messages": {
@@ -8,6 +30,27 @@
       "no_language_found": "Nie znaleziono języka.",
       "placeholder": "Wybierz język",
       "title": "Wybierz język"
+    },
+    "debug_info": "Informacje dotyczące debugowania",
+    "debug_info_details": {
+      "copy_failed": "Nie udało się skopiować informacji debugowania do schowka",
+      "description": "Podczas tworzenia zgłoszenia do pomocy technicznej wklej poniższe informacje:",
+      "git": "Git",
+      "new_version_available": "Nowa wersja jest dostępna:",
+      "send_test_notification": "Wyślij powiadomienie testowe",
+      "test_notification_failed": "Nie udało się wysłać powiadomienia testowego",
+      "test_notification_sent": "Wysłano powiadomienie testowe",
+      "title": "Informacje dotyczące debugowania",
+      "user_agent": "Nagłówek UserAgent",
+      "version": "Wersja"
+    },
+    "default_balance_currency": "Domyślna waluta bilansu",
+    "deletion": {
+      "action": "Usuń konto",
+      "confirm": "Usuń konto na stałe",
+      "description": "Tej operacji nie można cofnąć. Twoja tożsamość i dane logowania zostaną usunięte, a sesje na wszystkich urządzeniach zostaną zakończone. Wspólne wydatki, notatki, paragony, członkostwa w grupach i zaległe salda pozostaną przypisane do „Usuniętego użytkownika”. Dane osobowe wpisane we wspólnych treściach pozostaną. Własność grup zostanie przekazana innemu dostępnemu członkowi, jeśli to możliwe. Utworzone przez Ciebie wydatki cykliczne zostaną zatrzymane. Przed kontynuowaniem możesz pobrać swoje dane SplitPro ze strony konta.",
+      "error": "Nie udało się usunąć konta. Spróbuj ponownie.",
+      "title": "Usunąć Twoje konto?"
     },
     "download_app": "Pobierz aplikację",
     "download_app_details": {
@@ -18,7 +61,6 @@
       "video": "film"
     },
     "download_splitpro_data": "Pobierz dane SplitPro",
-    "default_balance_currency": "Domyślna waluta bilansu",
     "edit_name": {
       "apply_avatar": "Zastosuj awatar",
       "avatar_label": "Zdjęcie profilowe",
@@ -26,32 +68,10 @@
       "placeholder": "Wprowadź nazwę",
       "remove_avatar": "Usuń awatar",
       "select_avatar": "Wybierz obraz",
-      "zoom": "Przybliżenie",
-      "title": "Edytuj szczegóły"
+      "title": "Edytuj szczegóły",
+      "zoom": "Przybliżenie"
     },
     "follow_on_x": "Śledź nas na X",
-    "api_keys": {
-      "title": "Klucze API",
-      "description": "Użyj kluczy API, aby uzyskać dostęp do API SplitPro. Wyślij klucz jako",
-      "docs_prefix": "Dokumentacja jest dostępna pod adresem",
-      "copy_now_notice": "Skopiuj klucz teraz — nie zostanie ponownie wyświetlony.",
-      "name_label": "Nazwa nowego klucza",
-      "name_placeholder": "np. Actual Budget",
-      "expires_label": "Wygasa (opcjonalnie)",
-      "expires_hint": "Wygasa na koniec dnia w Twojej strefie czasowej.",
-      "create": "Utwórz",
-      "last_used": "użyto {date}",
-      "never_used": "nigdy nie użyto",
-      "expires_on": "wygasa {date}",
-      "empty": "Brak kluczy API.",
-      "messages": {
-        "name_required": "Wpisz nazwę klucza",
-        "create_failed": "Nie udało się utworzyć klucza API",
-        "revoke_failed": "Nie udało się unieważnić klucza API",
-        "copied": "Skopiowano do schowka",
-        "copy_failed": "Nie udało się skopiować"
-      }
-    },
     "import_from_splitwise": "Importuj ze Splitwise",
     "import_from_splitwise_details": {
       "choose_file": "Wybierz plik",
@@ -78,44 +98,25 @@
     "star_on_github": "Zostaw gwiazdkę na GitHub",
     "submit_feedback": "Prześlij opinię",
     "submit_feedback_details": {
-      "placeholder": "Wprowadź swoją opinię",
-      "title": "Prześlij opinię",
       "messages": {
         "submit_error": "Nie udało się wysłać opinii",
         "submit_success": "Wysłano opinię"
-      }
+      },
+      "placeholder": "Wprowadź swoją opinię",
+      "title": "Prześlij opinię"
     },
     "support_us": "Wesprzyj nas",
     "title": "Konto",
-    "write_review": "Napisz recenzję",
-    "debug_info": "Informacje dotyczące debugowania",
-    "debug_info_details": {
-      "title": "Informacje dotyczące debugowania",
-      "description": "Podczas tworzenia zgłoszenia do pomocy technicznej wklej poniższe informacje:",
-      "user_agent": "Nagłówek UserAgent",
-      "git": "Git",
-      "version": "Wersja",
-      "new_version_available": "Nowa wersja jest dostępna:",
-      "copy_failed": "Nie udało się skopiować informacji debugowania do schowka",
-      "send_test_notification": "Wyślij powiadomienie testowe",
-      "test_notification_sent": "Wysłano powiadomienie testowe",
-      "test_notification_failed": "Nie udało się wysłać powiadomienia testowego"
-    },
-    "deletion": {
-      "action": "Usuń konto",
-      "title": "Usunąć Twoje konto?",
-      "description": "Tej operacji nie można cofnąć. Twoja tożsamość i dane logowania zostaną usunięte, a sesje na wszystkich urządzeniach zostaną zakończone. Wspólne wydatki, notatki, paragony, członkostwa w grupach i zaległe salda pozostaną przypisane do „Usuniętego użytkownika”. Dane osobowe wpisane we wspólnych treściach pozostaną. Własność grup zostanie przekazana innemu dostępnemu członkowi, jeśli to możliwe. Utworzone przez Ciebie wydatki cykliczne zostaną zatrzymane. Przed kontynuowaniem możesz pobrać swoje dane SplitPro ze strony konta.",
-      "confirm": "Usuń konto na stałe",
-      "error": "Nie udało się usunąć konta. Spróbuj ponownie."
-    }
+    "write_review": "Napisz recenzję"
   },
   "actions": {
     "add_expense": "Dodaj wydatek",
     "back": "Wstecz",
     "cancel": "Anuluj",
     "close": "Zamknij",
-    "copy": "Kopiuj",
     "confirm": "Potwierdź",
+    "connect": "Połącz",
+    "copy": "Kopiuj",
     "create": "Utwórz",
     "edit_expense": "Edytuj wydatek",
     "export": "Eksportuj",
@@ -124,20 +125,28 @@
     "invite": "Zaproś",
     "leave": "Opuść",
     "next": "Następny",
+    "reconnect": "Połącz ponownie",
+    "remind_later": "Przypomnij później",
+    "retry": "Spróbuj ponownie",
     "save": "Zapisz",
     "settle_up": "Rozlicz",
-    "submit": "Zapisz",
-    "reconnect": "Połącz ponownie",
-    "connect": "Połącz",
-    "remind_later": "Przypomnij później",
-    "retry": "Spróbuj ponownie"
+    "submit": "Zapisz"
+  },
+  "activity": {
+    "user_deleted_expense": "{actor, select, you {Usuwasz {expense}} other {{user} usuwa {expense}}}",
+    "user_paid_for_expense": "{user} płaci {amount} za {expense}",
+    "user_received_for_expense": "{user} dostaje {amount} za {expense}",
+    "you_paid_amount": "Płacisz {amount}",
+    "you_paid_for_expense": "Płacisz {amount} za {expense}",
+    "you_received_amount": "Dostajesz {amount}",
+    "you_received_for_expense": "Dostajesz {amount} za {expense}"
   },
   "actors": {
-    "deleted_user": "Usunięty użytkownik",
     "all": "Wszyscy",
+    "deleted_user": "Usunięty użytkownik",
     "friends": "Znajomi",
-    "other_users": "Pozostali użytkownicy",
     "groups": "Grupy",
+    "other_users": "Pozostali użytkownicy",
     "owner": "Właściciel",
     "you": "Ty"
   },
@@ -148,77 +157,112 @@
     "no_providers_instructions": "Skonfiguruj przynajmniej jednego dostawcę uwierzytelniania, aby się zalogować. Zobacz",
     "otp_sent": "Wysłaliśmy email z kodem OTP. Sprawdź swoją skrzynkę odbiorczą i kliknij link w emailu, aby się zalogować.",
     "send_magic_link": "Wyślij magiczny link",
-    "sending": "Wysyłanie...",
+    "sending": "Wysyłanie…",
     "setup_instructions": "instrukcje konfiguracji Docker",
     "trouble_logging_in": "Problemy z logowaniem? Skontaktuj się"
   },
+  "balance_list": {
+    "gets": "{receiverRole, select, you {Dostajesz {amount} od: {payer}} other {{receiver} dostaje {amount} {payerRole, select, you {od Ciebie} other {od: {payer}}}}}",
+    "gets_amount": "{receiverRole, select, you {Dostajesz <amount/> od: {payer}} other {{receiver} dostaje <amount/> {payerRole, select, you {od Ciebie} other {od: {payer}}}}}",
+    "pays": "{payerRole, select, you {Płacisz {amount}: {receiver}} other {{payer} płaci {amount} {receiverRole, select, you {Tobie} other {{receiver}}}}}",
+    "pays_amount": "{payerRole, select, you {Płacisz <amount/>: {receiver}} other {{payer} płaci <amount/> {receiverRole, select, you {Tobie} other {{receiver}}}}}"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} ma do oddania Tobie {amount}",
+    "member_count": "{count, plural, one {# członek} few {# członków} many {# członków} other {# członka}}",
+    "more": "{count, plural, one {jeszcze # saldo} few {jeszcze # salda} many {jeszcze # sald} other {jeszcze # salda}}",
+    "you_owe_friend": "Masz do oddania {amount}: {friend}"
+  },
+  "balances": {
+    "default_split": {
+      "cleared": "Wyczyszczono domyślny podział",
+      "configure": "Domyślny podział",
+      "updated": "Zmieniono domyślny podział"
+    },
+    "user_preferences": {
+      "title": "Preferencje"
+    }
+  },
+  "bank_transactions": {
+    "choose_bank_provider": "Wybierz bank",
+    "no_bank_providers_found": "Nie znaleziono żadnych dostawców usług bankowych",
+    "plaid": {
+      "bank_connected_successfully": "Bank połączony pomyślnie",
+      "bank_connection_cancelled": "Połączenie z bankiem zostało przerwane",
+      "bank_connection_failed": "Nie udało się połączyć z bankiem"
+    },
+    "search_bank": "Wyszukaj bank",
+    "select_bank_provider": "Wybierz dostawcę usług bankowych",
+    "to_bank": "Do banku"
+  },
+  "comments": {
+    "add": "Dodaj komentarz",
+    "delete": "Usuń",
+    "delete_confirm": "Usunąć ten komentarz?",
+    "edit": "Edytuj",
+    "edit_label": "Edytuj komentarz",
+    "error": "Nie udało się zapisać komentarza",
+    "initial_label": "Dodaj notatkę (opcjonalnie)",
+    "initial_placeholder": "Dodaj szczegóły dotyczące tego wydatku…",
+    "placeholder": "Napisz komentarz…",
+    "post": "Opublikuj komentarz",
+    "title": "Komentarze"
+  },
   "currency_conversion": {
+    "amount_aria_label": "Kwota",
     "amount_to_receive": "Kwota do otrzymania",
+    "converted_amount_aria_label": "Przeliczona kwota",
     "description": "Przelicz kwotę na inną walutę.",
     "exchange_rate": "Kurs wymiany",
-    "fetching_rate": "Pobieranie kursu...",
+    "fetching_rate": "Pobieranie kursu…",
     "rate": "Kurs",
     "success_toast": "Konwersja waluty ustawiona pomyślnie",
-    "title": "Konwersja waluty",
-    "amount_aria_label": "Kwota",
-    "converted_amount_aria_label": "Przeliczona kwota"
+    "title": "Konwersja waluty"
   },
   "errors": {
+    "add_member_failed": "Nie udało się dodać członka do grupy",
     "currency_conversion_error": "Błąd podczas ustawiania konwersji waluty",
+    "currency_conversion_failed": "Nie udało się zamienić walut",
+    "currency_conversion_malformed": "Dane zamiany walut są nieprawidłowe",
     "email_invalid": "Email jest nieprawidłowy, spróbuj ponownie proces logowania.",
-    "no_providers": "Błąd podczas pobierania dostawców uwierzytelniania. Sprawdź logi.",
     "email_required": "Email jest wymagany",
+    "expense_deletion_failed": "Wystąpił nieoczekiwany błąd podczas usuwania wydatku.",
+    "expense_invalid_input": "Sprawdź szczegóły wydatku i spróbuj ponownie.",
+    "expense_submission_failed": "Wystąpił nieoczekiwany błąd podczas zapisywania wydatku.",
     "feedback_min_length": "Opinia powinna mieć co najmniej 10 znaków",
     "feedback_required": "Opinia jest wymagana",
-    "add_member_failed": "Nie udało się dodać członka do grupy",
+    "friend_deletion_failed": "Nie udało się usunąć znajomego",
+    "group_balances_malformed": "Dane dotyczące sald grupowych są nieprawidłowe. Proszę zgłosić problem lub spróbować ponownie wykonać obliczenia.",
     "group_name_update_failed": "Błąd podczas aktualizacji nazwy grupy",
+    "image_compression_failed": "Kompresja obrazu nie powiodła się. Wczytuję oryginalny plik",
     "import_failed": "Błąd podczas importowania pliku",
+    "invalid_cron_expression": "Błędne wyrażenie cron",
     "invalid_currency_code": "Nieprawidłowy kod waluty {code}",
     "invalid_split": "Dostosuj podział tego wydatku przed zapisaniem.",
+    "invite_email_failed": "Nie udało się wysłać e-maila z zaproszeniem. Sprawdź konfigurację SMTP.",
     "language_change_failed": "Błąd podczas zmiany języka",
     "less_than": "Plik powinien być mniejszy niż {size}MB",
-    "image_compression_failed": "Kompresja obrazu nie powiodła się. Wczytuję oryginalny plik",
     "name_required": "Nazwa jest wymagana",
+    "no_providers": "Błąd podczas pobierania dostawców uwierzytelniania. Sprawdź logi.",
     "notification_not_supported": "Powiadomienia nie są obsługiwane",
+    "notification_request_failed": "Błąd podczas żądania zgody na powiadomienia",
+    "notification_subscribe_failed": "Nie można zasubskrybować powiadomień",
     "otp_invalid": "Nieprawidłowy kod OTP",
     "otp_required": "Kod OTP jest wymagany",
+    "recurrence_delete_failed": "Nie udało się usunąć cyklicznego wydatku",
+    "recurrence_update_failed": "Nie udało się zaktualizować cyklicznego wydatku",
     "request_error": "Błąd podczas żądania powiadomienia",
     "saving_expense": "Błąd podczas zapisywania wydatku",
     "setting_update_failed": "Nie udało się zaktualizować ustawienia",
     "signin_error": "Wystąpił błąd podczas logowania: {error}",
+    "signin_failed": "Logowanie nie powiodło się. Spróbuj ponownie.",
     "signup_disabled": "Rejestracja nowych kont jest wyłączona w tej instancji",
     "something_went_wrong": "Coś poszło nie tak",
     "subscribe_error": "Nie można zasubskrybować powiadomień",
     "unsubscribe_error": "Błąd podczas anulowania subskrypcji powiadomień",
     "upload_failed": "Nie udało się przesłać pliku",
     "uploading_error": "Błąd podczas przesyłania pliku",
-    "valid_email": "Wprowadź prawidłowy email",
-    "group_balances_malformed": "Dane dotyczące sald grupowych są nieprawidłowe. Proszę zgłosić problem lub spróbować ponownie wykonać obliczenia.",
-    "currency_conversion_malformed": "Dane zamiany walut są nieprawidłowe",
-    "invalid_cron_expression": "Błędne wyrażenie cron",
-    "currency_conversion_failed": "Nie udało się zamienić walut",
-    "recurrence_delete_failed": "Nie udało się usunąć cyklicznego wydatku",
-    "recurrence_update_failed": "Nie udało się zaktualizować cyklicznego wydatku",
-    "notification_request_failed": "Błąd podczas żądania zgody na powiadomienia",
-    "notification_subscribe_failed": "Nie można zasubskrybować powiadomień",
-    "expense_invalid_input": "Sprawdź szczegóły wydatku i spróbuj ponownie.",
-    "expense_submission_failed": "Wystąpił nieoczekiwany błąd podczas zapisywania wydatku.",
-    "expense_deletion_failed": "Wystąpił nieoczekiwany błąd podczas usuwania wydatku.",
-    "friend_deletion_failed": "Nie udało się usunąć znajomego",
-    "signin_failed": "Logowanie nie powiodło się. Spróbuj ponownie.",
-    "invite_email_failed": "Nie udało się wysłać e-maila z zaproszeniem. Sprawdź konfigurację SMTP."
-  },
-  "bank_transactions": {
-    "choose_bank_provider": "Wybierz bank",
-    "select_bank_provider": "Wybierz dostawcę usług bankowych",
-    "search_bank": "Wyszukaj bank",
-    "no_bank_providers_found": "Nie znaleziono żadnych dostawców usług bankowych",
-    "to_bank": "Do banku",
-    "plaid": {
-      "bank_connected_successfully": "Bank połączony pomyślnie",
-      "bank_connection_failed": "Nie udało się połączyć z bankiem",
-      "bank_connection_cancelled": "Połączenie z bankiem zostało przerwane"
-    }
+    "valid_email": "Wprowadź prawidłowy email"
   },
   "expense_details": {
     "add_expense": "Dodaj wydatek",
@@ -229,11 +273,11 @@
       "pick_a_date": "Wybierz datę",
       "select_user_or_group": {
         "add_to_split_pro": "Dodaj do Split Pro",
+        "empty_image_alt": "Nie znaleziono użytkowników",
         "note": "Uwaga: wysyłanie zaproszeń jest obecnie wyłączone z powodu spamu",
         "only_one_group_time": "Możesz mieć tylko jedną grupę naraz",
         "send_invite": "Wyślij zaproszenie do użytkownika",
-        "warning": "Ostrzeżenie: Nie używaj wysyłania zaproszenia, jeśli to nieprawidłowy email. Zamiast tego użyj dodaj do Split Pro. Twoje konto zostanie zablokowane, jeśli ta funkcja będzie nadużywana",
-        "empty_image_alt": "Nie znaleziono użytkowników"
+        "warning": "Ostrzeżenie: Nie używaj wysyłania zaproszenia, jeśli to nieprawidłowy email. Zamiast tego użyj dodaj do Split Pro. Twoje konto zostanie zablokowane, jeśli ta funkcja będzie nadużywana"
       },
       "split_type_section": {
         "direction": {
@@ -243,6 +287,7 @@
           "you_owe": "Masz do oddania: {payer}"
         },
         "split_equally": "podzielone równo",
+        "split_equally_with_count": "podzielone równo na {count, plural, one {# osobę} few {# osoby} many {# osób} other {# osoby}}",
         "split_unequally": "podzielone nierówno",
         "types": {
           "adjustment": {
@@ -266,8 +311,7 @@
             "title": "Udział",
             "total_shares": "Całkowite udziały"
           }
-        },
-        "split_equally_with_count": "podzielone równo na {count, plural, one {# osobę} few {# osoby} many {# osób} other {# osoby}}"
+        }
       },
       "sponsor_us": "Wesprzyj nas",
       "upload_file": {
@@ -282,36 +326,63 @@
         "search_friends": "Szukaj znajomych, grup lub dodaj email"
       }
     },
+    "already_added": "Już istnieje",
     "balance_list": {
-      "press_balance_info": "Naciśnij na poszczególne saldo aby rozpocząć rozliczenie",
-      "settled": "{actor, select, you {Wszystko rozliczone} other {{person}: rozliczono}}",
       "lent_amount": "{actor, select, you {Odzyskujesz <amount/>} other {<person/> odzyskuje <amount/>}}",
-      "owes_amount": "{actor, select, you {Masz do oddania <amount/>} other {<person/> ma do oddania <amount/>}}"
+      "owes_amount": "{actor, select, you {Masz do oddania <amount/>} other {<person/> ma do oddania <amount/>}}",
+      "press_balance_info": "Naciśnij na poszczególne saldo aby rozpocząć rozliczenie",
+      "settled": "{actor, select, you {Wszystko rozliczone} other {{person}: rozliczono}}"
     },
+    "bank_transactions": "Operacje bankowe",
+    "clear": "Wyczyść",
     "delete_expense_details": {
       "text": "Ta akcja nie może być cofnięta. To trwale usunie twój wydatek.",
       "title": "Czy masz absolutną pewność?"
     },
+    "empty_state_image_alt": "Brak wydatków",
     "multiple_transactions": {
-      "title": "Dodaj wiele transakcji",
-      "description": "Wybrałeś wiele transakcji. Zdecyduj czy chcesz dodać je wszystkie z obecnymi ustawieniami podziału czy dostosować ustawienia pojedynczo.",
       "add_all": "Dodaj wszystkie",
-      "add_one_by_one": "Dodaj pojedynczo"
+      "add_one_by_one": "Dodaj pojedynczo",
+      "description": "Wybrałeś wiele transakcji. Zdecyduj czy chcesz dodać je wszystkie z obecnymi ustawieniami podziału czy dostosować ustawienia pojedynczo.",
+      "title": "Dodaj wiele transakcji"
     },
-    "title": "Dodaj wydatek",
-    "title_mobile": "Dodaj",
-    "clear": "Wyczyść",
-    "bank_transactions": "Operacje bankowe",
-    "submit_all": "Dodaj wszystko",
-    "pending": "Oczekuje",
     "no_transactions_yet": "Brak transakcji",
-    "already_added": "Już istnieje",
+    "pending": "Oczekuje",
     "receipt": {
-      "title": "Paragon do wydatku",
+      "image_alt": "Paragon do wydatku",
       "thumbnail_alt": "Miniatura paragonu do wydatku",
-      "image_alt": "Paragon do wydatku"
+      "title": "Paragon do wydatku"
     },
-    "empty_state_image_alt": "Brak wydatków"
+    "submit_all": "Dodaj wszystko",
+    "title": "Dodaj wydatek",
+    "title_mobile": "Dodaj"
+  },
+  "expense_list": {
+    "conversion_for_users": "Przeliczenie waluty dla: {payerRole, select, you {Ciebie} other {{payer}}} i {receiverRole, select, you {Ciebie} other {{receiver}}}",
+    "future_expense": "Przyszły wydatek — jeszcze nie wliczany do sald",
+    "settlement": "{payerRole, select, you {Płacisz {amount}: {receiver}} other {{receiverRole, select, you {{payer} płaci Tobie {amount}} other {{payer} płaci {amount}: {receiver}}}}}",
+    "upcoming_expenses": "Nadchodzące wydatki",
+    "user_paid": "{actor, select, you {Płacisz {amount}} other {{user} płaci {amount}}}",
+    "user_received": "{actor, select, you {Dostajesz {amount}} other {{user} dostaje {amount}}}"
+  },
+  "expense_metadata": {
+    "added_by": "{actor, select, you {Dodane przez Ciebie, {date}} other {Dodane przez: {user}, {date}}}",
+    "deleted_by": "{actor, select, you {Usunięte przez Ciebie, {date}} other {Usunięte przez: {user}, {date}}}",
+    "edited_by": "{actor, select, you {Edytowane przez Ciebie, {date}} other {Edytowane przez: {user}, {date}}}"
+  },
+  "expense_participant": {
+    "gets": "{actor, select, you {<person/> dostajesz <amount/>} other {<person/> dostaje <amount/>}}",
+    "owes": "{actor, select, you {<person/> masz do oddania <amount/>} other {<person/> ma do oddania <amount/>}}",
+    "owes_and_gets": "{actor, select, you {<person/> masz do oddania <share/> i dostajesz z powrotem <amount/>} other {<person/> ma do oddania <share/> i dostaje z powrotem <amount/>}}",
+    "paid": "{actor, select, you {<person/> płacisz <amount/>} other {<person/> płaci <amount/>}}",
+    "received": "{actor, select, you {<person/> dostajesz <amount/>} other {<person/> dostaje <amount/>}}"
+  },
+  "friend": {
+    "delete_confirmation": {
+      "description": "Czy na pewno chcesz kontynuować?",
+      "outstanding_balance": "Nie można usunąć znajomego z zaległymi saldami. Najpierw się rozlicz.",
+      "title": "Czy na pewno?"
+    }
   },
   "group_details": {
     "add_members": "Dodaj członków",
@@ -323,22 +394,22 @@
     "group_info": {
       "actions": "Akcje",
       "archive_group": "Zarchiwizuj grupę",
-      "configure_default_split": "Skonfiguruj domyślny podział",
-      "default_split": "Domyślny podział",
-      "default_balance_currency": "Domyślna waluta salda",
-      "edit_group": "Edytuj grupę",
       "archive_group_details": {
         "can_archive": "Ta grupa zostanie zarchiwizowana i usunięta z głównej listy grup. Nadal będziesz mógł uzyskać do niej dostęp później, jeśli będzie to potrzebne.",
         "cant_archive": "Nie można zarchiwizować grupy z zaległymi saldami. Wszystkie salda muszą być najpierw rozliczone.",
         "title": "Na pewno chcesz zarchiwizować tę grupę?"
       },
       "archived": "Zarchiwizowano",
+      "configure_default_split": "Skonfiguruj domyślny podział",
+      "default_balance_currency": "Domyślna waluta salda",
+      "default_split": "Domyślny podział",
       "delete_group": "Usuń grupę",
       "delete_group_details": {
         "can_delete": "Ta akcja nie może być cofnięta",
         "cant_delete": "Nie można usunąć grupy, dopóki wszyscy się nie rozliczą",
         "title": "Na pewno?"
       },
+      "edit_group": "Edytuj grupę",
       "group_created": "Grupa utworzona",
       "leave_group": "Opuść grupę",
       "leave_group_details": {
@@ -369,11 +440,11 @@
       "total_expenses": "Całkowite wydatki"
     },
     "messages": {
-      "default_split_cleared": "Wyczyszczono domyślny podział",
-      "default_split_updated": "Zmieniono domyślny podział",
+      "balances_recalculated": "Salda przeliczone pomyślnie",
       "default_balance_currency_cleared": "Wyczyszczono domyślną walutę salda",
       "default_balance_currency_updated": "Zmieniono domyślną walutę salda",
-      "balances_recalculated": "Salda przeliczone pomyślnie",
+      "default_split_cleared": "Wyczyszczono domyślny podział",
+      "default_split_updated": "Zmieniono domyślny podział",
       "group_archived": "Grupa została pomyślnie zarchiwizowana",
       "group_name_updated": "Zaktualizowano szczegóły grupy"
     },
@@ -390,12 +461,12 @@
       "invite_link": "Link do zaproszenia",
       "no_members": "Brak członków w grupie."
     },
+    "share_invite_link": "Udostępnij link z zaproszeniem",
     "tabs": {
       "balances": "Salda",
       "expenses": "Wydatki"
     },
-    "title": "Zaległe salda grupy",
-    "share_invite_link": "Udostępnij link z zaproszeniem"
+    "title": "Zaległe salda grupy"
   },
   "invite_message": {
     "in_splitpro": "w Splitpro",
@@ -407,201 +478,63 @@
     "description": "Dziel wydatki ze znajomymi za darmo",
     "title": "SplitPro: Dziel wydatki ze znajomymi za darmo"
   },
-  "balances": {
-    "user_preferences": {
-      "title": "Preferencje"
-    },
-    "default_split": {
-      "cleared": "Wyczyszczono domyślny podział",
-      "configure": "Domyślny podział",
-      "updated": "Zmieniono domyślny podział"
-    }
-  },
   "navigation": {
     "account": "Konto",
     "activity": "Aktywność",
     "add": "Dodaj",
     "add_expense": "Dodaj Wydatek",
-    "recurring": "Cykliczność",
     "balances": "Salda",
-    "groups": "Grupy"
-  },
-  "recurrence": {
-    "title": "Wydatek cykliczny",
-    "description": "Ustaw cykliczne dodawanie nowych wystąpień tego wydatku.",
-    "cron_expression": "Wyrażenie Cron",
-    "time_of_day": "Godzina",
-    "days_of_week": "Dni tygodnia",
-    "days_of_month": "Dni miesiąca",
-    "months": "Miesiące",
-    "last_day": "Ostatni dzień",
-    "never": "Brak harmonogramu",
-    "empty": "Brak wydatków cyklicznych",
-    "recurring": "Cykliczne",
-    "expense_for_the_amount_of": "Wydatek {name} w wysokości {amount} {currency}",
-    "delete_title": "Usuń cykliczność",
-    "delete_description": "Spowoduje zatrzymanie cyklicznego tworzenia wydatków. Istniejące wydatki utworzone z wykorzystaniem cykliczności nie zostaną usunięte.",
-    "edit_title": "Edytuj cykliczność",
-    "edit_description": "Spowoduje zmianę harmonogramu przyszłych wydatków. Istniejące wydatki nie zostaną zmienione.",
-    "schedule_type": {
-      "never": "Nigdy",
-      "custom": "Niestandardowy",
-      "day": "Dzienny",
-      "month": "Miesięczny",
-      "week": "Tygodniowy",
-      "year": "Roczny"
-    },
-    "edit_confirmation_title": "Edytuj cykliczne wydatki",
-    "template_edit_warning": "To jest szablon cyklicznych wydatków. Zmiany zostaną zastosowany do wszystkich przyszłych wydatków cyklicznych.",
-    "derived_edit_warning": "Ten wydatek jest częścią wydatku cyklicznego. Zmiany zostaną zastosowany wyłącznie do obecnego wydatku.",
-    "template_delete_warning": "To jest szablon wydatku cyklicznego. Usunięcie spowoduje zaprzestanie tworzenia wydatków cyklicznych.",
-    "derived_delete_warning": "Ten wydatek jest częścią wydatku cyklicznego. Tylko obecne wystąpienie zostanie usunięty. Przyszłe wystąpienia wydatku cykliczne będą dalej tworzone.",
-    "view_recurring_page": "Wyświetl stronę: Cykliczność",
-    "toggle_options": "Pokaż lub ukryj opcje wydatku cyklicznego",
-    "execution_time_loading": "Ładowanie czasu wykonania…",
-    "execution_time_unavailable": "Czas wykonania jest niedostępny.",
-    "next_local_run": "Następne zaplanowane wykonanie: {date} ({timeZone}, Twoja strefa czasowa).",
-    "instance_schedule": "Harmonogram: {schedule} ({timeZone})."
-  },
-  "ui": {
-    "and": "i",
-    "delete": "Usuń",
-    "expense": {
-      "from": "od",
-      "paid_by": "Zapłacone przez",
-      "received_by": "Otrzymane przez",
-      "to": "do",
-      "payer": {
-        "current_user": "Ty"
-      },
-      "recipient": {
-        "current_user": "Ty"
-      },
-      "statements": {
-        "you_lent": "Odzyskujesz",
-        "you_owe": "Masz do oddania",
-        "you_lent_amount": "Odzyskujesz {amount}",
-        "you_owe_amount": "Masz do oddania {amount}",
-        "you_pay_user": "Płacisz: {user}",
-        "user_pays_you": "{user} płaci Tobie",
-        "user_pays_user": "{payer} płaci: {receiver}"
-      },
-      "fetch_rate_date": "Data kursu wymiany"
-    },
-    "expense_details": "Szczegóły wydatku",
-    "no_activity": "Brak aktywności",
-    "search_expenses_placeholder": "Szukaj wydatków",
-    "clear_search": "Wyczyść wyszukiwanie",
-    "not_involved": "Nie uczestniczy",
-    "not_set": "Nie ustawiono",
-    "on": "dnia",
-    "or": "lub",
-    "outstanding_balances": "Zaległe salda",
-    "group_people_list_empty": {
-      "no_contacts": "Brak zapisanych kontaktów do wyświetlenia",
-      "no_matches": "Żaden dostępny kontakt nie pasuje do wyszukiwania",
-      "all_added": "Wszystkie Twoje zapisane kontakty są już w tej grupie"
-    },
-    "people_list_load_error": "Nie udało się wczytać kontaktów. Spróbuj ponownie.",
-    "people_list_empty": {
-      "no_contacts": "Brak zapisanych kontaktów lub grup do wyświetlenia",
-      "no_matches": "Żaden dostępny kontakt ani grupa nie pasuje do wyszukiwania",
-      "all_added": "Wszystkie Twoje zapisane kontakty są już dodane"
-    },
-    "total_balance": "Saldo końcowe",
-    "select_currency": "Wybierz walutę",
-    "select_balance": "Wybierz saldo",
-    "settle_up_name": "Rozlicz",
-    "settled_up": "Rozliczone",
-    "settlement": "Rozliczenie",
-    "share_text": "Sprawdź SplitPro. To darmowa alternatywa open source dla Splitwise",
-    "show_all_currencies": "Pokaż wszystkie waluty",
-    "today": "Dzisiaj",
-    "in_group": "W grupie",
-    "transfer": "{senderRole, select, you {Płacisz: {receiver}} other {{receiverRole, select, you {{sender} płaci Tobie} other {{sender} płaci: {receiver}}}}}",
-    "invitation": {
-      "send_email": "Wyślij e-mail z zaproszeniem",
-      "adding": "Dodawanie…",
-      "email_help": "Na wpisany adres e-mail wyślemy link do SplitPro tylko wtedy, gdy nie jest on zweryfikowany. Nie loguje to tej osoby.",
-      "no_email_help": "E-mail z zaproszeniem nie zostanie wysłany. Użytkownicy, którzy jeszcze się nie zarejestrowali, mogą zalogować się później przy użyciu tego adresu e-mail.",
-      "disabled_help": "E-maile z zaproszeniami są wyłączone na tym serwerze. Nadal możesz dodać osobę za pomocą adresu e-mail.",
-      "draft_help": "Dodanie uczestnika nie zapisuje wydatku. Podczas edycji zapisz też sam wydatek.",
-      "group_partial_success": "Dodano do grupy, ale nie udało się wysłać e-maila z zaproszeniem.",
-      "expense_partial_success": "Dodano do wersji roboczej wydatku, ale nie udało się wysłać e-maila z zaproszeniem."
-    }
-  },
-  "friend": {
-    "delete_confirmation": {
-      "title": "Czy na pewno?",
-      "description": "Czy na pewno chcesz kontynuować?",
-      "outstanding_balance": "Nie można usunąć znajomego z zaległymi saldami. Najpierw się rozlicz."
-    }
-  },
-  "activity": {
-    "you_paid_for_expense": "Płacisz {amount} za {expense}",
-    "you_received_for_expense": "Dostajesz {amount} za {expense}",
-    "user_paid_for_expense": "{user} płaci {amount} za {expense}",
-    "user_received_for_expense": "{user} dostaje {amount} za {expense}",
-    "user_deleted_expense": "{actor, select, you {Usuwasz {expense}} other {{user} usuwa {expense}}}",
-    "you_paid_amount": "Płacisz {amount}",
-    "you_received_amount": "Dostajesz {amount}"
-  },
-  "balance_summary": {
-    "friend_owes_you": "{friend} ma do oddania Tobie {amount}",
-    "you_owe_friend": "Masz do oddania {amount}: {friend}",
-    "more": "{count, plural, one {jeszcze # saldo} few {jeszcze # salda} many {jeszcze # sald} other {jeszcze # salda}}",
-    "member_count": "{count, plural, one {# członek} few {# członków} many {# członków} other {# członka}}"
-  },
-  "balance_list": {
-    "pays": "{payerRole, select, you {Płacisz {amount}: {receiver}} other {{payer} płaci {amount} {receiverRole, select, you {Tobie} other {{receiver}}}}}",
-    "gets": "{receiverRole, select, you {Dostajesz {amount} od: {payer}} other {{receiver} dostaje {amount} {payerRole, select, you {od Ciebie} other {od: {payer}}}}}",
-    "pays_amount": "{payerRole, select, you {Płacisz <amount/>: {receiver}} other {{payer} płaci <amount/> {receiverRole, select, you {Tobie} other {{receiver}}}}}",
-    "gets_amount": "{receiverRole, select, you {Dostajesz <amount/> od: {payer}} other {{receiver} dostaje <amount/> {payerRole, select, you {od Ciebie} other {od: {payer}}}}}"
-  },
-  "expense_participant": {
-    "gets": "{actor, select, you {<person/> dostajesz <amount/>} other {<person/> dostaje <amount/>}}",
-    "owes": "{actor, select, you {<person/> masz do oddania <amount/>} other {<person/> ma do oddania <amount/>}}",
-    "owes_and_gets": "{actor, select, you {<person/> masz do oddania <share/> i dostajesz z powrotem <amount/>} other {<person/> ma do oddania <share/> i dostaje z powrotem <amount/>}}",
-    "paid": "{actor, select, you {<person/> płacisz <amount/>} other {<person/> płaci <amount/>}}",
-    "received": "{actor, select, you {<person/> dostajesz <amount/>} other {<person/> dostaje <amount/>}}"
-  },
-  "expense_metadata": {
-    "edited_by": "{actor, select, you {Edytowane przez Ciebie, {date}} other {Edytowane przez: {user}, {date}}}",
-    "deleted_by": "{actor, select, you {Usunięte przez Ciebie, {date}} other {Usunięte przez: {user}, {date}}}",
-    "added_by": "{actor, select, you {Dodane przez Ciebie, {date}} other {Dodane przez: {user}, {date}}}"
-  },
-  "expense_list": {
-    "upcoming_expenses": "Nadchodzące wydatki",
-    "future_expense": "Przyszły wydatek — jeszcze nie wliczany do sald",
-    "user_paid": "{actor, select, you {Płacisz {amount}} other {{user} płaci {amount}}}",
-    "user_received": "{actor, select, you {Dostajesz {amount}} other {{user} dostaje {amount}}}",
-    "settlement": "{payerRole, select, you {Płacisz {amount}: {receiver}} other {{receiverRole, select, you {{payer} płaci Tobie {amount}} other {{payer} płaci {amount}: {receiver}}}}}",
-    "conversion_for_users": "Przeliczenie waluty dla: {payerRole, select, you {Ciebie} other {{payer}}} i {receiverRole, select, you {Ciebie} other {{receiver}}}"
+    "groups": "Grupy",
+    "recurring": "Cykliczność"
   },
   "notifications": {
-    "enable_title": "Włącz powiadomienia",
     "enable_description": "Nie przegap ważnych wydarzeń. Zasubskrybuj, aby otrzymywać powiadomienia o dodaniu lub zmianie wydatków.",
+    "enable_title": "Włącz powiadomienia",
     "permission_granted": "Od teraz będziesz otrzymywać powiadomienia",
     "subscribe": "Subskrybuj"
   },
   "pagination": {
+    "error": "Nie udało się wczytać wydatków. Spróbuj ponownie.",
     "load_more": "Wczytaj więcej",
     "loading": "Wczytywanie wydatków",
-    "retry": "Spróbuj ponownie",
-    "error": "Nie udało się wczytać wydatków. Spróbuj ponownie."
+    "retry": "Spróbuj ponownie"
   },
-  "comments": {
-    "title": "Komentarze",
-    "initial_label": "Dodaj notatkę (opcjonalnie)",
-    "initial_placeholder": "Dodaj szczegóły dotyczące tego wydatku…",
-    "add": "Dodaj komentarz",
-    "placeholder": "Napisz komentarz…",
-    "post": "Opublikuj komentarz",
-    "edit": "Edytuj",
-    "delete": "Usuń",
-    "edit_label": "Edytuj komentarz",
-    "delete_confirm": "Usunąć ten komentarz?",
-    "error": "Nie udało się zapisać komentarza"
+  "recurrence": {
+    "cron_expression": "Wyrażenie Cron",
+    "days_of_month": "Dni miesiąca",
+    "days_of_week": "Dni tygodnia",
+    "delete_description": "Spowoduje zatrzymanie cyklicznego tworzenia wydatków. Istniejące wydatki utworzone z wykorzystaniem cykliczności nie zostaną usunięte.",
+    "delete_title": "Usuń cykliczność",
+    "derived_delete_warning": "Ten wydatek jest częścią wydatku cyklicznego. Tylko obecne wystąpienie zostanie usunięty. Przyszłe wystąpienia wydatku cykliczne będą dalej tworzone.",
+    "derived_edit_warning": "Ten wydatek jest częścią wydatku cyklicznego. Zmiany zostaną zastosowany wyłącznie do obecnego wydatku.",
+    "description": "Ustaw cykliczne dodawanie nowych wystąpień tego wydatku.",
+    "edit_confirmation_title": "Edytuj cykliczne wydatki",
+    "edit_description": "Spowoduje zmianę harmonogramu przyszłych wydatków. Istniejące wydatki nie zostaną zmienione.",
+    "edit_title": "Edytuj cykliczność",
+    "empty": "Brak wydatków cyklicznych",
+    "execution_time_loading": "Ładowanie czasu wykonania…",
+    "execution_time_unavailable": "Czas wykonania jest niedostępny.",
+    "expense_for_the_amount_of": "Wydatek {name} w wysokości {amount} {currency}",
+    "instance_schedule": "Harmonogram: {schedule} ({timeZone}).",
+    "last_day": "Ostatni dzień",
+    "months": "Miesiące",
+    "never": "Brak harmonogramu",
+    "next_local_run": "Następne zaplanowane wykonanie: {date} ({timeZone}, Twoja strefa czasowa).",
+    "recurring": "Cykliczne",
+    "schedule_type": {
+      "custom": "Niestandardowy",
+      "day": "Dzienny",
+      "month": "Miesięczny",
+      "never": "Nigdy",
+      "week": "Tygodniowy",
+      "year": "Roczny"
+    },
+    "template_delete_warning": "To jest szablon wydatku cyklicznego. Usunięcie spowoduje zaprzestanie tworzenia wydatków cyklicznych.",
+    "template_edit_warning": "To jest szablon cyklicznych wydatków. Zmiany zostaną zastosowany do wszystkich przyszłych wydatków cyklicznych.",
+    "time_of_day": "Godzina",
+    "title": "Wydatek cykliczny",
+    "toggle_options": "Pokaż lub ukryj opcje wydatku cyklicznego",
+    "view_recurring_page": "Wyświetl stronę: Cykliczność"
   },
   "settlement": {
     "amount": "Kwota",
@@ -617,5 +550,72 @@
     "select_person": "Wybierz",
     "swap": "Zamień kierunek",
     "to": "Do"
+  },
+  "ui": {
+    "and": "i",
+    "clear_search": "Wyczyść wyszukiwanie",
+    "delete": "Usuń",
+    "expense": {
+      "fetch_rate_date": "Data kursu wymiany",
+      "from": "od",
+      "paid_by": "Zapłacone przez",
+      "payer": {
+        "current_user": "Ty"
+      },
+      "received_by": "Otrzymane przez",
+      "recipient": {
+        "current_user": "Ty"
+      },
+      "statements": {
+        "user_pays_user": "{payer} płaci: {receiver}",
+        "user_pays_you": "{user} płaci Tobie",
+        "you_lent": "Odzyskujesz",
+        "you_lent_amount": "Odzyskujesz {amount}",
+        "you_owe": "Masz do oddania",
+        "you_owe_amount": "Masz do oddania {amount}",
+        "you_pay_user": "Płacisz: {user}"
+      },
+      "to": "do"
+    },
+    "expense_details": "Szczegóły wydatku",
+    "group_people_list_empty": {
+      "all_added": "Wszystkie Twoje zapisane kontakty są już w tej grupie",
+      "no_contacts": "Brak zapisanych kontaktów do wyświetlenia",
+      "no_matches": "Żaden dostępny kontakt nie pasuje do wyszukiwania"
+    },
+    "in_group": "W grupie",
+    "invitation": {
+      "adding": "Dodawanie…",
+      "disabled_help": "E-maile z zaproszeniami są wyłączone na tym serwerze. Nadal możesz dodać osobę za pomocą adresu e-mail.",
+      "draft_help": "Dodanie uczestnika nie zapisuje wydatku. Podczas edycji zapisz też sam wydatek.",
+      "email_help": "Na wpisany adres e-mail wyślemy link do SplitPro tylko wtedy, gdy nie jest on zweryfikowany. Nie loguje to tej osoby.",
+      "expense_partial_success": "Dodano do wersji roboczej wydatku, ale nie udało się wysłać e-maila z zaproszeniem.",
+      "group_partial_success": "Dodano do grupy, ale nie udało się wysłać e-maila z zaproszeniem.",
+      "no_email_help": "E-mail z zaproszeniem nie zostanie wysłany. Użytkownicy, którzy jeszcze się nie zarejestrowali, mogą zalogować się później przy użyciu tego adresu e-mail.",
+      "send_email": "Wyślij e-mail z zaproszeniem"
+    },
+    "no_activity": "Brak aktywności",
+    "not_involved": "Nie uczestniczy",
+    "not_set": "Nie ustawiono",
+    "on": "dnia",
+    "or": "lub",
+    "outstanding_balances": "Zaległe salda",
+    "people_list_empty": {
+      "all_added": "Wszystkie Twoje zapisane kontakty są już dodane",
+      "no_contacts": "Brak zapisanych kontaktów lub grup do wyświetlenia",
+      "no_matches": "Żaden dostępny kontakt ani grupa nie pasuje do wyszukiwania"
+    },
+    "people_list_load_error": "Nie udało się wczytać kontaktów. Spróbuj ponownie.",
+    "search_expenses_placeholder": "Szukaj wydatków",
+    "select_balance": "Wybierz saldo",
+    "select_currency": "Wybierz walutę",
+    "settle_up_name": "Rozlicz",
+    "settled_up": "Rozliczone",
+    "settlement": "Rozliczenie",
+    "share_text": "Sprawdź SplitPro. To darmowa alternatywa open source dla Splitwise",
+    "show_all_currencies": "Pokaż wszystkie waluty",
+    "today": "Dzisiaj",
+    "total_balance": "Saldo końcowe",
+    "transfer": "{senderRole, select, you {Płacisz: {receiver}} other {{receiverRole, select, you {{sender} płaci Tobie} other {{sender} płaci: {receiver}}}}}"
   }
 }

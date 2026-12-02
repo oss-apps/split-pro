@@ -35,8 +35,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - warp-ubuntu-latest-x64-2x
-          - warp-ubuntu-latest-arm64-2x
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
 
     steps:
       - uses: actions/checkout@v6
@@ -61,7 +61,7 @@ jobs:
       
       - name: Build the docker image
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
         run: |
           POSTGRES_MAJOR="${{ github.event.inputs.major }}"
           POSTGRES_MINOR="${{ github.event.inputs.minor }}";
@@ -91,12 +91,12 @@ jobs:
       - name: Push the docker image to DockerHub
         run: docker push --all-tags "ossapps/postgres-$BUILD_PLATFORM"
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
 
       - name: Push the docker image to GitHub Container Registry
         run: docker push --all-tags "ghcr.io/oss-apps/postgres-$BUILD_PLATFORM"
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
 
   create_and_publish_manifest:
     name: Create and publish manifest

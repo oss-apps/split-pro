@@ -21,8 +21,8 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - warp-ubuntu-latest-x64-2x
-          - warp-ubuntu-latest-arm64-2x
+          - ubuntu-24.04
+          - ubuntu-24.04-arm
 
     steps:
       - uses: actions/checkout@v6
@@ -47,7 +47,7 @@ jobs:
       
       - name: Build the docker image
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
         run: |
           APP_VERSION="$(git name-rev --tags --name-only $(git rev-parse HEAD) | head -n 1 | sed 's/\^0//')"
           GIT_SHA="$(git rev-parse HEAD)"
@@ -72,12 +72,12 @@ jobs:
       - name: Push the docker image to DockerHub
         run: docker push --all-tags "ossapps/splitpro-$BUILD_PLATFORM"
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
 
       - name: Push the docker image to GitHub Container Registry
         run: docker push --all-tags "ghcr.io/oss-apps/splitpro-$BUILD_PLATFORM"
         env:
-          BUILD_PLATFORM: ${{ matrix.os == 'warp-ubuntu-latest-arm64-2x' && 'arm64' || 'amd64' }}
+          BUILD_PLATFORM: ${{ matrix.os == 'ubuntu-24.04-arm' && 'arm64' || 'amd64' }}
 
   create_and_publish_manifest:
     name: Create and publish manifest

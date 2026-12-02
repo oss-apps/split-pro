@@ -17,7 +17,7 @@
         "name_required": "Inserisci un nome per la chiave",
         "revoke_failed": "Impossibile revocare la chiave API"
       },
-      "name_label": "Nuovo nome chiave",
+      "name_label": "Nome nuova chiave",
       "name_placeholder": "es. Actual Budget",
       "never_used": "mai usata",
       "title": "Chiavi API"
@@ -371,7 +371,7 @@
     "edited_by": "{actor, select, you {Modificato da te il {date}} other {Modificato da {user} il {date}}}"
   },
   "expense_participant": {
-    "gets": "{actor, select, you {<person/> hai ricevuto <amount/>} other {<person/> ha ricevuto <amount/>}}",
+    "gets": "{actor, select, you {<person/> devi ricevere <amount/>} other {<person/> deve ricevere <amount/>}}",
     "owes": "{actor, select, you {<person/> devi <amount/>} other {<person/> deve <amount/>}}",
     "owes_and_gets": "{actor, select, you {<person/> devi <share/> e ricevi <amount/>} other {<person/> deve <share/> e riceve <amount/>}}",
     "paid": "{actor, select, you {<person/> hai pagato <amount/>} other {<person/> ha pagato <amount/>}}",

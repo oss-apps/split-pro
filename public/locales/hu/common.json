@@ -360,9 +360,9 @@
   "expense_list": {
     "conversion_for_users": "Pénznemváltás: {payerRole, select, you {tőled} other {{payer}}} és {receiverRole, select, you {neked} other {{receiver}}}",
     "future_expense": "Jövőbeli kiadás — még nem szerepel az egyenlegekben",
-    "settlement": "{payerRole, select, you {Fizettél {amount} neki: {receiver}} other {{receiverRole, select, you {{payer} fizetett neked {amount}} other {{payer} fizetett {amount} neki: {receiver}}}}}",
+    "settlement": "{payerRole, select, you {Fizettél {amount} összeget neki: {receiver}} other {{receiverRole, select, you {{payer} fizetett neked {amount} összeget} other {{payer} fizetett {amount} összeget neki: {receiver}}}}}",
     "upcoming_expenses": "Közelgő kiadások",
-    "user_paid": "{actor, select, you {Fizettél {amount}} other {{user} fizetett {amount}}}",
+    "user_paid": "{actor, select, you {Fizettél {amount} összeget} other {{user} fizetett {amount} összeget}}",
     "user_received": "{actor, select, you {Kaptál {amount}} other {{user} kapott {amount}}}"
   },
   "expense_metadata": {
@@ -374,7 +374,7 @@
     "gets": "{actor, select, you {<person/> kapsz <amount/>} other {<person/> kap <amount/>}}",
     "owes": "{actor, select, you {<person/> tartozol <amount/>} other {<person/> tartozik <amount/>}}",
     "owes_and_gets": "{actor, select, you {<person/> <share/> összeggel tartozol, és visszakapsz <amount/> összeget} other {<person/> <share/> összeggel tartozik, és visszakap <amount/> összeget}}",
-    "paid": "{actor, select, you {<person/> fizettél <amount/>} other {<person/> fizetett <amount/>}}",
+    "paid": "{actor, select, you {<person/> fizettél <amount/> összeget} other {<person/> fizetett <amount/> összeget}}",
     "received": "{actor, select, you {<person/> kaptál <amount/>} other {<person/> kapott <amount/>}}"
   },
   "friend": {

@@ -300,6 +300,7 @@
           },
           "exact": {
             "remaining": "Remaining",
+            "split_remaining": "Split remaining equally",
             "title": "Exact"
           },
           "percentage": {

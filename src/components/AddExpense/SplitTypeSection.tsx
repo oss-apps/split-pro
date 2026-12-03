@@ -265,7 +265,7 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
   const amount = useAddExpenseStore((s) => s.amount);
   const canSplitScreenClosed = useAddExpenseStore((s) => s.canSplitScreenClosed);
   const splitShares = useAddExpenseStore((s) => s.splitShares);
-  const { setSplitShare } = useAddExpenseStore((s) => s.actions);
+  const { setSplitShare, splitRemainingAmount } = useAddExpenseStore((s) => s.actions);
 
   const { fmtSummartyText, splitType, isBoolean, isCurrency } = props;
 
@@ -311,6 +311,17 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
       >
         {fmtSummartyText(amount, totalShares, toUIString)}
       </p>
+      {SplitType.EXACT === splitType && (
+        <Button
+          type="button"
+          variant="outline"
+          className="mx-auto w-fit"
+          disabled={0n >= amount - totalShares || 0 === participants.length}
+          onClick={splitRemainingAmount}
+        >
+          {t('expense_details.add_expense_details.split_type_section.types.exact.split_remaining')}
+        </Button>
+      )}
       {!canSplitScreenClosed ? (
         <p role="alert" className="text-center text-xs text-red-500">
           {t('errors.invalid_split')}
@@ -379,6 +390,12 @@ const ParticipantRow = ({
   const [shareStr, setShareStr] = React.useState(
     getCurrencyHelpersCached(currency).toUIString(share ?? 0n),
   );
+  const [previousShare, setPreviousShare] = React.useState(share);
+
+  if (previousShare !== share) {
+    setPreviousShare(share);
+    setShareStr(getCurrencyHelpersCached(currency).toUIString(share ?? 0n));
+  }
 
   const onCurrencyInputValueChange = React.useCallback(
     ({ strValue, bigIntValue }: { strValue?: string; bigIntValue?: bigint }) => {
@@ -386,6 +403,7 @@ const ParticipantRow = ({
         setShareStr(strValue);
       }
       if (bigIntValue !== undefined) {
+        setPreviousShare(bigIntValue);
         setSplitShare(splitType, p.id, bigIntValue);
       }
     },

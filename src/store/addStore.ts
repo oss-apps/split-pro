@@ -119,30 +119,34 @@ export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
       }),
     splitRemainingAmount: () =>
       set((state) => {
-        if (SplitType.EXACT !== state.splitType || 0 === state.participants.length) {
+        const { splitType, participants, amount } = state;
+        if (
+          (SplitType.EXACT !== splitType && SplitType.PERCENTAGE !== splitType) ||
+          0 === participants.length
+        ) {
           return state;
         }
 
         const remaining =
-          state.amount -
-          state.participants.reduce(
-            (total, p) => total + (state.splitShares[p.id]?.[SplitType.EXACT] ?? 0n),
+          (SplitType.PERCENTAGE === splitType ? 10000n : amount) -
+          participants.reduce(
+            (total, p) => total + (state.splitShares[p.id]?.[splitType] ?? 0n),
             0n,
           );
         if (0n >= remaining) {
           return state;
         }
 
-        const count = BigInt(state.participants.length);
+        const count = BigInt(participants.length);
         const share = remaining / count;
         const remainder = remaining % count;
         const splitShares = { ...state.splitShares };
-        state.participants.forEach((p, index) => {
+        participants.forEach((p, index) => {
           const existing = state.splitShares[p.id] ?? initSplitShares();
           splitShares[p.id] = {
             ...existing,
-            [SplitType.EXACT]:
-              (existing[SplitType.EXACT] ?? 0n) + share + (BigInt(index) < remainder ? 1n : 0n),
+            [splitType]:
+              (existing[splitType] ?? 0n) + share + (BigInt(index) < remainder ? 1n : 0n),
           };
         });
 

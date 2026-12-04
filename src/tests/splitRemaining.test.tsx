@@ -16,13 +16,13 @@ const participants = [
   createTestUser({ id: 3, name: 'Charlie' }),
 ];
 
-const prepareSplit = (amount: bigint, shares: bigint[]) => {
+const prepareSplit = (amount: bigint, shares: bigint[], splitType: SplitType = SplitType.EXACT) => {
   const { actions } = useAddExpenseStore.getState();
   actions.setParticipants(participants);
   actions.setAmount(amount);
-  actions.setSplitType(SplitType.EXACT);
+  actions.setSplitType(splitType);
   shares.forEach((share, index) => {
-    actions.setSplitShare(SplitType.EXACT, participants[index]!.id, share);
+    actions.setSplitShare(splitType, participants[index]!.id, share);
   });
   return actions;
 };
@@ -92,5 +92,38 @@ describe('splitRemainingAmount', () => {
     expect(screen.getByDisplayValue('$10')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Split remaining equally' })).toBeDisabled();
+  });
+
+  it('updates percentage inputs to exactly 100% in a currency without decimal places', async () => {
+    const user = userEvent.setup();
+    const actions = prepareSplit(3601n, [], SplitType.PERCENTAGE);
+    actions.setCurrency('JPY');
+    actions.setSplitShare(SplitType.EXACT, 1, 1000n);
+    actions.setSplitScreenOpen(true);
+    renderWithProviders(
+      <SplitExpenseForm>
+        <button>Split</button>
+      </SplitExpenseForm>,
+    );
+
+    const [alice] = screen.getAllByRole('spinbutton');
+    await user.type(alice!, '40.01');
+    expect(screen.getByText('Remaining 59.99%')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
+
+    const splitRemaining = screen.getByRole('button', { name: 'Split remaining equally' });
+    await user.click(splitRemaining);
+    expect(
+      screen.getAllByRole('spinbutton').map((input) => (input as HTMLInputElement).value),
+    ).toEqual(['60.01', '20', '19.99']);
+    expect(screen.getByText('Remaining 0%')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
+    expect(splitRemaining).toBeDisabled();
+    expect(exactShares()).toEqual([1000n, 0n, 0n]);
+
+    await user.clear(alice!);
+    await user.type(alice!, '61');
+    expect(screen.getByText('Remaining -0.99%')).toBeVisible();
+    expect(splitRemaining).toBeDisabled();
   });
 });

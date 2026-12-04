@@ -288,6 +288,7 @@
         },
         "split_equally": "split equally",
         "split_equally_with_count": "split equally among {count, plural, one {# person} other {# people}}",
+        "split_remaining": "Split remaining equally",
         "split_unequally": "split unequally",
         "types": {
           "adjustment": {
@@ -300,7 +301,6 @@
           },
           "exact": {
             "remaining": "Remaining",
-            "split_remaining": "Split remaining equally",
             "title": "Exact"
           },
           "percentage": {

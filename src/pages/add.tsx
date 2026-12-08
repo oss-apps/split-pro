@@ -21,8 +21,15 @@ import { isStringQueryParam } from '~/utils/queryParams';
 const AddPage: NextPageWithUser<{
   enableSendingInvites: boolean;
   bankConnectionEnabled: boolean;
+  receiptImportEnabled: boolean;
   maxUploadFileSizeMB: number;
-}> = ({ user, enableSendingInvites, bankConnectionEnabled, maxUploadFileSizeMB }) => {
+}> = ({
+  user,
+  enableSendingInvites,
+  bankConnectionEnabled,
+  receiptImportEnabled,
+  maxUploadFileSizeMB,
+}) => {
   const { t, getCurrencyHelpersCached } = useTranslationWithUtils();
   const {
     setCurrentUser,
@@ -256,6 +263,7 @@ const AddPage: NextPageWithUser<{
             enableSendingInvites={enableSendingInvites}
             expenseId={parsedExpenseId}
             bankConnectionEnabled={bankConnectionEnabled}
+            receiptImportEnabled={receiptImportEnabled}
             recurrence={
               expenseQuery.data?.recurrence
                 ? {
@@ -279,6 +287,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => ({
   props: {
     enableSendingInvites: env.ENABLE_SENDING_INVITES,
     bankConnectionEnabled: isBankConnectionConfigured(),
+    receiptImportEnabled: Boolean(env.RECEIPT_MODEL_URL),
     maxUploadFileSizeMB: env.UPLOAD_MAX_FILE_SIZE_MB,
     ...(await customServerSideTranslations(context.locale, ['common', 'categories', 'currencies'])),
   },

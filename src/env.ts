@@ -9,6 +9,7 @@ const recurrenceTimeSchema = z
   .default('00:00');
 
 const apiKeysMaxPerUserSchema = z.coerce.number().int().positive().default(10);
+const DEFAULT_RECEIPT_MODEL_NAME = 'glm-5.3-flash';
 
 export const env = createEnv({
   /**
@@ -93,6 +94,13 @@ export const env = createEnv({
     OAUTH_AUTO_REDIRECT: z.boolean().default(false),
     UPLOAD_MAX_FILE_SIZE_MB: z.coerce.number().int().positive().default(10),
     UPLOAD_DIR: z.string().optional(),
+    RECEIPT_MODEL_URL: z
+      .string()
+      .url()
+      .regex(/^https?:\/\//)
+      .optional(),
+    RECEIPT_MODEL_NAME: z.string().default(DEFAULT_RECEIPT_MODEL_NAME),
+    RECEIPT_MODEL_API_KEY: z.string().optional(),
   },
 
   /**
@@ -174,6 +182,9 @@ export const env = createEnv({
       ? Number(process.env.UPLOAD_MAX_FILE_SIZE_MB)
       : 10,
     UPLOAD_DIR: process.env.UPLOAD_DIR,
+    RECEIPT_MODEL_URL: process.env.RECEIPT_MODEL_URL || undefined,
+    RECEIPT_MODEL_NAME: process.env.RECEIPT_MODEL_NAME || DEFAULT_RECEIPT_MODEL_NAME,
+    RECEIPT_MODEL_API_KEY: process.env.RECEIPT_MODEL_API_KEY,
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION,
     NEXT_PUBLIC_GIT_SHA: process.env.NEXT_PUBLIC_GIT_SHA,
   },

@@ -29,7 +29,7 @@ export interface AddExpenseState {
   nameOrEmail: string;
   paidBy?: Participant;
   showFriends: boolean;
-  isFileUploading: boolean;
+  fileUpload?: AbortController;
   fileKey?: string;
   canSplitScreenClosed: boolean;
   splitScreenOpen: boolean;
@@ -55,7 +55,8 @@ export interface AddExpenseState {
     setPaidBy: (user: Participant) => void;
     setCurrentUser: (user: User) => void;
     setDescription: (description: string) => void;
-    setFileUploading: (isFileUploading: boolean) => void;
+    startFileUpload: () => AbortController | undefined;
+    finishFileUpload: (upload: AbortController) => void;
     setFileKey: (fileKey: string) => void;
     resetState: () => void;
     setSplitScreenOpen: (splitScreenOpen: boolean) => void;
@@ -68,7 +69,7 @@ export interface AddExpenseState {
   };
 }
 
-export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
+export const useAddExpenseStore = create<AddExpenseState>()((set, get) => ({
   amount: 0n,
   amountStr: '',
   isNegative: false,
@@ -87,7 +88,6 @@ export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
   nameOrEmail: '',
   description: '',
   showFriends: true,
-  isFileUploading: false,
   canSplitScreenClosed: true,
   splitScreenOpen: false,
   expenseDate: new Date(),
@@ -222,9 +222,23 @@ export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
         return { currentUser, splitShares, paidBy: currentUser, participants };
       }),
     setDescription: (description) => set({ description }),
-    setFileUploading: (isFileUploading) => set({ isFileUploading }),
+    startFileUpload: () => {
+      if (get().fileUpload) {
+        return undefined;
+      }
+
+      const upload = new AbortController();
+      set({ fileUpload: upload });
+      return upload;
+    },
+    finishFileUpload: (upload) => {
+      if (get().fileUpload === upload) {
+        set({ fileUpload: undefined });
+      }
+    },
     setFileKey: (fileKey) => set({ fileKey }),
     resetState: () => {
+      get().fileUpload?.abort();
       set((s) => ({
         amount: 0n,
         participants: s.currentUser ? [s.currentUser] : [],
@@ -243,7 +257,7 @@ export const useAddExpenseStore = create<AddExpenseState>()((set) => ({
         multipleTransactions: [],
         isTransactionLoading: false,
         cronExpression: '',
-        isFileUploading: false,
+        fileUpload: undefined,
         paidBy: s.currentUser,
       }));
     },

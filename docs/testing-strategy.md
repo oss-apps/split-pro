@@ -27,6 +27,19 @@ PostgreSQL with the same launcher used locally.
 Pass arguments directly to pnpm scripts: an extra `--` is forwarded to Playwright and stops
 option parsing. `pnpm test:e2e --list` lists tests without starting a server.
 
+### Manual receipt scans
+
+Configure a receipt model in `.env.local` as described in [Configuration](CONFIGURATION.md)
+and start the local app. In a test group, open the add-expense form and use **Scan receipt**
+with a public or redacted photo. Check the suggested total and description, then use
+**Split by item** to assign an item and check the resulting shares. Applying the scan should
+attach the photo and populate the form; the expense should only be created when you press
+**Save**. Closing the scan dialog before applying it should leave the draft unchanged and
+should not create an attachment.
+
+This manual check uses your configured model and may incur provider charges. The scanner
+unit tests mock the model endpoint and need no receipt files or credentials.
+
 ## Production Docker Compose tests
 
 ```bash

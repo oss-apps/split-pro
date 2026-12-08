@@ -1,5 +1,6 @@
 import { SplitType, type User } from '@prisma/client';
 
+import { allocateReceiptItems } from '~/lib/receiptSplit';
 import {
   type AddExpenseState,
   type Participant,
@@ -37,6 +38,51 @@ const createMockUser = (id: number, name: string, email: string): User => ({
 const user1: User = createMockUser(1, 'Alice', 'alice@example.com');
 const user2: User = createMockUser(2, 'Bob', 'bob@example.com');
 const user3: User = createMockUser(3, 'Charlie', 'charlie@example.com');
+
+describe('receipt splits', () => {
+  const { actions } = useAddExpenseStore.getState();
+
+  beforeEach(() => {
+    actions.resetState();
+    actions.setPaidBy(user1);
+    actions.setParticipants([user1, user2, user3]);
+  });
+
+  it('cancels a shared item and its matching discount before rounding', () => {
+    const shares = allocateReceiptItems(
+      [
+        { amount: 101n, assignees: [1, 2] },
+        { amount: -101n, assignees: [1, 2] },
+        { amount: 1001n, assignees: [2, 3] },
+      ],
+      [3, 2, 1],
+    );
+    expect(shares).toEqual({ 1: 0n, 2: 501n, 3: 500n });
+
+    actions.setAmount(1001n);
+    actions.applySplitPreset(SplitType.EXACT, shares);
+    expect(useAddExpenseStore.getState().canSplitScreenClosed).toBe(true);
+    expect(useAddExpenseStore.getState().participants.map(({ amount }) => amount)).toEqual([
+      1001n,
+      -501n,
+      -500n,
+    ]);
+  });
+
+  it('keeps the active upload locked against overlapping work and stale completion', () => {
+    const first = actions.startFileUpload()!;
+    expect(actions.startFileUpload()).toBeUndefined();
+
+    actions.resetState();
+    expect(first.signal.aborted).toBe(true);
+    const second = actions.startFileUpload();
+    actions.finishFileUpload(first);
+    expect(useAddExpenseStore.getState().fileUpload).toBe(second);
+
+    actions.finishFileUpload(second!);
+    expect(useAddExpenseStore.getState().fileUpload).toBeUndefined();
+  });
+});
 
 // Create participants with initial amounts
 const createParticipants = (users: User[], amounts: bigint[] = []): Participant[] =>

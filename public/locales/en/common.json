@@ -116,6 +116,8 @@
     "scan_disclosure": "Scanning sends your photo to the configured receipt model. If the model is hosted externally, a copy leaves this SplitPro instance.",
     "scanner_busy": "Receipt scanner is busy",
     "busy_hint": "Another receipt is being scanned. Retry in a moment or enter the details yourself.",
+    "scan_failed": "Could not scan receipt",
+    "failure_hint": "Try scanning this photo again or enter the details yourself.",
     "retry_scan": "Retry scan",
     "skip_scan": "Enter details manually",
     "review_title": "Review receipt",

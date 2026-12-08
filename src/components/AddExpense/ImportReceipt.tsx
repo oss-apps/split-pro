@@ -25,7 +25,14 @@ import {
 } from '../ui/dialog';
 import { ReceiptReview } from './ReceiptReview';
 
-type ScanState = 'confirm' | 'scanning' | 'busy' | { receipt: ReceiptFields | null };
+type ScanState = 'confirm' | 'scanning' | 'busy' | 'failed' | { receipt: ReceiptFields | null };
+
+const scanMessages = {
+  confirm: { title: 'receipt_import.action', hint: 'receipt_import.scan_disclosure' },
+  scanning: { title: 'receipt_import.scanning', hint: 'receipt_import.scan_hint' },
+  busy: { title: 'receipt_import.scanner_busy', hint: 'receipt_import.busy_hint' },
+  failed: { title: 'receipt_import.scan_failed', hint: 'receipt_import.failure_hint' },
+} as const;
 
 export const ImportReceipt = ({
   onAmount,
@@ -110,12 +117,21 @@ export const ImportReceipt = ({
     try {
       const signal = AbortSignal.any([upload.signal, AbortSignal.timeout(90_000)]);
       const receipt = await importReceipt(photo.file, signal);
-      if (!upload.signal.aborted) {
-        setScanState('busy' === receipt ? 'busy' : { receipt });
+      if (upload.signal.aborted) {
+        return;
       }
+      if ('busy' === receipt) {
+        setScanState('busy');
+        return;
+      }
+      setScanState(
+        receipt && (receipt.description || receipt.total || receipt.items?.length)
+          ? { receipt }
+          : 'failed',
+      );
     } catch {
       if (!upload.signal.aborted) {
-        setScanState({ receipt: null });
+        setScanState('failed');
       }
     }
   };
@@ -159,7 +175,6 @@ export const ImportReceipt = ({
   };
 
   const scanning = 'scanning' === scanState;
-  const scannerBusy = 'busy' === scanState;
 
   return (
     <>
@@ -216,25 +231,9 @@ export const ImportReceipt = ({
               <>
                 <DialogHeader className="pr-7">
                   <DialogTitle>
-                    <span role="status">
-                      {t(
-                        scanning
-                          ? 'receipt_import.scanning'
-                          : scannerBusy
-                            ? 'receipt_import.scanner_busy'
-                            : 'receipt_import.action',
-                      )}
-                    </span>
+                    <span role="status">{t(scanMessages[scanState].title)}</span>
                   </DialogTitle>
-                  <DialogDescription>
-                    {t(
-                      scanning
-                        ? 'receipt_import.scan_hint'
-                        : scannerBusy
-                          ? 'receipt_import.busy_hint'
-                          : 'receipt_import.scan_disclosure',
-                    )}
-                  </DialogDescription>
+                  <DialogDescription>{t(scanMessages[scanState].hint)}</DialogDescription>
                 </DialogHeader>
                 <div
                   aria-hidden="true"
@@ -260,7 +259,11 @@ export const ImportReceipt = ({
                       {t('receipt_import.skip_scan')}
                     </Button>
                     <Button type="button" onClick={() => void scanPhoto()}>
-                      {t(scannerBusy ? 'receipt_import.retry_scan' : 'receipt_import.action')}
+                      {t(
+                        'confirm' === scanState
+                          ? 'receipt_import.action'
+                          : 'receipt_import.retry_scan',
+                      )}
                     </Button>
                   </DialogFooter>
                 )}

@@ -104,6 +104,29 @@ describe('ImportReceipt', () => {
     expect(useAddExpenseStore.getState().fileUpload).toBeUndefined();
   });
 
+  it('keeps the photo available for retry or manual entry when scans fail', async () => {
+    mockScan
+      .mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ description: null, total: null, items: [] })
+      .mockRejectedValueOnce(new Error('Scan request failed'));
+
+    renderWithProviders(<ImportReceipt onAmount={jest.fn()} />);
+    const file = selectPhoto();
+    fireEvent.click(screen.getByRole('button', { name: 'Scan receipt' }));
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry scan' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Retry scan' }));
+    expect(await screen.findByRole('button', { name: 'Retry scan' })).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('Could not scan receipt');
+    expect(mockScan.mock.calls.map(([photo]) => photo)).toEqual([file, file, file]);
+    expect(revokeObjectURL).not.toHaveBeenCalled();
+    expect(mockUpload).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enter details manually' }));
+    expect(screen.getByRole('button', { name: 'Apply receipt' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Retry scan' })).not.toBeInTheDocument();
+  });
+
   it('leaves the draft unchanged after a failed attachment upload', async () => {
     const { actions } = useAddExpenseStore.getState();
     actions.setFileKey('1/existing.webp');

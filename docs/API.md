@@ -145,7 +145,7 @@ are meant for load balancers and orchestrators:
 
 | Endpoint           | Checks                                         | Response                                                                             |
 | ------------------ | ---------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `GET /api/healthz` | Liveness; the process answers (no database)    | `200 {"status":"ok"}`                                                                |
+| `GET /api/healthz` | Liveness; the process answers (no database)    | `200 {"status":"ok","version":"v2.2.0"}` (`version` only if the build has one)       |
 | `GET /api/readyz`  | Readiness; database reachable within 3 seconds | `200 {"status":"ok"}` or `503 {"status":"error","message":"Database not reachable"}` |
 
 Use `healthz` to decide whether to restart the container and `readyz` to decide

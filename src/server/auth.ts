@@ -8,8 +8,11 @@ import GoogleProvider from 'next-auth/providers/google';
 import KeycloakProvider from 'next-auth/providers/keycloak';
 
 import { env } from '~/env';
+import { VERIFICATION_CODE_MAX_AGE_SECONDS } from '~/lib/verificationCode';
 import { db } from '~/server/db';
 import { sanitiseAdapterAccount } from '~/server/authAccount';
+import { generateVerificationCode } from '~/server/verificationCode';
+import { withScopedVerificationTokens } from '~/server/verificationTokens';
 import { parseEnvBoolean } from '~/utils/env';
 
 import { mailServerConfig, sendSignUpEmail } from './mailer';
@@ -53,7 +56,7 @@ declare module 'next-auth' {
 }
 
 const SplitProPrismaAdapter = (...args: Parameters<typeof PrismaAdapter>): Adapter => {
-  const prismaAdapter = PrismaAdapter(...args);
+  const prismaAdapter = withScopedVerificationTokens(PrismaAdapter(...args), db);
 
   return {
     ...prismaAdapter,
@@ -227,9 +230,8 @@ function getProviders() {
             throw new Error('Failed to send email');
           }
         },
-        generateVerificationToken() {
-          return Math.random().toString(36).substring(2, 7).toLowerCase();
-        },
+        maxAge: VERIFICATION_CODE_MAX_AGE_SECONDS,
+        generateVerificationToken: generateVerificationCode,
       }),
     );
   }

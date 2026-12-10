@@ -74,6 +74,35 @@ At least one provider must be configured. SplitPro does not support username/pas
 
 ## Optional variables
 
+### Receipt scanning
+
+Set `RECEIPT_MODEL_URL` to enable **Scan receipt** in the add-expense form. The configured
+model reads a resized JPEG of the receipt. With a hosted endpoint, that copy leaves your
+SplitPro instance after the user confirms the scan. SplitPro stores the attachment when
+the user applies the receipt to the expense form.
+
+- `RECEIPT_MODEL_URL`: OpenAI-compatible API base URL with JSON mode. For example, use
+  `http://127.0.0.1:11434/v1` for Ollama on the same host, or `https://api.openai.com/v1` for OpenAI.
+  From a container, use the model server's reachable hostname. The endpoint must accept
+  `image_url` parts with base64 data URLs in chat completions.
+- `RECEIPT_MODEL_NAME`: Image-capable model to call. Defaults to `glm-5.3-flash`.
+  Set it explicitly if your endpoint uses a different model name.
+- `RECEIPT_MODEL_API_KEY`: Optional server-side API key. Requires an HTTPS model URL.
+
+The scanner suggests a total, description, and line items in the selected currency. Review the
+details and optionally assign each item to participants before applying them to the expense form.
+If extraction fails, you can still attach the receipt and enter the details manually.
+
+To keep costs low, we recommend **GLM-5.3 Flash** via [OpenCode Console](https://opencode.ai/console).
+Set these values in your server environment
+(or in `.env.local` for local Next.js development) and provide the Console key as
+`RECEIPT_MODEL_API_KEY`:
+
+```dotenv
+RECEIPT_MODEL_URL=https://opencode.ai/inference/openai/v1
+RECEIPT_MODEL_NAME=glm-5.3-flash
+```
+
 ### Recurring expenses (pg_cron)
 
 See [Recurring transactions](RECURRING_TRANSACTIONS.md) for configuration and deployment instructions.

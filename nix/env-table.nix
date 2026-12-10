@@ -298,6 +298,25 @@ let
       description = "Maximum number of REST API keys that a user can create. SplitPro defaults to 10.";
     };
 
+    # --- Receipt scanning ---
+    RECEIPT_MODEL_URL = {
+      path = "receiptScan.modelUrl";
+      type = str;
+      example = "https://opencode.ai/inference/openai/v1";
+      description = "Base URL of the image-capable model endpoint. Leave unset to disable receipt scanning.";
+    };
+    RECEIPT_MODEL_NAME = {
+      path = "receiptScan.modelName";
+      type = str;
+      description = "Model name to use for receipt scanning. SplitPro defaults to `glm-5.3-flash`.";
+    };
+    RECEIPT_MODEL_API_KEY = {
+      path = "receiptScan.apiKey";
+      type = str;
+      secret = true;
+      description = "Optional API key for the receipt model endpoint. Requires an HTTPS model URL.";
+    };
+
     # --- Misc ---
     UPLOAD_MAX_FILE_SIZE_MB = {
       path = "uploads.maxFileSizeMb";

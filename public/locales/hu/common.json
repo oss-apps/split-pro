@@ -171,7 +171,7 @@
     "friend_owes_you": "{friend} tartozik neked {amount}",
     "member_count": "{count, plural, =1 {# tag} other {# tag}}",
     "more": "{count, plural, one {# további egyenleg} other {# további egyenleg}}",
-    "you_owe_friend": "Tartozol {friend} részére {amount}"
+    "you_owe_friend": "Tartozol {friend} részére {amount} összeggel"
   },
   "balances": {
     "default_split": {
@@ -572,7 +572,7 @@
         "you_lent": "Adtál",
         "you_lent_amount": "Adtál {amount}",
         "you_owe": "Tartozol",
-        "you_owe_amount": "Tartozol {amount}",
+        "you_owe_amount": "Tartozol {amount} összeggel",
         "you_pay_user": "Fizetsz neki: {user}"
       },
       "to": "neki"

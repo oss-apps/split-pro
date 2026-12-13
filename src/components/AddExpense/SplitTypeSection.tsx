@@ -265,9 +265,10 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
   const amount = useAddExpenseStore((s) => s.amount);
   const canSplitScreenClosed = useAddExpenseStore((s) => s.canSplitScreenClosed);
   const splitShares = useAddExpenseStore((s) => s.splitShares);
-  const { setSplitShare } = useAddExpenseStore((s) => s.actions);
+  const { setSplitShare, splitRemainingAmount } = useAddExpenseStore((s) => s.actions);
 
-  const { fmtSummartyText, splitType, isBoolean, isCurrency } = props;
+  const { fmtSummartyText, splitType, isBoolean } = props;
+  const splitTarget = SplitType.PERCENTAGE === splitType ? 10000n : amount;
 
   const selectAll = useCallback(() => {
     participants.forEach((p) => {
@@ -282,25 +283,6 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
     [setSplitShare, splitType, splitShares],
   );
 
-  const onChangeInput = useCallback(
-    (e: ChangeEvent<HTMLInputElement>, userId: number) => {
-      const { value } = e.target;
-
-      setSplitShare(
-        splitType,
-        userId,
-        value === undefined || '' === value
-          ? 0n
-          : BigMath.abs(
-              getCurrencyHelpersCached(currency).toSafeBigInt(
-                isCurrency ? value : parseFloat(value),
-              ),
-            ),
-      );
-    },
-    [setSplitShare, splitType, getCurrencyHelpersCached, currency, isCurrency],
-  );
-
   return (
     <div className="mt-4 flex flex-col gap-6 px-2">
       <p
@@ -311,6 +293,17 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
       >
         {fmtSummartyText(amount, totalShares, toUIString)}
       </p>
+      {(SplitType.EXACT === splitType || SplitType.PERCENTAGE === splitType) && (
+        <Button
+          type="button"
+          variant="outline"
+          className="mx-auto w-fit"
+          disabled={splitTarget <= totalShares || 0 === participants.length}
+          onClick={splitRemainingAmount}
+        >
+          {t('expense_details.add_expense_details.split_type_section.split_remaining')}
+        </Button>
+      )}
       {!canSplitScreenClosed ? (
         <p role="alert" className="text-center text-xs text-red-500">
           {t('errors.invalid_split')}
@@ -333,7 +326,6 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
           share={splitShares[p.id]?.[splitType]}
           currency={currency}
           onToggleBoolean={onToggleBoolean}
-          onChangeInput={onChangeInput}
           {...props}
         />
       ))}
@@ -349,7 +341,6 @@ const ParticipantRow = ({
   share,
   currency,
   onToggleBoolean,
-  onChangeInput,
   splitType,
   fmtShareText,
   step,
@@ -358,7 +349,6 @@ const ParticipantRow = ({
   share?: bigint;
   currency: CurrencyCode;
   onToggleBoolean: (userId: number) => void;
-  onChangeInput: (e: ChangeEvent<HTMLInputElement>, userId: number) => void;
 } & SplitSectionProps) => {
   const { setSplitShare } = useAddExpenseStore((s) => s.actions);
   const onClick = useCallback(() => {
@@ -367,18 +357,30 @@ const ParticipantRow = ({
     }
   }, [isBoolean, onToggleBoolean, p.id]);
 
-  const onInputChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => {
-      onChangeInput(e, p.id);
-    },
-    [onChangeInput, p.id],
-  );
-
   const { getCurrencyHelpersCached } = useTranslationWithUtils();
+  const { toUIString, toSafeBigInt } = getCurrencyHelpersCached(currency);
+  const formattedShare = isCurrency || share ? (fmtShareText?.(share ?? 0n, toUIString) ?? '') : '';
 
-  const [shareStr, setShareStr] = React.useState(
-    getCurrencyHelpersCached(currency).toUIString(share ?? 0n),
-  );
+  const [shareStr, setShareStr] = React.useState(formattedShare);
+  const [previousShare, setPreviousShare] = React.useState(share);
+
+  if (previousShare !== share) {
+    setPreviousShare(share);
+    setShareStr(formattedShare);
+  }
+
+  const onInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { value, valueAsNumber } = e.target;
+    const scaledPercentage = valueAsNumber * 100;
+    const nextShare = !Number.isFinite(scaledPercentage)
+      ? 0n
+      : SplitType.PERCENTAGE === splitType
+        ? BigInt(Math.round(Math.abs(scaledPercentage)))
+        : BigMath.abs(toSafeBigInt(valueAsNumber));
+    setShareStr(value);
+    setPreviousShare(nextShare);
+    setSplitShare(splitType, p.id, nextShare);
+  };
 
   const onCurrencyInputValueChange = React.useCallback(
     ({ strValue, bigIntValue }: { strValue?: string; bigIntValue?: bigint }) => {
@@ -386,6 +388,7 @@ const ParticipantRow = ({
         setShareStr(strValue);
       }
       if (bigIntValue !== undefined) {
+        setPreviousShare(bigIntValue);
         setSplitShare(splitType, p.id, bigIntValue);
       }
     },
@@ -417,7 +420,7 @@ const ParticipantRow = ({
           <p className="text-xs">{prefix}</p>
           <Input
             type="number"
-            defaultValue={share ? fmtShareText(share) : ''}
+            value={shareStr}
             inputMode="decimal"
             className="ml-2 w-20 text-lg"
             placeholder="0"

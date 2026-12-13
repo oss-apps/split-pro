@@ -2,6 +2,7 @@ import { type Transporter, createTransport } from 'nodemailer';
 
 import { env } from '~/env';
 import { escapeHtml } from '~/lib/utils';
+import { VERIFICATION_CODE_MAX_AGE_SECONDS } from '~/lib/verificationCode';
 
 import { sendToDiscord } from './service-notification';
 
@@ -38,9 +39,53 @@ const getTransporter = () => {
   return transporter;
 };
 
-export async function sendSignUpEmail(email: string, url: string, token: string) {
+/**
+ * Builds the sign-in email. Apple does not document how Mail detects codes, so the layout is a
+ * best-effort heuristic that mirrors emails that are offered for AutoFill (for example Cloudflare
+ * Access and JetBrains Account login emails):
+ * - a numeric code, introduced by the words "login code",
+ * - the code alone on its own line (text part) / in its own element (HTML part),
+ * - a hidden preheader repeating "Your login code: 123456" (HTML part).
+ */
+export const buildSignInEmail = (url: string, token: string) => {
   const { host } = new URL(url);
+  const minutes = Math.round(VERIFICATION_CODE_MAX_AGE_SECONDS / 60);
 
+  const subject = 'Your SplitPro login code';
+
+  const text = [
+    'Hey,',
+    '',
+    'Your SplitPro login code:',
+    '',
+    token,
+    '',
+    `This code expires in ${minutes} minutes or once it has been used.`,
+    '',
+    'Prefer not to use the code? Sign in with the link below instead:',
+    url,
+    '',
+    "If you didn't request this email, you can safely ignore it.",
+    '',
+    'Thanks,',
+    'SplitPro Team',
+  ].join('\n');
+
+  const html = [
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your login code: ${escapeHtml(token)}</div>`,
+    '<p>Hey,</p>',
+    '<p>Your SplitPro login code:</p>',
+    `<p style="font-size:26px;font-weight:bold;">${escapeHtml(token)}</p>`,
+    `<p>This code expires in ${minutes} minutes or once it has been used.</p>`,
+    `<p>Prefer not to use the code? <a href="${escapeHtml(url)}">Sign in to ${escapeHtml(host)}</a> instead.</p>`,
+    "<p>If you didn't request this email, you can safely ignore it.</p>",
+    '<p>Thanks,<br/>SplitPro Team</p>',
+  ].join('');
+
+  return { subject, text, html };
+};
+
+export async function sendSignUpEmail(email: string, url: string, token: string) {
   console.log(env.NODE_ENV);
 
   if ('development' === env.NODE_ENV) {
@@ -48,9 +93,7 @@ export async function sendSignUpEmail(email: string, url: string, token: string)
     return true;
   }
 
-  const subject = 'Sign in to SplitPro';
-  const text = `Hey,\n\nYou can sign in to SplitPro by clicking the below URL:\n${url}\n\nYou can also use this OTP: ${token}\n\nThanks,\nSplitPro Team`;
-  const html = `<p>Hey,</p> <p>You can sign in to SplitPro by clicking the below URL:</p><p><a href="${url}">Sign in to ${host}</a></p><p>You can also use this OTP: <b>${token}</b></p><br /><br /><p>Thanks,</p><br/>SplitPro Team</p>`;
+  const { subject, text, html } = buildSignInEmail(url, token);
 
   return await sendMail(email, subject, text, html);
 }

@@ -2,6 +2,8 @@
 
 import type { User } from 'next-auth';
 
+import AddPage from '~/pages/add';
+import { useAddExpenseStore } from '~/store/addStore';
 import { renderWithProviders } from '~/tests/helpers/render';
 import { createMockRouter } from '~/tests/helpers/router';
 import ExpensesPage from '~/pages/expenses/[expenseId]';
@@ -13,10 +15,17 @@ jest.mock('~/utils/api', () => ({
     expense: {
       getExpenseDetails: { useQuery: (...args: unknown[]) => mockUseQuery(...args) },
     },
+    group: { getGroupDetails: { useQuery: () => ({}) } },
+    user: { getFriend: { useQuery: () => ({}) } },
   },
 }));
-jest.mock('next-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
+jest.mock('next-i18next', () => ({
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
+}));
 jest.mock('next/head', () => ({ __esModule: true, default: () => null }));
+jest.mock('next-themes', () => ({
+  ThemeProvider: ({ children }: { children: React.ReactNode }) => children,
+}));
 jest.mock('~/components/Layout/MainLayout', () => ({
   __esModule: true,
   default: ({ children }: { children: React.ReactNode }) => children,
@@ -32,6 +41,39 @@ jest.mock('~/components/SimpleConfirmationDialog', () => ({
   SimpleConfirmationDialog: () => null,
 }));
 jest.mock('~/utils/i18n/server', () => ({ customServerSideTranslations: jest.fn() }));
+jest.mock('~/components/AddExpense/AddExpensePage', () => ({ AddOrEditExpensePage: () => null }));
+jest.mock('~/server/bankTransactionHelper', () => ({ isBankConnectionConfigured: () => false }));
+
+describe('add expense currency initialization', () => {
+  it('keeps the selected currency when the profile refreshes during a receipt upload', () => {
+    const user: User = {
+      id: 1,
+      name: 'Test User',
+      email: 'test@example.com',
+      image: '',
+      currency: 'EUR',
+      preferredLanguage: 'en',
+      hiddenFriendIds: [],
+    };
+    const props = {
+      enableSendingInvites: false,
+      bankConnectionEnabled: false,
+      receiptImportEnabled: true,
+      maxUploadFileSizeMB: 10,
+    };
+    const { rerender } = renderWithProviders(<AddPage {...props} user={user} />);
+    expect(useAddExpenseStore.getState().currency).toBe('EUR');
+
+    const { setCurrency, startFileUpload } = useAddExpenseStore.getState().actions;
+    setCurrency('JPY');
+    const upload = startFileUpload();
+    expect(upload).toBeDefined();
+
+    rerender(<AddPage {...props} user={{ ...user, name: 'Updated profile' }} />);
+
+    expect(useAddExpenseStore.getState()).toMatchObject({ currency: 'JPY', fileUpload: upload });
+  });
+});
 
 describe('expense detail query parameter guards', () => {
   const renderForQuery = (expenseId: string | string[] | undefined, isReady: boolean) => {

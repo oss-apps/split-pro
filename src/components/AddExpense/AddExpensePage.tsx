@@ -19,6 +19,7 @@ import AddBankTransactions from './AddBankTransactions';
 import { CategoryPicker } from './CategoryPicker';
 import { CurrencyPicker } from './CurrencyPicker';
 import { DateSelector } from './DateSelector';
+import { ImportReceipt } from './ImportReceipt';
 import { EditRecurrenceDialog } from '../Expense/EditRecurrenceDialog';
 import { RecurrenceInput } from './RecurrenceInput';
 import { SelectUserOrGroup } from './SelectUserOrGroup';
@@ -37,8 +38,15 @@ export const AddOrEditExpensePage: React.FC<{
   enableSendingInvites: boolean;
   expenseId?: string;
   bankConnectionEnabled: boolean;
+  receiptImportEnabled: boolean;
   recurrence?: { id: number; schedule: string };
-}> = ({ enableSendingInvites, expenseId, bankConnectionEnabled, recurrence }) => {
+}> = ({
+  enableSendingInvites,
+  expenseId,
+  bankConnectionEnabled,
+  receiptImportEnabled,
+  recurrence,
+}) => {
   const [initialComment, setInitialComment] = React.useState('');
   const [showInitialComment, setShowInitialComment] = React.useState(false);
   const showFriends = useAddExpenseStore((s) => s.showFriends);
@@ -49,7 +57,7 @@ export const AddOrEditExpensePage: React.FC<{
   const currency = useAddExpenseStore((s) => s.currency);
   const category = useAddExpenseStore((s) => s.category);
   const description = useAddExpenseStore((s) => s.description);
-  const isFileUploading = useAddExpenseStore((s) => s.isFileUploading);
+  const isFileUploading = useAddExpenseStore((s) => Boolean(s.fileUpload));
   const amtStr = useAddExpenseStore((s) => s.amountStr);
   const expenseDate = useAddExpenseStore((s) => s.expenseDate);
   const isExpenseSettled = useAddExpenseStore((s) => s.canSplitScreenClosed);
@@ -364,23 +372,29 @@ export const AddOrEditExpensePage: React.FC<{
             />
           </div>
           {!expenseId && (
-            <div className="grid h-20 grid-cols-[73px_minmax(0,1fr)] items-start gap-2">
-              <button
-                type="button"
-                className="ring-offset-background flex h-10 w-full items-center justify-center rounded-md focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-hidden"
-                aria-label={t('comments.initial_label')}
-                title={t('comments.initial_label')}
-                aria-expanded={showInitialComment}
-                aria-controls="initial-expense-comment"
-                onClick={() => setShowInitialComment(!showInitialComment)}
-              >
-                <MessageSquare
+            <div className="flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
                   className={cn(
-                    'size-6',
-                    showInitialComment || initialComment.trim() ? 'text-primary' : 'text-gray-300',
+                    showInitialComment || initialComment.trim()
+                      ? 'text-primary'
+                      : 'text-muted-foreground',
                   )}
-                />
-              </button>
+                  aria-label={t('comments.initial_label')}
+                  title={t('comments.initial_label')}
+                  aria-expanded={showInitialComment}
+                  aria-controls={showInitialComment ? 'initial-expense-comment' : undefined}
+                  onClick={() => setShowInitialComment(!showInitialComment)}
+                >
+                  <MessageSquare aria-hidden="true" className="size-6" />
+                </Button>
+                {receiptImportEnabled && !transactionId && 0 === multipleTransactions.length && (
+                  <ImportReceipt onAmount={onUpdateAmount} />
+                )}
+              </div>
               {showInitialComment && (
                 <MultilineInput
                   id="initial-expense-comment"

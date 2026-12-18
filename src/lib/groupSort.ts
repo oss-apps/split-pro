@@ -48,7 +48,11 @@ const compareBigInt = (a: bigint, b: bigint) => (a < b ? -1 : a > b ? 1 : 0);
 
 const createCollator = (locale?: string) => {
   try {
-    return new Intl.Collator(locale, { numeric: true, sensitivity: 'base' });
+    // The app's default route uses the code `default` for English, as in next-i18next.config.js.
+    return new Intl.Collator('default' === locale ? 'en' : locale, {
+      numeric: true,
+      sensitivity: 'base',
+    });
   } catch {
     // Not every app locale code is a valid BCP 47 tag (for example `ca@valencia`).
     return new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });

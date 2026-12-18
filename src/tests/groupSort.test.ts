@@ -96,6 +96,17 @@ describe('sortGroups', () => {
         groups.length,
       );
     });
+
+    it('should collate the default locale code as English', () => {
+      const collator = jest.spyOn(Intl, 'Collator');
+      try {
+        sortGroups(groups, { key: 'name', locale: 'default' });
+        expect(collator).toHaveBeenCalledWith('en', expect.anything());
+        expect(collator).not.toHaveBeenCalledWith('default', expect.anything());
+      } finally {
+        collator.mockRestore();
+      }
+    });
   });
 
   describe('created date', () => {

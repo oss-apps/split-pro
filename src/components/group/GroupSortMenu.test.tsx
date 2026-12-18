@@ -29,6 +29,16 @@ describe('GroupSortMenu', () => {
     expect(screen.getByRole('switch', { name: 'Reverse order' })).not.toBeChecked();
   });
 
+  it('names the menu and its options after the heading', async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<GroupSortMenu currency="EUR" />);
+
+    await user.click(screen.getByRole('button', { name: 'Sort groups' }));
+
+    expect(screen.getByRole('dialog', { name: 'Sort groups' })).toBeInTheDocument();
+    expect(screen.getByRole('radiogroup', { name: 'Sort groups' })).toBeInTheDocument();
+  });
+
   it('stores the chosen key and direction', async () => {
     const user = userEvent.setup();
     renderWithProviders(<GroupSortMenu currency="USD" />);

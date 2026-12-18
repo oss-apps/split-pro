@@ -1,5 +1,6 @@
 import { ArrowDownUp } from 'lucide-react';
 import { useTranslation } from 'next-i18next';
+import { useId } from 'react';
 
 import { GROUP_SORT_KEYS } from '~/lib/groupSort';
 import { useGroupSortStore } from '~/store/groupSortStore';
@@ -16,6 +17,7 @@ export const GroupSortMenu: React.FC<{ currency: string }> = ({ currency }) => {
   const reversed = useGroupSortStore((s) => s.reversed);
   const setKey = useGroupSortStore((s) => s.setKey);
   const setReversed = useGroupSortStore((s) => s.setReversed);
+  const titleId = useId();
 
   return (
     <Popover>
@@ -24,10 +26,12 @@ export const GroupSortMenu: React.FC<{ currency: string }> = ({ currency }) => {
           <ArrowDownUp />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-64">
+      <PopoverContent align="end" className="w-64" aria-labelledby={titleId}>
         <div className="space-y-3">
-          <h4 className="text-sm font-medium">{t('group_details.sort.title')}</h4>
-          <RadioGroup value={key} onValueChange={setKey}>
+          <h4 id={titleId} className="text-sm font-medium">
+            {t('group_details.sort.title')}
+          </h4>
+          <RadioGroup value={key} onValueChange={setKey} aria-labelledby={titleId}>
             {GROUP_SORT_KEYS.map((sortKey) => (
               <div key={sortKey} className="flex items-center space-x-2">
                 <RadioGroupItem value={sortKey} id={`group-sort-${sortKey}`} />

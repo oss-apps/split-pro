@@ -37,6 +37,7 @@ describe('splitHttpLinks', () => {
   it.each([
     'www.example.com',
     'ftp://example.com',
+    // oxlint-disable-next-line no-script-url -- Negative fixture: javascript: addresses must stay plain text.
     'javascript:alert(1)',
     'No address here',
     'https://invalid:port',

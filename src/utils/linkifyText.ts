@@ -3,18 +3,42 @@ interface TextSlice {
   href?: string;
 }
 
+function unmatchedClosers(candidate: string) {
+  const unmatched = new Set<number>();
+  let parens = 0;
+  let brackets = 0;
+
+  for (let i = 0; i < candidate.length; i++) {
+    const char = candidate.charAt(i);
+    if (char === '(') {
+      parens++;
+    } else if (char === '[') {
+      brackets++;
+    } else if (char === ')') {
+      if (parens > 0) {
+        parens--;
+      } else {
+        unmatched.add(i);
+      }
+    } else if (char === ']') {
+      if (brackets > 0) {
+        brackets--;
+      } else {
+        unmatched.add(i);
+      }
+    }
+  }
+  return unmatched;
+}
+
 function trimUrl(candidate: string) {
-  let extraParens = candidate.split(')').length - candidate.split('(').length;
-  let extraBrackets = candidate.split(']').length - candidate.split('[').length;
+  const unmatched = unmatchedClosers(candidate);
   let end = candidate.length;
 
   while (end > 0) {
     const char = candidate.charAt(end - 1);
-    if (char === ')' && extraParens > 0) {
-      extraParens--;
-    } else if (char === ']' && extraBrackets > 0) {
-      extraBrackets--;
-    } else if (!'.,;:!?'.includes(char)) {
+    const strip = ')]'.includes(char) ? unmatched.has(end - 1) : '.,;:!?'.includes(char);
+    if (!strip) {
       break;
     }
     end--;
@@ -22,14 +46,22 @@ function trimUrl(candidate: string) {
   return candidate.slice(0, end);
 }
 
+// Markdown link destinations: `](url)`, `]( url )` and `](<url>)`.
+function isMarkdownDestination(text: string, start: number) {
+  let before = text.slice(0, start);
+  if (before.endsWith('<')) {
+    before = before.slice(0, -1);
+  }
+  return before.trimEnd().endsWith('](');
+}
+
 export function splitHttpLinks(text: string): TextSlice[] {
   const slices: TextSlice[] = [];
   let cursor = 0;
 
-  for (const match of text.matchAll(/https?:\/\/[^\s<]+/gi)) {
+  for (const match of text.matchAll(/https?:\/\/[^\s<>"]+/gi)) {
     const start = match.index;
-    // Leave Markdown link destinations as plain text.
-    if (text.endsWith('](', start)) {
+    if (isMarkdownDestination(text, start)) {
       continue;
     }
 

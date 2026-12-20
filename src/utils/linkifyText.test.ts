@@ -23,6 +23,27 @@ describe('splitHttpLinks', () => {
     ]);
   });
 
+  it('strips only the unmatched trailing parenthesis', () => {
+    const href = 'https://ex.com/(a)b)c(d)';
+    expect(splitHttpLinks(`see ${href}`)).toEqual([{ text: 'see ' }, { text: href, href }]);
+    expect(splitHttpLinks('https://ex.com/a(b)).')).toEqual([
+      { text: 'https://ex.com/a(b)', href: 'https://ex.com/a(b)' },
+      { text: ').' },
+    ]);
+  });
+
+  it.each([
+    ['<', '>'],
+    ['"', '"'],
+  ])('keeps %s and %s delimiters outside the link', (open, close) => {
+    const href = 'https://ex.com/a';
+    expect(splitHttpLinks(`${open}${href}${close}`)).toEqual([
+      { text: open },
+      { text: href, href },
+      { text: close },
+    ]);
+  });
+
   it('preserves two URLs, query parameters, a fragment and surrounding text', () => {
     const first = 'http://Example.com';
     const second = 'https://example.com/a?x=1&y=2#details';
@@ -42,6 +63,8 @@ describe('splitHttpLinks', () => {
     'No address here',
     'https://invalid:port',
     '[receipt](https://example.com)',
+    '[receipt]( https://example.com )',
+    '[receipt](<https://example.com/a>)',
   ])('keeps %s as plain text', (text) => {
     expect(splitHttpLinks(text)).toEqual([{ text }]);
   });

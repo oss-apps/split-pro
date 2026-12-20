@@ -1,4 +1,7 @@
-type TextSlice = { text: string; href?: string };
+interface TextSlice {
+  text: string;
+  href?: string;
+}
 
 function trimUrl(candidate: string) {
   let extraParens = candidate.split(')').length - candidate.split('(').length;
@@ -26,21 +29,29 @@ export function splitHttpLinks(text: string): TextSlice[] {
   for (const match of text.matchAll(/https?:\/\/[^\s<]+/gi)) {
     const start = match.index;
     // Leave Markdown link destinations as plain text.
-    if (text.endsWith('](', start)) continue;
+    if (text.endsWith('](', start)) {
+      continue;
+    }
 
     const href = trimUrl(match[0]);
     try {
       const { protocol } = new URL(href);
-      if (protocol !== 'http:' && protocol !== 'https:') continue;
+      if (protocol !== 'http:' && protocol !== 'https:') {
+        continue;
+      }
     } catch {
       continue;
     }
 
-    if (start > cursor) slices.push({ text: text.slice(cursor, start) });
+    if (start > cursor) {
+      slices.push({ text: text.slice(cursor, start) });
+    }
     slices.push({ text: href, href });
     cursor = start + href.length;
   }
 
-  if (cursor < text.length || !slices.length) slices.push({ text: text.slice(cursor) });
+  if (cursor < text.length || !slices.length) {
+    slices.push({ text: text.slice(cursor) });
+  }
   return slices;
 }

@@ -35,6 +35,7 @@ describe('splitHttpLinks', () => {
   it.each([
     ['<', '>'],
     ['"', '"'],
+    ["'", "'"],
   ])('keeps %s and %s delimiters outside the link', (open, close) => {
     const href = 'https://ex.com/a';
     expect(splitHttpLinks(`${open}${href}${close}`)).toEqual([
@@ -42,6 +43,21 @@ describe('splitHttpLinks', () => {
       { text: href, href },
       { text: close },
     ]);
+  });
+
+  it('ends a single-quoted link at the closing quote and keeps inner apostrophes', () => {
+    expect(splitHttpLinks("see 'https://ex.com/a' now")).toEqual([
+      { text: "see '" },
+      { text: 'https://ex.com/a', href: 'https://ex.com/a' },
+      { text: "' now" },
+    ]);
+    const inner = "https://ex.com/don't-panic";
+    expect(splitHttpLinks(`'${inner}'.`)).toEqual([
+      { text: "'" },
+      { text: inner, href: inner },
+      { text: "'." },
+    ]);
+    expect(splitHttpLinks(inner)).toEqual([{ text: inner, href: inner }]);
   });
 
   it('preserves two URLs, query parameters, a fragment and surrounding text', () => {

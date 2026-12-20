@@ -65,7 +65,17 @@ export function splitHttpLinks(text: string): TextSlice[] {
       continue;
     }
 
-    const href = trimUrl(match[0]);
+    let candidate = match[0];
+    // A single quote right before the address opens a quoted span: end the link at
+    // the last quote so the closing one stays outside, but keep earlier apostrophes.
+    if (text.charAt(start - 1) === "'") {
+      const close = candidate.lastIndexOf("'");
+      if (close > 0) {
+        candidate = candidate.slice(0, close);
+      }
+    }
+
+    const href = trimUrl(candidate);
     try {
       const { protocol } = new URL(href);
       if (protocol !== 'http:' && protocol !== 'https:') {

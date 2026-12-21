@@ -42,6 +42,16 @@
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  --animate-receipt-scan: receipt-scan 1.8s ease-in-out infinite alternate;
+
+  @keyframes receipt-scan {
+    from {
+      transform: translateY(calc(-100% + 2px));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
 
   @keyframes accordion-down {
     from {

@@ -463,6 +463,14 @@
       "no_members": "No members in the group yet."
     },
     "share_invite_link": "Share invite link",
+    "sort": {
+      "balance": "Balance ({currency})",
+      "created": "Date created",
+      "last_activity": "Last activity",
+      "name": "Name",
+      "reverse": "Reverse order",
+      "title": "Sort groups"
+    },
     "tabs": {
       "balances": "Balances",
       "expenses": "Expenses"

@@ -212,6 +212,11 @@ function getProviders() {
         clientId: env.GOOGLE_CLIENT_ID,
         clientSecret: env.GOOGLE_CLIENT_SECRET,
         allowDangerousEmailAccountLinking: true,
+        authorization: {
+          params: {
+            prompt: 'select_account',
+          },
+        },
       }),
     );
   }

@@ -40,7 +40,7 @@ const CurrencyInput: React.FC<
   return (
     <Input
       className={cn('text-lg placeholder:text-sm', className)}
-      inputMode={allowExpressions ? 'text' : 'decimal'}
+      inputMode="decimal"
       value={strValue}
       onFocus={() => {
         if (!allowExpressions || (!isExpression(strValue) && !hasDuplicateDecimal)) {

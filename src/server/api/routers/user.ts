@@ -195,10 +195,31 @@ export const userMethods = {
         obapiProviderId: z.string().optional(),
         bankingId: z.string().optional(),
         preferredLanguage: z.string().optional(),
+        bankName: z
+          .string()
+          .trim()
+          .max(120)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
+        accountTitle: z
+          .string()
+          .trim()
+          .max(120)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
+        accountNumber: z
+          .string()
+          .trim()
+          .max(64)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
       }),
     )
     .mutation(async ({ input, ctx }) => {
-      const user = await db.user.update({
+      const user = await ctx.db.user.update({
         where: {
           id: ctx.session.user.id,
           deletedAt: null,
@@ -210,6 +231,52 @@ export const userMethods = {
 
       return user;
     }),
+
+  updateBankDetails: protectedProcedure
+    .input(
+      z.object({
+        bankName: z
+          .string()
+          .trim()
+          .max(120)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
+        accountTitle: z
+          .string()
+          .trim()
+          .max(120)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
+        accountNumber: z
+          .string()
+          .trim()
+          .max(64)
+          .transform((value) => ('' === value ? null : value))
+          .nullable()
+          .optional(),
+      }),
+    )
+    .mutation(async ({ input, ctx }) =>
+      ctx.db.user.update({
+        where: {
+          id: ctx.session.user.id,
+          deletedAt: null,
+        },
+        data: {
+          ...(undefined !== input.bankName ? { bankName: input.bankName } : {}),
+          ...(undefined !== input.accountTitle ? { accountTitle: input.accountTitle } : {}),
+          ...(undefined !== input.accountNumber ? { accountNumber: input.accountNumber } : {}),
+        },
+        select: {
+          id: true,
+          bankName: true,
+          accountTitle: true,
+          accountNumber: true,
+        },
+      }),
+    ),
 
   getUserDetails: protectedProcedure
     .input(z.object({ userId: z.number() }))

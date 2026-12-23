@@ -39,8 +39,12 @@ import {
 import { currencyRateProvider } from '../services/currencyRateService';
 import { commentProcedures } from '../services/commentService';
 import { isCurrencyCode } from '~/lib/currency';
-import { SplitType } from '@prisma/client';
+import { type PrismaClient, SplitType } from '@prisma/client';
 import { DEFAULT_CATEGORY } from '~/lib/category';
+import {
+  assertGroupExpenseWritePermission,
+  getEffectiveTreasurerId,
+} from '../services/treasurerGuard';
 import { getUserMap } from './user';
 
 /**
@@ -48,12 +52,16 @@ import { getUserMap } from './user';
  * router's `addOrEditExpense` and the public API variant. Re-run permission
  * checks per expense and stop on the first failure.
  */
-const upsertExpenses = async (expenses: CreateExpense[], userId: number) => {
+const upsertExpenses = async (
+  expenses: CreateExpense[],
+  userId: number,
+  database: Pick<PrismaClient, 'expense' | 'expenseParticipant' | 'group'> = db,
+) => {
   const results = [];
   // Expense writes must preserve input order and stop on the first validation/write failure.
   // oxlint-disable no-await-in-loop
   for (const input of expenses) {
-    await validateExpenseWritePermission(input.expenseId, input.groupId, userId);
+    await validateExpenseWritePermission(input.expenseId, input.groupId, userId, database);
     if (input.splitType === SplitType.CURRENCY_CONVERSION) {
       throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid split type' });
     }
@@ -188,13 +196,15 @@ export const expenseMethods = {
 
   addOrEditExpense: protectedProcedure
     .input(arrayify(createExpenseSchema))
-    .mutation(async ({ input: expenses, ctx }) => upsertExpenses(expenses, ctx.session.user.id)),
+    .mutation(async ({ input: expenses, ctx }) =>
+      upsertExpenses(expenses, ctx.session.user.id, ctx.db),
+    ),
 
   addOrEditCurrencyConversion: protectedProcedure
     .input(createCurrencyConversionSchema)
     .mutation(async ({ input, ctx }) => {
       const { amount, rate, from, to, senderId, receiverId, groupId, expenseId } = input;
-      await validateExpenseWritePermission(expenseId, groupId, ctx.session.user.id);
+      await validateExpenseWritePermission(expenseId, groupId, ctx.session.user.id, ctx.db);
 
       if (!isCurrencyCode(from) || !isCurrencyCode(to)) {
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Invalid currency code' });
@@ -566,30 +576,45 @@ export const expenseMethods = {
   deleteRecurrence: protectedProcedure
     .input(z.object({ recurrenceId: z.number() }))
     .mutation(async ({ input, ctx }) => {
-      const recurrence = await db.expenseRecurrence.findUnique({
+      const recurrence = await ctx.db.expenseRecurrence.findUnique({
         where: { id: input.recurrenceId },
         include: {
           job: true,
           expense: {
-            where: {
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              groupId: true,
+              addedBy: true,
               expenseParticipants: {
-                some: { userId: ctx.session.user.id },
+                where: { userId: ctx.session.user.id },
+                select: { userId: true },
               },
             },
-            take: 1,
           },
         },
       });
 
-      if (!recurrence || 0 === recurrence.expense.length) {
+      const linkedExpense = recurrence?.expense[0];
+      if (!recurrence || !linkedExpense) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Recurrence not found' });
+      }
+
+      if (null !== linkedExpense.groupId) {
+        await assertGroupExpenseWritePermission(linkedExpense.groupId, ctx.session.user.id, ctx.db);
+      } else if (
+        0 === linkedExpense.expenseParticipants.length &&
+        linkedExpense.addedBy !== ctx.session.user.id
+      ) {
         throw new TRPCError({ code: 'NOT_FOUND', message: 'Recurrence not found' });
       }
 
       // Unschedule the cron job
-      await db.$executeRaw`SELECT cron.unschedule(${recurrence.job.jobname})`;
+      await ctx.db.$executeRaw`SELECT cron.unschedule(${recurrence.job.jobname})`;
 
       // Delete the recurrence (cascade nulls recurrenceId on expenses)
-      await db.expenseRecurrence.delete({ where: { id: input.recurrenceId } });
+      await ctx.db.expenseRecurrence.delete({ where: { id: input.recurrenceId } });
     }),
 
   updateRecurrence: protectedProcedure
@@ -597,35 +622,49 @@ export const expenseMethods = {
       z.object({ recurrenceId: z.number(), cronExpression: z.string().transform(cronToBackend) }),
     )
     .mutation(async ({ input, ctx }) => {
-      const recurrence = await db.expenseRecurrence.findUnique({
+      const recurrence = await ctx.db.expenseRecurrence.findUnique({
         where: { id: input.recurrenceId },
         include: {
           job: true,
           expense: {
-            where: {
+            orderBy: { createdAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              groupId: true,
+              addedBy: true,
               expenseParticipants: {
-                some: { userId: ctx.session.user.id },
+                where: { userId: ctx.session.user.id },
+                select: { userId: true },
               },
             },
-            take: 1,
           },
         },
       });
 
-      if (!recurrence || 0 === recurrence.expense.length) {
+      const linkedExpense = recurrence?.expense[0];
+      if (!recurrence || !linkedExpense) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Recurrence not found' });
+      }
+
+      if (null !== linkedExpense.groupId) {
+        await assertGroupExpenseWritePermission(linkedExpense.groupId, ctx.session.user.id, ctx.db);
+      } else if (
+        0 === linkedExpense.expenseParticipants.length &&
+        linkedExpense.addedBy !== ctx.session.user.id
+      ) {
         throw new TRPCError({ code: 'NOT_FOUND', message: 'Recurrence not found' });
       }
 
       // Use cron.alter_job to update the schedule
-      await db.$executeRaw`SELECT cron.alter_job(${recurrence.job.jobid}, schedule := ${getRecurrenceSchedule(input.cronExpression)})`;
+      await ctx.db
+        .$executeRaw`SELECT cron.alter_job(${recurrence.job.jobid}, schedule := ${getRecurrenceSchedule(input.cronExpression)})`;
     }),
 
   deleteExpense: protectedProcedure
     .input(z.object({ expenseId: z.string() }))
     .mutation(async ({ input, ctx }) => {
-      await validateEditExpensePermission(input.expenseId, ctx.session.user.id);
-
-      const expense = await db.expense.findUnique({
+      const expense = await ctx.db.expense.findUnique({
         where: { id: input.expenseId },
         select: { groupId: true },
       });
@@ -633,7 +672,12 @@ export const expenseMethods = {
       if (!expense) {
         throw new TRPCError({ code: 'BAD_REQUEST', message: 'Expense not found' });
       }
-      await validateExpenseWritePermission(input.expenseId, expense.groupId, ctx.session.user.id);
+      await validateExpenseWritePermission(
+        input.expenseId,
+        expense.groupId,
+        ctx.session.user.id,
+        ctx.db,
+      );
 
       await deleteExpense(input.expenseId, ctx.session.user.id);
     }),
@@ -686,9 +730,13 @@ export const expenseMethods = {
 
 export const expenseRouter = createTRPCRouter(expenseMethods);
 
-const validateEditExpensePermission = async (expenseId: string, userId: number): Promise<void> => {
+const validateEditExpensePermission = async (
+  expenseId: string,
+  userId: number,
+  database: Pick<PrismaClient, 'expense' | 'expenseParticipant'> = db,
+): Promise<void> => {
   const [expenseParticipant, addedBy] = await Promise.all([
-    db.expenseParticipant.findUnique({
+    database.expenseParticipant.findUnique({
       where: {
         expenseId_userId: {
           expenseId,
@@ -696,7 +744,7 @@ const validateEditExpensePermission = async (expenseId: string, userId: number):
         },
       },
     }),
-    db.expense.findUnique({ where: { id: expenseId }, select: { addedBy: true } }),
+    database.expense.findUnique({ where: { id: expenseId }, select: { addedBy: true } }),
   ]);
 
   if (!expenseParticipant && userId !== addedBy?.addedBy) {
@@ -708,44 +756,63 @@ const validateEditExpensePermission = async (expenseId: string, userId: number):
 };
 
 /**
- * Checks that the user may write the expense into `groupId` and returns the expense's stored
- * group (null for a new or ungrouped expense).
+ * Checks that the user may write the expense into `groupId`.
+ * For group expenses, enforces that the caller is the group's effective treasurer
+ * and the group is OPEN and not archived.
  */
-const validateExpenseWritePermission = async (
+export const validateExpenseWritePermission = async (
   expenseId: string | undefined,
   groupId: number | null,
   userId: number,
+  database: Pick<PrismaClient, 'expense' | 'expenseParticipant' | 'group'> = db,
 ): Promise<void> => {
   if (expenseId) {
-    await validateEditExpensePermission(expenseId, userId);
-    const expense = await db.expense.findUniqueOrThrow({
+    const expense = await database.expense.findUnique({
       where: { id: expenseId },
       select: { groupId: true },
     });
-    // An ungrouped expense may be assigned to a group; a grouped expense keeps its group.
-    if (null !== expense.groupId && expense.groupId !== groupId) {
+
+    if (!expense) {
       throw new TRPCError({
-        code: 'BAD_REQUEST',
-        message: 'Cannot move an expense to another group',
+        code: 'UNAUTHORIZED',
+        message: 'You are not the participant of the expense',
       });
     }
+
+    if (null !== expense.groupId) {
+      const existingGroup = await database.group.findUnique({
+        where: { id: expense.groupId },
+        select: {
+          userId: true,
+          treasurerId: true,
+          groupUsers: { where: { userId }, select: { userId: true } },
+        },
+      });
+      const isTreasurer =
+        null !== existingGroup && userId === getEffectiveTreasurerId(existingGroup);
+      const isGroupMember = null !== existingGroup && 0 < existingGroup.groupUsers.length;
+
+      if (!isTreasurer && !isGroupMember) {
+        await validateEditExpensePermission(expenseId, userId, database);
+      }
+
+      // An ungrouped expense may be assigned to a group; a grouped expense keeps its group.
+      if (expense.groupId !== groupId) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: 'Cannot move an expense to another group',
+        });
+      }
+    } else {
+      await validateEditExpensePermission(expenseId, userId, database);
+    }
   }
+
   if (null === groupId) {
     return;
   }
-  const group = await db.group.findUnique({
-    where: { id: groupId },
-    select: { archivedAt: true, groupUsers: { where: { userId }, select: { userId: true } } },
-  });
-  if (!group) {
-    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Group not found' });
-  }
-  if (0 === group.groupUsers.length) {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'Not a group member' });
-  }
-  if (group.archivedAt) {
-    throw new TRPCError({ code: 'BAD_REQUEST', message: 'Group is archived' });
-  }
+
+  await assertGroupExpenseWritePermission(groupId, userId, database);
 };
 
 /**
@@ -778,6 +845,8 @@ const apiCreateExpenseSchema = createExpenseObjectSchema
  */
 export const addOrEditExpenseApiProcedure = protectedProcedure
   .input(z.array(apiCreateExpenseSchema))
-  .mutation(async ({ input: expenses, ctx }) => upsertExpenses(expenses, ctx.session.user.id));
+  .mutation(async ({ input: expenses, ctx }) =>
+    upsertExpenses(expenses, ctx.session.user.id, ctx.db),
+  );
 
 export type ExpenseRouter = typeof expenseRouter;

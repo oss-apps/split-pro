@@ -90,6 +90,9 @@
                               "preferredLanguage": { "type": "string" },
                               "bankingId": { "type": ["string", "null"] },
                               "obapiProviderId": { "type": ["string", "null"] },
+                              "bankName": { "type": ["string", "null"] },
+                              "accountTitle": { "type": ["string", "null"] },
+                              "accountNumber": { "type": ["string", "null"] },
                               "hiddenFriendIds": { "type": "array", "items": { "type": "number" } }
                             },
                             "required": [
@@ -104,6 +107,9 @@
                               "preferredLanguage",
                               "bankingId",
                               "obapiProviderId",
+                              "bankName",
+                              "accountTitle",
+                              "accountNumber",
                               "hiddenFriendIds"
                             ],
                             "additionalProperties": false
@@ -158,6 +164,13 @@
                                           "createdAt": { "type": "string", "format": "date-time" },
                                           "updatedAt": { "type": "string", "format": "date-time" },
                                           "publicId": { "type": "string" },
+                                          "treasurerId": { "type": ["number", "null"] },
+                                          "payToUserId": { "type": ["number", "null"] },
+                                          "settlementStatus": {
+                                            "type": "string",
+                                            "enum": ["OPEN", "SETTLING", "CLOSED"]
+                                          },
+                                          "accentColor": { "type": "string" },
                                           "splitwiseGroupId": { "type": ["string", "null"] },
                                           "simplifyDebts": { "type": "boolean" },
                                           "archivedAt": {
@@ -176,6 +189,10 @@
                                           "createdAt",
                                           "updatedAt",
                                           "publicId",
+                                          "treasurerId",
+                                          "payToUserId",
+                                          "settlementStatus",
+                                          "accentColor",
                                           "splitwiseGroupId",
                                           "simplifyDebts",
                                           "archivedAt"
@@ -418,6 +435,9 @@
                                 "preferredLanguage": { "type": "string" },
                                 "bankingId": { "type": ["string", "null"] },
                                 "obapiProviderId": { "type": ["string", "null"] },
+                                "bankName": { "type": ["string", "null"] },
+                                "accountTitle": { "type": ["string", "null"] },
+                                "accountNumber": { "type": ["string", "null"] },
                                 "hiddenFriendIds": {
                                   "type": "array",
                                   "items": { "type": "number" }
@@ -436,6 +456,9 @@
                                 "preferredLanguage",
                                 "bankingId",
                                 "obapiProviderId",
+                                "bankName",
+                                "accountTitle",
+                                "accountNumber",
                                 "hiddenFriendIds"
                               ],
                               "additionalProperties": false
@@ -582,6 +605,9 @@
                                                 "preferredLanguage": { "type": "string" },
                                                 "bankingId": { "type": ["string", "null"] },
                                                 "obapiProviderId": { "type": ["string", "null"] },
+                                                "bankName": { "type": ["string", "null"] },
+                                                "accountTitle": { "type": ["string", "null"] },
+                                                "accountNumber": { "type": ["string", "null"] },
                                                 "hiddenFriendIds": {
                                                   "type": "array",
                                                   "items": { "type": "number" }
@@ -599,6 +625,9 @@
                                                 "preferredLanguage",
                                                 "bankingId",
                                                 "obapiProviderId",
+                                                "bankName",
+                                                "accountTitle",
+                                                "accountNumber",
                                                 "hiddenFriendIds"
                                               ],
                                               "additionalProperties": false
@@ -618,6 +647,13 @@
                                       "createdAt": { "type": "string", "format": "date-time" },
                                       "updatedAt": { "type": "string", "format": "date-time" },
                                       "publicId": { "type": "string" },
+                                      "treasurerId": { "type": ["number", "null"] },
+                                      "payToUserId": { "type": ["number", "null"] },
+                                      "settlementStatus": {
+                                        "type": "string",
+                                        "enum": ["OPEN", "SETTLING", "CLOSED"]
+                                      },
+                                      "accentColor": { "type": "string" },
                                       "splitwiseGroupId": { "type": ["string", "null"] },
                                       "simplifyDebts": { "type": "boolean" },
                                       "archivedAt": {
@@ -638,6 +674,10 @@
                                       "createdAt",
                                       "updatedAt",
                                       "publicId",
+                                      "treasurerId",
+                                      "payToUserId",
+                                      "settlementStatus",
+                                      "accentColor",
                                       "splitwiseGroupId",
                                       "simplifyDebts",
                                       "archivedAt"
@@ -663,6 +703,7 @@
                                   "group": {
                                     "type": "object",
                                     "properties": {
+                                      "treasurerId": { "type": "number" },
                                       "defaultSplit": {
                                         "oneOf": [
                                           {
@@ -754,6 +795,9 @@
                                                 "preferredLanguage": { "type": "string" },
                                                 "bankingId": { "type": ["string", "null"] },
                                                 "obapiProviderId": { "type": ["string", "null"] },
+                                                "bankName": { "type": ["string", "null"] },
+                                                "accountTitle": { "type": ["string", "null"] },
+                                                "accountNumber": { "type": ["string", "null"] },
                                                 "hiddenFriendIds": {
                                                   "type": "array",
                                                   "items": { "type": "number" }
@@ -771,6 +815,9 @@
                                                 "preferredLanguage",
                                                 "bankingId",
                                                 "obapiProviderId",
+                                                "bankName",
+                                                "accountTitle",
+                                                "accountNumber",
                                                 "hiddenFriendIds"
                                               ],
                                               "additionalProperties": false
@@ -790,6 +837,12 @@
                                       "createdAt": { "type": "string", "format": "date-time" },
                                       "updatedAt": { "type": "string", "format": "date-time" },
                                       "publicId": { "type": "string" },
+                                      "payToUserId": { "type": ["number", "null"] },
+                                      "settlementStatus": {
+                                        "type": "string",
+                                        "enum": ["OPEN", "SETTLING", "CLOSED"]
+                                      },
+                                      "accentColor": { "type": "string" },
                                       "splitwiseGroupId": { "type": ["string", "null"] },
                                       "simplifyDebts": { "type": "boolean" },
                                       "archivedAt": {
@@ -800,6 +853,7 @@
                                       }
                                     },
                                     "required": [
+                                      "treasurerId",
                                       "defaultSplit",
                                       "groupDefaultSplit",
                                       "groupUsers",
@@ -811,6 +865,9 @@
                                       "createdAt",
                                       "updatedAt",
                                       "publicId",
+                                      "payToUserId",
+                                      "settlementStatus",
+                                      "accentColor",
                                       "splitwiseGroupId",
                                       "simplifyDebts",
                                       "archivedAt"
@@ -857,11 +914,36 @@
                             {
                               "type": "object",
                               "properties": {
+                                "treasurerId": { "type": "number" },
                                 "defaultSplit": {
                                   "oneOf": [
                                     { "$ref": "#/components/schemas/SerializedDefaultSplitConfig" },
                                     { "type": "null" }
                                   ]
+                                },
+                                "memberSpentTotals": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "userId": { "type": "number" },
+                                      "totalSpent": { "type": "integer", "format": "bigint" },
+                                      "byCurrency": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "currency": { "type": "string" },
+                                            "amount": { "type": "integer", "format": "bigint" }
+                                          },
+                                          "required": ["currency", "amount"],
+                                          "additionalProperties": false
+                                        }
+                                      }
+                                    },
+                                    "required": ["userId", "totalSpent", "byCurrency"],
+                                    "additionalProperties": false
+                                  }
                                 },
                                 "groupDefaultSplit": {
                                   "oneOf": [
@@ -922,6 +1004,60 @@
                                     "additionalProperties": false
                                   }
                                 },
+                                "treasurer": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": { "type": ["string", "null"] },
+                                        "id": { "type": "number" },
+                                        "email": { "type": ["string", "null"] },
+                                        "image": { "type": ["string", "null"] },
+                                        "bankName": { "type": ["string", "null"] },
+                                        "accountTitle": { "type": ["string", "null"] },
+                                        "accountNumber": { "type": ["string", "null"] }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "id",
+                                        "email",
+                                        "image",
+                                        "bankName",
+                                        "accountTitle",
+                                        "accountNumber"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
+                                "payToUser": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "name": { "type": ["string", "null"] },
+                                        "id": { "type": "number" },
+                                        "email": { "type": ["string", "null"] },
+                                        "image": { "type": ["string", "null"] },
+                                        "bankName": { "type": ["string", "null"] },
+                                        "accountTitle": { "type": ["string", "null"] },
+                                        "accountNumber": { "type": ["string", "null"] }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "id",
+                                        "email",
+                                        "image",
+                                        "bankName",
+                                        "accountTitle",
+                                        "accountNumber"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    { "type": "null" }
+                                  ]
+                                },
                                 "groupUsers": {
                                   "type": "array",
                                   "items": {
@@ -951,6 +1087,9 @@
                                           "preferredLanguage": { "type": "string" },
                                           "bankingId": { "type": ["string", "null"] },
                                           "obapiProviderId": { "type": ["string", "null"] },
+                                          "bankName": { "type": ["string", "null"] },
+                                          "accountTitle": { "type": ["string", "null"] },
+                                          "accountNumber": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -968,6 +1107,9 @@
                                           "preferredLanguage",
                                           "bankingId",
                                           "obapiProviderId",
+                                          "bankName",
+                                          "accountTitle",
+                                          "accountNumber",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -1012,6 +1154,12 @@
                                 "createdAt": { "type": "string", "format": "date-time" },
                                 "updatedAt": { "type": "string", "format": "date-time" },
                                 "publicId": { "type": "string" },
+                                "payToUserId": { "type": ["number", "null"] },
+                                "settlementStatus": {
+                                  "type": "string",
+                                  "enum": ["OPEN", "SETTLING", "CLOSED"]
+                                },
+                                "accentColor": { "type": "string" },
                                 "splitwiseGroupId": { "type": ["string", "null"] },
                                 "simplifyDebts": { "type": "boolean" },
                                 "archivedAt": {
@@ -1022,9 +1170,13 @@
                                 }
                               },
                               "required": [
+                                "treasurerId",
                                 "defaultSplit",
+                                "memberSpentTotals",
                                 "groupDefaultSplit",
                                 "expenses",
+                                "treasurer",
+                                "payToUser",
                                 "groupUsers",
                                 "groupBalances",
                                 "name",
@@ -1035,6 +1187,9 @@
                                 "createdAt",
                                 "updatedAt",
                                 "publicId",
+                                "payToUserId",
+                                "settlementStatus",
+                                "accentColor",
                                 "splitwiseGroupId",
                                 "simplifyDebts",
                                 "archivedAt"
@@ -1135,6 +1290,9 @@
                                       "preferredLanguage": { "type": "string" },
                                       "bankingId": { "type": ["string", "null"] },
                                       "obapiProviderId": { "type": ["string", "null"] },
+                                      "bankName": { "type": ["string", "null"] },
+                                      "accountTitle": { "type": ["string", "null"] },
+                                      "accountNumber": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1152,6 +1310,9 @@
                                       "preferredLanguage",
                                       "bankingId",
                                       "obapiProviderId",
+                                      "bankName",
+                                      "accountTitle",
+                                      "accountNumber",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -1529,6 +1690,9 @@
                                       "preferredLanguage": { "type": "string" },
                                       "bankingId": { "type": ["string", "null"] },
                                       "obapiProviderId": { "type": ["string", "null"] },
+                                      "bankName": { "type": ["string", "null"] },
+                                      "accountTitle": { "type": ["string", "null"] },
+                                      "accountNumber": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1546,6 +1710,9 @@
                                       "preferredLanguage",
                                       "bankingId",
                                       "obapiProviderId",
+                                      "bankName",
+                                      "accountTitle",
+                                      "accountNumber",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -1743,6 +1910,9 @@
                                           "preferredLanguage": { "type": "string" },
                                           "bankingId": { "type": ["string", "null"] },
                                           "obapiProviderId": { "type": ["string", "null"] },
+                                          "bankName": { "type": ["string", "null"] },
+                                          "accountTitle": { "type": ["string", "null"] },
+                                          "accountNumber": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -1760,6 +1930,9 @@
                                           "preferredLanguage",
                                           "bankingId",
                                           "obapiProviderId",
+                                          "bankName",
+                                          "accountTitle",
+                                          "accountNumber",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -1861,6 +2034,9 @@
                                       "preferredLanguage": { "type": "string" },
                                       "bankingId": { "type": ["string", "null"] },
                                       "obapiProviderId": { "type": ["string", "null"] },
+                                      "bankName": { "type": ["string", "null"] },
+                                      "accountTitle": { "type": ["string", "null"] },
+                                      "accountNumber": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1878,6 +2054,9 @@
                                       "preferredLanguage",
                                       "bankingId",
                                       "obapiProviderId",
+                                      "bankName",
+                                      "accountTitle",
+                                      "accountNumber",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -2046,6 +2225,13 @@
                                         "createdAt": { "type": "string", "format": "date-time" },
                                         "updatedAt": { "type": "string", "format": "date-time" },
                                         "publicId": { "type": "string" },
+                                        "treasurerId": { "type": ["number", "null"] },
+                                        "payToUserId": { "type": ["number", "null"] },
+                                        "settlementStatus": {
+                                          "type": "string",
+                                          "enum": ["OPEN", "SETTLING", "CLOSED"]
+                                        },
+                                        "accentColor": { "type": "string" },
                                         "splitwiseGroupId": { "type": ["string", "null"] },
                                         "simplifyDebts": { "type": "boolean" },
                                         "archivedAt": {
@@ -2064,6 +2250,10 @@
                                         "createdAt",
                                         "updatedAt",
                                         "publicId",
+                                        "treasurerId",
+                                        "payToUserId",
+                                        "settlementStatus",
+                                        "accentColor",
                                         "splitwiseGroupId",
                                         "simplifyDebts",
                                         "archivedAt"
@@ -2141,6 +2331,9 @@
                                           "preferredLanguage": { "type": "string" },
                                           "bankingId": { "type": ["string", "null"] },
                                           "obapiProviderId": { "type": ["string", "null"] },
+                                          "bankName": { "type": ["string", "null"] },
+                                          "accountTitle": { "type": ["string", "null"] },
+                                          "accountNumber": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -2158,6 +2351,9 @@
                                           "preferredLanguage",
                                           "bankingId",
                                           "obapiProviderId",
+                                          "bankName",
+                                          "accountTitle",
+                                          "accountNumber",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -2194,6 +2390,9 @@
                                     "preferredLanguage": { "type": "string" },
                                     "bankingId": { "type": ["string", "null"] },
                                     "obapiProviderId": { "type": ["string", "null"] },
+                                    "bankName": { "type": ["string", "null"] },
+                                    "accountTitle": { "type": ["string", "null"] },
+                                    "accountNumber": { "type": ["string", "null"] },
                                     "hiddenFriendIds": {
                                       "type": "array",
                                       "items": { "type": "number" }
@@ -2211,6 +2410,9 @@
                                     "preferredLanguage",
                                     "bankingId",
                                     "obapiProviderId",
+                                    "bankName",
+                                    "accountTitle",
+                                    "accountNumber",
                                     "hiddenFriendIds"
                                   ],
                                   "additionalProperties": false
@@ -2241,6 +2443,9 @@
                                         "preferredLanguage": { "type": "string" },
                                         "bankingId": { "type": ["string", "null"] },
                                         "obapiProviderId": { "type": ["string", "null"] },
+                                        "bankName": { "type": ["string", "null"] },
+                                        "accountTitle": { "type": ["string", "null"] },
+                                        "accountNumber": { "type": ["string", "null"] },
                                         "hiddenFriendIds": {
                                           "type": "array",
                                           "items": { "type": "number" }
@@ -2258,6 +2463,9 @@
                                         "preferredLanguage",
                                         "bankingId",
                                         "obapiProviderId",
+                                        "bankName",
+                                        "accountTitle",
+                                        "accountNumber",
                                         "hiddenFriendIds"
                                       ],
                                       "additionalProperties": false
@@ -2299,6 +2507,9 @@
                                                   "preferredLanguage": { "type": "string" },
                                                   "bankingId": { "type": ["string", "null"] },
                                                   "obapiProviderId": { "type": ["string", "null"] },
+                                                  "bankName": { "type": ["string", "null"] },
+                                                  "accountTitle": { "type": ["string", "null"] },
+                                                  "accountNumber": { "type": ["string", "null"] },
                                                   "hiddenFriendIds": {
                                                     "type": "array",
                                                     "items": { "type": "number" }
@@ -2316,6 +2527,9 @@
                                                   "preferredLanguage",
                                                   "bankingId",
                                                   "obapiProviderId",
+                                                  "bankName",
+                                                  "accountTitle",
+                                                  "accountNumber",
                                                   "hiddenFriendIds"
                                                 ],
                                                 "additionalProperties": false
@@ -2415,6 +2629,9 @@
                                     "preferredLanguage": { "type": "string" },
                                     "bankingId": { "type": ["string", "null"] },
                                     "obapiProviderId": { "type": ["string", "null"] },
+                                    "bankName": { "type": ["string", "null"] },
+                                    "accountTitle": { "type": ["string", "null"] },
+                                    "accountNumber": { "type": ["string", "null"] },
                                     "hiddenFriendIds": {
                                       "type": "array",
                                       "items": { "type": "number" }
@@ -2432,6 +2649,9 @@
                                     "preferredLanguage",
                                     "bankingId",
                                     "obapiProviderId",
+                                    "bankName",
+                                    "accountTitle",
+                                    "accountNumber",
                                     "hiddenFriendIds"
                                   ],
                                   "additionalProperties": false
@@ -2498,6 +2718,9 @@
                                         "preferredLanguage": { "type": "string" },
                                         "bankingId": { "type": ["string", "null"] },
                                         "obapiProviderId": { "type": ["string", "null"] },
+                                        "bankName": { "type": ["string", "null"] },
+                                        "accountTitle": { "type": ["string", "null"] },
+                                        "accountNumber": { "type": ["string", "null"] },
                                         "hiddenFriendIds": {
                                           "type": "array",
                                           "items": { "type": "number" }
@@ -2515,6 +2738,9 @@
                                         "preferredLanguage",
                                         "bankingId",
                                         "obapiProviderId",
+                                        "bankName",
+                                        "accountTitle",
+                                        "accountNumber",
                                         "hiddenFriendIds"
                                       ],
                                       "additionalProperties": false

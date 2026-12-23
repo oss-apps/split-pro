@@ -20,6 +20,22 @@ import {
   parseSerializedDefaultSplit,
   serializeDefaultSplit,
 } from '~/lib/defaultSplit';
+import { getEffectiveTreasurerId } from '~/server/api/services/treasurerGuard';
+
+const accentColorSchema = z
+  .string()
+  .trim()
+  .regex(/^#[0-9a-fA-F]{6}$/, 'Accent color must be a valid 6-digit hex color');
+
+const bankUserSelect = {
+  id: true,
+  name: true,
+  email: true,
+  image: true,
+  bankName: true,
+  accountTitle: true,
+  accountNumber: true,
+} as const;
 
 /**
  * Method record for `groupRouter`, exported so the public API router
@@ -28,23 +44,89 @@ import {
  */
 export const groupMethods = {
   create: protectedProcedure
-    .input(z.object({ name: z.string().min(1) }))
-    .mutation(async ({ ctx, input }) => {
-      const group = await ctx.db.group.create({
-        data: {
-          name: input.name,
-          publicId: nanoid(),
-          userId: ctx.session.user.id,
-          groupUsers: {
-            create: {
-              userId: ctx.session.user.id,
-            },
-          },
-        },
-      });
+    .input(
+      z.object({
+        name: z.string().min(1),
+        treasurerId: z.number().int().positive().optional(),
+        payToUserId: z.number().int().positive().nullable().optional(),
+        accentColor: accentColorSchema.optional(),
+        participantGroupIds: z.array(z.string().min(1)).optional(),
+        memberIds: z.array(z.number().int().positive()).optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) =>
+      ctx.db.$transaction(async (tx) => {
+        const effectiveTreasurerId = input.treasurerId ?? ctx.session.user.id;
+        const payToUserId = input.payToUserId ?? null;
 
-      return group;
-    }),
+        let rosterMemberIds: number[] = [];
+        const uniqueParticipantGroupIds = [...new Set(input.participantGroupIds ?? [])];
+        if (0 < uniqueParticipantGroupIds.length) {
+          const rosters = await tx.participantGroup.findMany({
+            where: { id: { in: uniqueParticipantGroupIds } },
+            select: {
+              id: true,
+              members: { select: { userId: true } },
+            },
+          });
+
+          if (rosters.length !== uniqueParticipantGroupIds.length) {
+            throw new TRPCError({
+              code: 'NOT_FOUND',
+              message: 'One or more participant groups were not found',
+            });
+          }
+
+          rosterMemberIds = rosters.flatMap((roster) =>
+            roster.members.map((member) => member.userId),
+          );
+        }
+
+        const uniqueMemberIds = [
+          ...new Set([
+            ctx.session.user.id,
+            effectiveTreasurerId,
+            ...(null !== payToUserId ? [payToUserId] : []),
+            ...rosterMemberIds,
+            ...(input.memberIds ?? []),
+          ]),
+        ];
+
+        const nonCreatorIds = uniqueMemberIds.filter((userId) => userId !== ctx.session.user.id);
+        if (0 < nonCreatorIds.length) {
+          const existingCount = await tx.user.count({
+            where: { id: { in: nonCreatorIds }, deletedAt: null },
+          });
+          if (existingCount !== nonCreatorIds.length) {
+            throw new TRPCError({
+              code: 'BAD_REQUEST',
+              message: 'One or more users were not found',
+            });
+          }
+        }
+
+        const group = await tx.group.create({
+          data: {
+            name: input.name,
+            publicId: nanoid(),
+            userId: ctx.session.user.id,
+            treasurerId: effectiveTreasurerId,
+            payToUserId,
+            ...(undefined !== input.accentColor ? { accentColor: input.accentColor } : {}),
+          },
+        });
+
+        await tx.groupUser.createMany({
+          data: uniqueMemberIds.map((userId) => ({
+            groupId: group.id,
+            userId,
+          })),
+          skipDuplicates: true,
+        });
+
+        return group;
+      }),
+    ),
 
   getAllGroups: protectedProcedure.query(async ({ ctx }) => {
     const groups = await ctx.db.groupUser.findMany({
@@ -69,6 +151,7 @@ export const groupMethods = {
       Object.assign(groupUser, {
         group: {
           ...groupUser.group,
+          treasurerId: getEffectiveTreasurerId(groupUser.group),
           defaultSplit: groupUser.group.groupDefaultSplit
             ? parseSerializedDefaultSplit(
                 groupUser.group.groupDefaultSplit.splitType,
@@ -153,32 +236,50 @@ export const groupMethods = {
     }),
 
   getGroupDetails: groupBalanceProcedure.query(async ({ input, ctx }) => {
-    const group = await ctx.db.group.findUnique({
-      where: {
-        id: input.groupId,
-      },
-      include: {
-        expenses: {
-          where: {
-            deletedBy: null,
-            OR: [
-              { splitType: { not: SplitType.CURRENCY_CONVERSION } },
-              { conversionToId: { not: null } },
-            ],
-          },
-          orderBy: [{ expenseDate: 'asc' }, { id: 'asc' }],
-          take: 1,
-          select: { createdAt: true },
+    const [group, spentByMember] = await Promise.all([
+      ctx.db.group.findUnique({
+        where: {
+          id: input.groupId,
         },
-        groupUsers: {
-          include: {
-            user: true,
+        include: {
+          expenses: {
+            where: {
+              deletedBy: null,
+              OR: [
+                { splitType: { not: SplitType.CURRENCY_CONVERSION } },
+                { conversionToId: { not: null } },
+              ],
+            },
+            orderBy: [{ expenseDate: 'asc' }, { id: 'asc' }],
+            take: 1,
+            select: { createdAt: true },
           },
+          groupUsers: {
+            include: {
+              user: true,
+            },
+          },
+          treasurer: {
+            select: bankUserSelect,
+          },
+          payToUser: {
+            select: bankUserSelect,
+          },
+          groupBalances: true,
+          groupDefaultSplit: true,
         },
-        groupBalances: true,
-        groupDefaultSplit: true,
-      },
-    });
+      }),
+      ctx.db.expense.groupBy({
+        by: ['paidBy', 'currency'],
+        _sum: { amount: true },
+        where: {
+          groupId: input.groupId,
+          deletedAt: null,
+          deletedBy: null,
+          splitType: { notIn: [...NON_SPENDING_SPLIT_TYPES] },
+        },
+      }),
+    ]);
 
     if (!group) {
       return group;
@@ -195,9 +296,38 @@ export const groupMethods = {
         group.groupDefaultSplit.shares,
       );
 
+    const spentMap = new Map<
+      number,
+      { totalSpent: bigint; byCurrency: { currency: string; amount: bigint }[] }
+    >();
+    group.groupUsers.forEach(({ userId }) => {
+      spentMap.set(userId, { totalSpent: 0n, byCurrency: [] });
+    });
+
+    spentByMember.forEach((row) => {
+      // oxlint-disable-next-line no-underscore-dangle -- Prisma's generated aggregate API uses the `_sum` field name.
+      const amount = row._sum.amount ?? 0n;
+      const entry = spentMap.get(row.paidBy) ?? { totalSpent: 0n, byCurrency: [] };
+      entry.totalSpent += amount;
+      entry.byCurrency.push({ currency: row.currency, amount });
+      spentMap.set(row.paidBy, entry);
+    });
+
+    const memberSpentTotals = [...spentMap.entries()]
+      .map(([userId, { totalSpent, byCurrency }]) => ({
+        userId,
+        totalSpent,
+        byCurrency,
+      }))
+      .sort((a, b) =>
+        b.totalSpent > a.totalSpent ? 1 : b.totalSpent < a.totalSpent ? -1 : a.userId - b.userId,
+      );
+
     return {
       ...group,
+      treasurerId: getEffectiveTreasurerId(group),
       defaultSplit,
+      memberSpentTotals,
     };
   }),
 
@@ -244,7 +374,16 @@ export const groupMethods = {
     ]);
     const users = await ctx.db.user.findMany({
       where: { id: { in: [...userIds] } },
-      select: { id: true, name: true, email: true, image: true, deletedAt: true },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        image: true,
+        deletedAt: true,
+        bankName: true,
+        accountTitle: true,
+        accountNumber: true,
+      },
     });
 
     return {
@@ -449,6 +588,75 @@ export const groupMethods = {
       });
 
       return updatedGroup;
+    }),
+
+  updateHostelSettings: groupProcedure
+    .input(
+      z.object({
+        groupId: z.number(),
+        accentColor: accentColorSchema.optional(),
+        treasurerId: z.number().int().positive().optional(),
+      }),
+    )
+    .mutation(async ({ input, ctx }) => {
+      if (undefined === input.accentColor && undefined === input.treasurerId) {
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: 'At least one of accentColor or treasurerId must be provided',
+        });
+      }
+
+      const group = await ctx.db.group.findUnique({
+        where: { id: input.groupId },
+        select: {
+          id: true,
+          userId: true,
+          treasurerId: true,
+          archivedAt: true,
+        },
+      });
+
+      if (!group) {
+        throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found' });
+      }
+
+      if (ctx.session.user.id !== getEffectiveTreasurerId(group)) {
+        throw new TRPCError({
+          code: 'FORBIDDEN',
+          message: 'Only the group treasurer can update hostel settings',
+        });
+      }
+
+      if (group.archivedAt) {
+        throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot update an archived group' });
+      }
+
+      if (undefined !== input.treasurerId) {
+        const targetMember = await ctx.db.groupUser.findUnique({
+          where: {
+            groupId_userId: {
+              groupId: input.groupId,
+              userId: input.treasurerId,
+            },
+          },
+          select: { userId: true },
+        });
+
+        if (!targetMember) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'New treasurer must be a member of the group',
+          });
+        }
+      }
+
+      return ctx.db.group.update({
+        where: { id: input.groupId },
+        data: {
+          ...(undefined !== input.accentColor ? { accentColor: input.accentColor } : {}),
+          ...(undefined !== input.treasurerId ? { treasurerId: input.treasurerId } : {}),
+        },
+      });
     }),
 
   toggleArchive: groupProcedure

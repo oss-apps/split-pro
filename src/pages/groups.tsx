@@ -3,6 +3,7 @@ import { useTranslation } from 'next-i18next';
 import Head from 'next/head';
 import { useEffect, useMemo } from 'react';
 import { BalanceEntry } from '~/components/Expense/BalanceEntry';
+import { HideSettledToggle, SettledAccordion } from '~/components/Expense/SettledEntries';
 import { CreateGroup } from '~/components/group/CreateGroup';
 import MainLayout from '~/components/Layout/MainLayout';
 import { Button } from '~/components/ui/button';
@@ -17,6 +18,8 @@ import { api } from '~/utils/api';
 import { withI18nStaticProps } from '~/utils/i18n/server';
 import { useCurrencyPreferenceStore } from '~/store/currencyPreferenceStore';
 import { isCurrencyCode } from '~/lib/currency';
+import { useSettledVisibilityStore } from '~/store/settledVisibilityStore';
+import { partitionBySettled } from '~/utils/settled';
 
 // Helper to transform balances object to array format
 function transformBalances(balances: Record<string, bigint>) {
@@ -39,13 +42,22 @@ const BalancePage: NextPageWithUser = () => {
     });
   }, [groupQuery.data, setGroupDefaultCurrency]);
 
+  const hideSettled = useSettledVisibilityStore((s) => s.hideSettled);
+  const groups = groupQuery.data ?? [];
+  const { outstanding: outstandingGroups, settled: settledGroups } = hideSettled
+    ? partitionBySettled(groups, (g) => transformBalances(g.balances))
+    : { outstanding: groups, settled: [] };
+
   const actions = useMemo(
     () => (
-      <CreateGroup>
-        <Button variant="ghost" size="icon" aria-label={t('group_details.create_group.title')}>
-          <PlusIcon />
-        </Button>
-      </CreateGroup>
+      <div className="flex items-center">
+        <HideSettledToggle />
+        <CreateGroup>
+          <Button variant="ghost" size="icon" aria-label={t('group_details.create_group.title')}>
+            <PlusIcon />
+          </Button>
+        </CreateGroup>
+      </div>
     ),
     [t],
   );
@@ -69,7 +81,7 @@ const BalancePage: NextPageWithUser = () => {
           ) : (
             <>
               {/* Active Groups */}
-              {groupQuery.data?.map((g) => (
+              {outstandingGroups.map((g) => (
                 <BalanceEntry
                   key={g.id}
                   id={g.id}
@@ -77,6 +89,13 @@ const BalancePage: NextPageWithUser = () => {
                   balances={transformBalances(g.balances)}
                 />
               ))}
+
+              {/* Settled Groups Accordion, only when settled entries are hidden */}
+              <SettledAccordion count={settledGroups.length}>
+                {settledGroups.map((g) => (
+                  <BalanceEntry key={g.id} id={g.id} entity={g} />
+                ))}
+              </SettledAccordion>
 
               {/* Archived Groups Accordion */}
               {archivedGroupQuery.data && archivedGroupQuery.data.length > 0 && (

@@ -13,13 +13,18 @@ import {
   protectedProcedure,
 } from '~/server/api/trpc';
 import { sendGroupSimplifyDebtsToggleNotification } from '~/server/api/services/notificationService';
-import { SplitType } from '@prisma/client';
+import { GroupSettlementStatus, SplitType } from '@prisma/client';
 import {
   defaultSplitInputSchema,
   deserializeDefaultSplit,
   parseSerializedDefaultSplit,
   serializeDefaultSplit,
 } from '~/lib/defaultSplit';
+import {
+  ACTIVE_PENDING_STATUSES,
+  LOCKED_PAYTO_PENDING_STATUSES,
+  areAllNetBalancesZero,
+} from '~/server/api/services/hostelSettlementService';
 import { getEffectiveTreasurerId } from '~/server/api/services/treasurerGuard';
 
 const accentColorSchema = z
@@ -658,6 +663,211 @@ export const groupMethods = {
         },
       });
     }),
+
+  setPayToAndOpenSettlement: groupProcedure
+    .input(
+      z.object({
+        groupId: z.number(),
+        payToUserId: z.number().int().positive(),
+      }),
+    )
+    .mutation(async ({ input, ctx }) =>
+      ctx.db.$transaction(async (tx) => {
+        const group = await tx.group.findUnique({
+          where: { id: input.groupId },
+          select: {
+            id: true,
+            userId: true,
+            treasurerId: true,
+            payToUserId: true,
+            settlementStatus: true,
+            archivedAt: true,
+          },
+        });
+
+        if (!group) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found' });
+        }
+
+        if (ctx.session.user.id !== getEffectiveTreasurerId(group)) {
+          throw new TRPCError({
+            code: 'FORBIDDEN',
+            message: 'Only the group treasurer can set the Pay-To recipient and open settlements',
+          });
+        }
+
+        if (group.archivedAt) {
+          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot modify an archived group' });
+        }
+
+        const targetMember = await tx.groupUser.findUnique({
+          where: {
+            groupId_userId: {
+              groupId: input.groupId,
+              userId: input.payToUserId,
+            },
+          },
+          select: { userId: true },
+        });
+
+        if (!targetMember) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Pay-To recipient must be a member of the group',
+          });
+        }
+
+        const isKeepingSamePayTo = group.payToUserId === input.payToUserId;
+        if (!isKeepingSamePayTo) {
+          const [lockedPendingCount, settlementExpenseCount] = await Promise.all([
+            tx.pendingSettlement.count({
+              where: {
+                groupId: input.groupId,
+                status: { in: [...LOCKED_PAYTO_PENDING_STATUSES] },
+              },
+            }),
+            tx.expense.count({
+              where: {
+                groupId: input.groupId,
+                deletedAt: null,
+                splitType: SplitType.SETTLEMENT,
+              },
+            }),
+          ]);
+
+          if (0 < lockedPendingCount || 0 < settlementExpenseCount) {
+            throw new TRPCError({
+              code: 'BAD_REQUEST',
+              message:
+                'Cannot change Pay-To recipient after pending or confirmed settlements exist in this group',
+            });
+          }
+        }
+
+        return tx.group.update({
+          where: { id: input.groupId },
+          data: {
+            payToUserId: input.payToUserId,
+            settlementStatus: GroupSettlementStatus.SETTLING,
+          },
+        });
+      }),
+    ),
+
+  reopenExpenses: groupProcedure
+    .input(z.object({ groupId: z.number() }))
+    .mutation(async ({ input, ctx }) =>
+      ctx.db.$transaction(async (tx) => {
+        const group = await tx.group.findUnique({
+          where: { id: input.groupId },
+          select: {
+            id: true,
+            userId: true,
+            treasurerId: true,
+            settlementStatus: true,
+            archivedAt: true,
+          },
+        });
+
+        if (!group) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found' });
+        }
+
+        if (ctx.session.user.id !== getEffectiveTreasurerId(group)) {
+          throw new TRPCError({
+            code: 'FORBIDDEN',
+            message: 'Only the group treasurer can reopen expenses',
+          });
+        }
+
+        if (group.archivedAt) {
+          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot modify an archived group' });
+        }
+
+        const activePendingCount = await tx.pendingSettlement.count({
+          where: {
+            groupId: input.groupId,
+            status: { in: [...ACTIVE_PENDING_STATUSES] },
+          },
+        });
+
+        if (0 < activePendingCount) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Cannot reopen expenses while pending settlements are in progress',
+          });
+        }
+
+        return tx.group.update({
+          where: { id: input.groupId },
+          data: { settlementStatus: GroupSettlementStatus.OPEN },
+        });
+      }),
+    ),
+
+  closeGroup: groupProcedure
+    .input(z.object({ groupId: z.number() }))
+    .mutation(async ({ input, ctx }) =>
+      ctx.db.$transaction(async (tx) => {
+        const group = await tx.group.findUnique({
+          where: { id: input.groupId },
+          select: {
+            id: true,
+            userId: true,
+            treasurerId: true,
+            settlementStatus: true,
+            archivedAt: true,
+          },
+        });
+
+        if (!group) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found' });
+        }
+
+        if (ctx.session.user.id !== getEffectiveTreasurerId(group)) {
+          throw new TRPCError({
+            code: 'FORBIDDEN',
+            message: 'Only the group treasurer can close the group',
+          });
+        }
+
+        if (group.archivedAt) {
+          throw new TRPCError({ code: 'BAD_REQUEST', message: 'Cannot modify an archived group' });
+        }
+
+        const [activePendingCount, balanceRows] = await Promise.all([
+          tx.pendingSettlement.count({
+            where: {
+              groupId: input.groupId,
+              status: { in: [...ACTIVE_PENDING_STATUSES] },
+            },
+          }),
+          tx.balanceView.findMany({
+            where: { groupId: input.groupId },
+            select: { userId: true, currency: true, amount: true },
+          }),
+        ]);
+
+        if (0 < activePendingCount) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Cannot close group while pending settlements are in progress',
+          });
+        }
+
+        if (!areAllNetBalancesZero(balanceRows)) {
+          throw new TRPCError({
+            code: 'BAD_REQUEST',
+            message: 'Cannot close group while non-zero member balances remain',
+          });
+        }
+
+        return tx.group.update({
+          where: { id: input.groupId },
+          data: { settlementStatus: GroupSettlementStatus.CLOSED },
+        });
+      }),
+    ),
 
   toggleArchive: groupProcedure
     .input(z.object({ groupId: z.number() }))

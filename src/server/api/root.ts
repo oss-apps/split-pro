@@ -4,6 +4,7 @@ import { createTRPCRouter } from '~/server/api/trpc';
 import { bankTransactionsRouter } from './routers/bankTransactions';
 import { expenseRouter } from './routers/expense';
 import { participantGroupRouter } from './routers/participantGroup';
+import { settlementRouter } from './routers/settlement';
 import { userRouter } from './routers/user';
 
 /**
@@ -17,6 +18,7 @@ export const appRouter = createTRPCRouter({
   bankTransactions: bankTransactionsRouter,
   expense: expenseRouter,
   participantGroup: participantGroupRouter,
+  settlement: settlementRouter,
 });
 
 // Export type definition of API

@@ -30,6 +30,9 @@ declare module 'next-auth' {
       defaultCurrency?: string | null;
       obapiProviderId?: string;
       bankingId?: string;
+      bankName?: string | null;
+      accountTitle?: string | null;
+      accountNumber?: string | null;
       preferredLanguage: string;
       hiddenFriendIds: number[];
       // ...other properties
@@ -47,6 +50,9 @@ declare module 'next-auth' {
     defaultCurrency?: string | null;
     obapiProviderId?: string;
     bankingId?: string;
+    bankName?: string | null;
+    accountTitle?: string | null;
+    accountNumber?: string | null;
     preferredLanguage: string;
     hiddenFriendIds: number[];
   }
@@ -122,6 +128,9 @@ export const authOptions: NextAuthOptions = {
         defaultCurrency: user.defaultCurrency,
         obapiProviderId: user.obapiProviderId,
         bankingId: user.bankingId,
+        bankName: user.bankName ?? null,
+        accountTitle: user.accountTitle ?? null,
+        accountNumber: user.accountNumber ?? null,
         preferredLanguage: user.preferredLanguage,
         hiddenFriendIds: user.hiddenFriendIds,
       },

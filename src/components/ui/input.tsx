@@ -8,7 +8,7 @@ export type InputProps = React.InputHTMLAttributes<HTMLInputElement> & {
 };
 
 const inputStyles =
-  'border-input bg-primary-foreground bg-opacity-90 ring-offset-background placeholder:text-muted-foreground focus-visible:ring-opacity-30 flex h-10 w-full rounded-md border px-3 py-2 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50';
+  'border-white/[0.14] bg-white/[0.05] text-slate-100 ring-offset-background placeholder:text-slate-400 focus-visible:border-sky-400/60 focus-visible:ring-sky-400/25 flex h-10 w-full rounded-xl border px-3 py-2 text-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50';
 
 const Input: React.FC<InputProps> = ({ className, type, rightIcon, ...props }) => {
   return (

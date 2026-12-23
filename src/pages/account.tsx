@@ -18,6 +18,7 @@ import { useRouter } from 'next/router';
 import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { AccountButton } from '~/components/Account/AccountButton';
+import { BankDetailsCard } from '~/components/Account/BankDetailsCard';
 import { DownloadAppDrawer } from '~/components/Account/DownloadAppDrawer';
 import { DeleteAccount } from '~/components/Account/DeleteAccount';
 import { LanguagePicker } from '~/components/Account/LanguagePicker';
@@ -105,12 +106,12 @@ const AccountPage: NextPageWithUser<{
         <title>{t('account.title')}</title>
       </Head>
       <MainLayout title={t('account.title')} header={header}>
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
+        <div className="liquid-surface flex items-center justify-between gap-2 rounded-2xl p-4">
+          <div className="flex items-center gap-3">
             <EntityAvatar entity={userQuery.data} size={50} />
             <div>
-              <div className="text-xl font-semibold">{userQuery.data?.name}</div>
-              <div className="text-sm text-gray-500">{userQuery.data?.email}</div>
+              <div className="text-xl font-semibold text-slate-100">{userQuery.data?.name}</div>
+              <div className="text-sm text-slate-400">{userQuery.data?.email}</div>
             </div>
           </div>
           {!userQuery.isPending && (
@@ -123,7 +124,14 @@ const AccountPage: NextPageWithUser<{
             />
           )}
         </div>
-        <div className="mt-8 flex flex-col gap-4">
+
+        <BankDetailsCard
+          initialBankName={userQuery.data?.bankName}
+          initialAccountTitle={userQuery.data?.accountTitle}
+          initialAccountNumber={userQuery.data?.accountNumber}
+        />
+
+        <div className="mt-6 flex flex-col gap-4">
           <LanguagePicker>
             <AccountButton>
               <Languages className="size-5 text-green-500" />

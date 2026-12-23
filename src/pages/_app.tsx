@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import { Toaster } from 'sonner';
 import { LoadingSpinner } from '~/components/ui/spinner';
+import { AmbientShell } from '~/components/Layout/AmbientShell';
 import { ThemeProvider } from 'next-themes';
 import { CurrencyHelpersProvider } from '~/contexts/CurrencyHelpersContext';
 import { BalanceDateProvider } from '~/contexts/BalanceDateContext';
@@ -66,7 +67,7 @@ const MyApp = ({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
 
   if (!ready) {
     return (
-      <div className="flex h-full w-full items-center justify-center">
+      <div className="flex h-full w-full items-center justify-center bg-[#07090f]">
         <LoadingSpinner className="text-primary" />
       </div>
     );
@@ -79,6 +80,7 @@ const MyApp = ({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
     <main className={clsx(poppins.className, 'h-full')}>
       <Head>
         <title>{t('meta.title')}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <link rel="icon" href="/favicon.ico" />
         <meta name="application-name" content={t('meta.application_name')} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -87,11 +89,11 @@ const MyApp = ({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
         <meta name="format-detection" content="telephone=no" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-config" content="/icons/browserconfig.xml" />
-        <meta name="msapplication-TileColor" content="#2B5797" />
+        <meta name="msapplication-TileColor" content="#07090f" />
         <meta name="msapplication-tap-highlight" content="no" />
 
-        <meta name="theme-color" content="#030711" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="theme-color" content="#07090f" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
         <link rel="apple-touch-icon" href="/icons/ios/144.png" />
         <link rel="apple-touch-icon" sizes="152x152" href="/icons/ios/152.png" />
@@ -101,7 +103,7 @@ const MyApp = ({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
         <link rel="manifest" href="/manifest.json" />
-        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#5bbad5" />
+        <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#38bdf8" />
         <link rel="shortcut icon" href="/favicon.ico" />
 
         <meta name="twitter:card" content="summary" />
@@ -120,13 +122,15 @@ const MyApp = ({ Component, pageProps: { session, ...pageProps } }: AppPropsWith
       <SerwistProvider swUrl="/serwist/sw.js">
         <SessionProvider session={session}>
           <CurrencyHelpersProvider>
-            <ThemeProvider attribute="class" defaultTheme="dark">
-              <Toaster toastOptions={toastOptions} />
-              {Component.auth ? (
-                <Auth pageProps={pageProps} Page={Component} />
-              ) : (
-                <Component {...pageProps} />
-              )}{' '}
+            <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark">
+              <AmbientShell>
+                <Toaster theme="dark" toastOptions={toastOptions} />
+                {Component.auth ? (
+                  <Auth pageProps={pageProps} Page={Component} />
+                ) : (
+                  <Component {...pageProps} />
+                )}{' '}
+              </AmbientShell>
             </ThemeProvider>
           </CurrencyHelpersProvider>
         </SessionProvider>

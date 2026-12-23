@@ -1,5 +1,13 @@
+import { GroupSettlementStatus } from '@prisma/client';
 import { TRPCClientError } from '@trpc/client';
-import { HeartHandshakeIcon, Landmark, MessageSquare, RefreshCcwDot, X } from 'lucide-react';
+import {
+  HeartHandshakeIcon,
+  Landmark,
+  MessageSquare,
+  RefreshCcwDot,
+  ShieldAlert,
+  X,
+} from 'lucide-react';
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -311,6 +319,16 @@ export const AddOrEditExpensePage: React.FC<{
     router.back();
   }, [router]);
 
+  const effectiveGroupTreasurerId = group ? (group.treasurerId ?? group.userId) : null;
+  const isNonTreasurerGroup =
+    null !== effectiveGroupTreasurerId &&
+    undefined !== currentUser?.id &&
+    effectiveGroupTreasurerId !== currentUser.id;
+  const isLockedGroupStatus =
+    Boolean(group) &&
+    (GroupSettlementStatus.OPEN !== group?.settlementStatus || null !== group?.archivedAt);
+  const isGroupWriteBlocked = isNonTreasurerGroup || isLockedGroupStatus;
+
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
@@ -324,6 +342,7 @@ export const AddOrEditExpensePage: React.FC<{
           variant="ghost"
           className="text-primary px-0"
           disabled={
+            isGroupWriteBlocked ||
             addExpenseMutation.isPending ||
             !amount ||
             '' === description ||
@@ -335,6 +354,24 @@ export const AddOrEditExpensePage: React.FC<{
           {t('actions.save')}
         </Button>{' '}
       </div>
+      {isGroupWriteBlocked ? (
+        <div
+          role="alert"
+          className="liquid-surface flex items-start gap-3 rounded-2xl border-amber-400/35 bg-amber-400/10 p-3.5 text-xs text-amber-100"
+        >
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+          <div>
+            <p className="font-semibold text-amber-200">
+              {isNonTreasurerGroup ? 'Treasurer Only' : 'Group Bills Locked'}
+            </p>
+            <p className="mt-0.5 text-amber-100/80">
+              {isNonTreasurerGroup
+                ? 'Only this group’s treasurer can add or edit expenses.'
+                : 'This group is no longer in Adding Bills (OPEN) status. Ask the treasurer to reopen expenses in Group Settings.'}
+            </p>
+          </div>
+        </div>
+      ) : null}
       <UserInput isEditing={Boolean(expenseId)} />
       {showFriends || (1 === participants.length && !group) ? (
         <SelectUserOrGroup enableSendingInvites={enableSendingInvites} />
@@ -440,6 +477,7 @@ export const AddOrEditExpensePage: React.FC<{
                       size="sm"
                       loading={addExpenseMutation.isPending || isFileUploading}
                       disabled={
+                        isGroupWriteBlocked ||
                         addExpenseMutation.isPending ||
                         !amount ||
                         '' === description ||

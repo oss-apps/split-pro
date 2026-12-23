@@ -1,6 +1,12 @@
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { UserPlusIcon } from '@heroicons/react/24/solid';
-import type { Group, GroupUser, SplitType, User } from '@prisma/client';
+import {
+  type Group,
+  GroupSettlementStatus,
+  type GroupUser,
+  type SplitType,
+  type User,
+} from '@prisma/client';
 import Image from 'next/image';
 import React, { useCallback, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -35,6 +41,7 @@ export const SelectUserOrGroup: React.FC<{
   const { t, displayName } = useTranslationWithUtils();
   const nameOrEmail = useAddExpenseStore((s) => s.nameOrEmail);
   const participants = useAddExpenseStore((s) => s.participants);
+  const currentUser = useAddExpenseStore((s) => s.currentUser);
   const group = useAddExpenseStore((s) => s.group);
   const { addOrUpdateParticipant, removeParticipant, setNameOrEmail, setGroup, setParticipants } =
     useAddExpenseStore((s) => s.actions);
@@ -56,9 +63,21 @@ export const SelectUserOrGroup: React.FC<{
     (friendsQuery.isError && undefined === friendsQuery.data) ||
     (discoveryQuery.isError && undefined === discoveryQuery.data) ||
     (canSelectGroups && groupsQuery.isError && undefined === groupsQuery.data);
-  const filteredGroups = canSelectGroups
-    ? groupsQuery.data?.filter((g) => g.group.name.toLowerCase().includes(searchValue))
+  const eligibleGroups = canSelectGroups
+    ? groupsQuery.data?.filter(({ group: candidateGroup }) => {
+        if (candidateGroup.archivedAt) {
+          return false;
+        }
+        if (GroupSettlementStatus.OPEN !== candidateGroup.settlementStatus) {
+          return false;
+        }
+        const effectiveTreasurerId = candidateGroup.treasurerId ?? candidateGroup.userId;
+        return undefined === currentUser?.id || effectiveTreasurerId === currentUser.id;
+      })
     : [];
+  const filteredGroups = eligibleGroups?.filter((g) =>
+    g.group.name.toLowerCase().includes(searchValue),
+  );
   const filteredFriends = friendsQuery.data?.filter(
     (f) => !f.deletedAt && displayName(f).toLowerCase().includes(searchValue),
   );
@@ -124,11 +143,11 @@ export const SelectUserOrGroup: React.FC<{
   const onGroupSelect = useCallback(
     (selectedGroup: SelectableGroup) => {
       setGroup(selectedGroup);
-      const { currentUser } = useAddExpenseStore.getState();
-      if (currentUser) {
+      const { currentUser: activeUser } = useAddExpenseStore.getState();
+      if (activeUser) {
         setParticipants([
-          currentUser,
-          ...selectedGroup.groupUsers.map((gu) => gu.user).filter((u) => u.id !== currentUser.id),
+          activeUser,
+          ...selectedGroup.groupUsers.map((gu) => gu.user).filter((u) => u.id !== activeUser.id),
         ]);
       }
       const parsedDefaultSplit = deserializeDefaultSplit(selectedGroup.defaultSplit);

@@ -10,7 +10,12 @@ const mutateAsync = jest.fn();
 const refetch = jest.fn().mockResolvedValue(undefined);
 jest.mock('~/utils/api', () => ({
   api: {
-    group: { create: { useMutation: () => ({ mutateAsync }) } },
+    group: { create: { useMutation: () => ({ mutateAsync, isPending: false }) } },
+    participantGroup: { list: { useQuery: () => ({ data: [], isPending: false }) } },
+    user: {
+      getFriends: { useQuery: () => ({ data: [], isPending: false }) },
+      getDiscoverableUsers: { useQuery: () => ({ data: [], isPending: false }) },
+    },
     useUtils: () => ({ group: { getAllGroupsWithBalances: { refetch } } }),
   },
 }));

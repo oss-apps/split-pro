@@ -8,6 +8,8 @@ import {
   type LucideIcon,
   Percent,
   Plus,
+  Search,
+  Users,
   X,
 } from 'lucide-react';
 import React, {
@@ -16,10 +18,12 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
+  useState,
 } from 'react';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 
 import { type Participant, useAddExpenseStore } from '~/store/addStore';
+import { api } from '~/utils/api';
 import { BigMath } from '~/utils/numbers';
 
 import { type TFunction, useTranslation } from 'next-i18next';
@@ -247,8 +251,54 @@ const getSplitProps = (t: TFunction): SplitSectionProps[] => [
   },
 ];
 
+const RosterQuickPickBar: React.FC<{
+  participants: Participant[];
+  splitType: SplitType;
+  amount: bigint;
+  onApplyMemberIds: (memberIds: Set<number>) => void;
+}> = ({ participants, onApplyMemberIds }) => {
+  const rostersQuery = api.participantGroup.list.useQuery();
+  const participantIdSet = new Set(participants.map((p) => p.id));
+
+  const matchingRosters = (rostersQuery.data ?? [])
+    .map((roster) => {
+      const matchedIds = roster.members
+        .map((m) => m.userId)
+        .filter((id) => participantIdSet.has(id));
+      return { id: roster.id, name: roster.name, matchedIds };
+    })
+    .filter((roster) => 0 < roster.matchedIds.length);
+
+  if (0 === matchingRosters.length) {
+    return null;
+  }
+
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
+        <Users className="h-3.5 w-3.5 text-sky-400" />
+        Quick-pick Saved Roster
+      </div>
+      <div className="flex gap-1.5 overflow-x-auto pb-1">
+        {matchingRosters.map((roster) => (
+          <button
+            key={roster.id}
+            type="button"
+            onClick={() => onApplyMemberIds(new Set(roster.matchedIds))}
+            className="shrink-0 rounded-full border border-sky-400/30 bg-sky-400/12 px-3 py-1 text-xs font-medium text-sky-100 transition-colors hover:bg-sky-400/22"
+          >
+            {roster.name}{' '}
+            <span className="text-[10px] text-sky-300/80">({roster.matchedIds.length})</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const SplitSection: React.FC<SplitSectionProps> = (props) => {
   const participants = useAddExpenseStore((s) => s.participants);
+  const group = useAddExpenseStore((s) => s.group);
   const totalShares = useAddExpenseStore((s) =>
     s.participants.reduce(
       (acc, p) =>
@@ -256,25 +306,93 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
       0n,
     ),
   );
-  const allSelected = useAddExpenseStore((s) =>
-    s.participants.every((p) => 0n !== s.splitShares[p.id]?.[s.splitType]),
-  );
   const currency = useAddExpenseStore((s) => s.currency);
-  const { t, getCurrencyHelpersCached } = useTranslationWithUtils();
+  const { t, getCurrencyHelpersCached, displayName } = useTranslationWithUtils();
   const { toUIString } = getCurrencyHelpersCached(currency);
   const amount = useAddExpenseStore((s) => s.amount);
   const canSplitScreenClosed = useAddExpenseStore((s) => s.canSplitScreenClosed);
   const splitShares = useAddExpenseStore((s) => s.splitShares);
   const { setSplitShare, splitRemainingAmount } = useAddExpenseStore((s) => s.actions);
 
+  const [memberSearch, setMemberSearch] = useState('');
+
   const { fmtSummartyText, splitType, isBoolean } = props;
   const splitTarget = SplitType.PERCENTAGE === splitType ? 10000n : amount;
 
-  const selectAll = useCallback(() => {
+  const normalizedSearch = memberSearch.trim().toLowerCase();
+  const visibleParticipants =
+    '' === normalizedSearch
+      ? participants
+      : participants.filter((p) => {
+          const nameText = displayName(p).toLowerCase();
+          const emailText = (p.email ?? '').toLowerCase();
+          return nameText.includes(normalizedSearch) || emailText.includes(normalizedSearch);
+        });
+
+  const handleSelectAll = useCallback(() => {
     participants.forEach((p) => {
-      setSplitShare(splitType, p.id, allSelected ? 0n : 1n);
+      if (isBoolean) {
+        setSplitShare(splitType, p.id, 1n);
+      } else if (SplitType.SHARE === splitType) {
+        setSplitShare(splitType, p.id, 100n);
+      }
     });
-  }, [participants, setSplitShare, splitType, allSelected]);
+  }, [participants, setSplitShare, splitType, isBoolean]);
+
+  const handleClearAll = useCallback(() => {
+    participants.forEach((p) => {
+      setSplitShare(splitType, p.id, 0n);
+    });
+  }, [participants, setSplitShare, splitType]);
+
+  const handleApplyRosterMemberIds = useCallback(
+    (matchedIds: Set<number>) => {
+      const matchedList = participants.filter((p) => matchedIds.has(p.id));
+      const count = BigInt(matchedList.length);
+      if (0n === count) {
+        return;
+      }
+
+      if (isBoolean) {
+        participants.forEach((p) => {
+          setSplitShare(splitType, p.id, matchedIds.has(p.id) ? 1n : 0n);
+        });
+        return;
+      }
+
+      if (SplitType.SHARE === splitType) {
+        participants.forEach((p) => {
+          setSplitShare(splitType, p.id, matchedIds.has(p.id) ? 100n : 0n);
+        });
+        return;
+      }
+
+      if (SplitType.PERCENTAGE === splitType || SplitType.EXACT === splitType) {
+        const target = SplitType.PERCENTAGE === splitType ? 10000n : amount;
+        const baseShare = target / count;
+        let remainder = target % count;
+        participants.forEach((p) => {
+          if (!matchedIds.has(p.id)) {
+            setSplitShare(splitType, p.id, 0n);
+            return;
+          }
+          const extra = 0n < remainder ? 1n : 0n;
+          if (0n < remainder) {
+            remainder -= 1n;
+          }
+          setSplitShare(splitType, p.id, baseShare + extra);
+        });
+        return;
+      }
+
+      participants.forEach((p) => {
+        if (!matchedIds.has(p.id)) {
+          setSplitShare(splitType, p.id, 0n);
+        }
+      });
+    },
+    [amount, isBoolean, participants, setSplitShare, splitType],
+  );
 
   const onToggleBoolean = useCallback(
     (userId: number) => {
@@ -284,7 +402,7 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
   );
 
   return (
-    <div className="mt-4 flex flex-col gap-6 px-2">
+    <div className="mt-4 flex flex-col gap-4 px-2">
       <p
         className={cn(
           canSplitScreenClosed ? 'text-gray-300' : 'text-red-500',
@@ -309,26 +427,69 @@ const SplitSection: React.FC<SplitSectionProps> = (props) => {
           {t('errors.invalid_split')}
         </p>
       ) : null}
-      {isBoolean && (
-        <Button
-          variant="outline"
-          className="mx-auto h-8 w-fit gap-2 p-2 text-gray-500"
-          onClick={selectAll}
-        >
-          {allSelected ? <X className="h-4 w-4" /> : <Check className="h-4 w-4" />}
-          <span className="text-sm">{t('actors.all')}</span>
-        </Button>
-      )}
-      {participants.map((p) => (
-        <ParticipantRow
-          key={p.id}
-          p={p}
-          share={splitShares[p.id]?.[splitType]}
-          currency={currency}
-          onToggleBoolean={onToggleBoolean}
-          {...props}
+
+      {/* Saved Roster quick-pick chips for group expenses */}
+      {group ? (
+        <RosterQuickPickBar
+          participants={participants}
+          splitType={splitType}
+          amount={amount}
+          onApplyMemberIds={handleApplyRosterMemberIds}
         />
-      ))}
+      ) : null}
+
+      {/* Fast member search & Select All / Clear controls */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-[160px] flex-1">
+          <Input
+            value={memberSearch}
+            onChange={(e) => setMemberSearch(e.target.value)}
+            placeholder="Search members..."
+            className="h-9 text-xs"
+            rightIcon={<Search className="h-3.5 w-3.5 text-slate-400" />}
+          />
+        </div>
+        {isBoolean || SplitType.SHARE === splitType ? (
+          <Button
+            type="button"
+            variant="secondary"
+            size="sm"
+            className="h-9 gap-1 px-2.5 text-xs"
+            onClick={handleSelectAll}
+          >
+            <Check className="h-3.5 w-3.5" />
+            Select All
+          </Button>
+        ) : null}
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-9 gap-1 px-2.5 text-xs"
+          onClick={handleClearAll}
+        >
+          <X className="h-3.5 w-3.5" />
+          Clear
+        </Button>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        {visibleParticipants.map((p) => (
+          <ParticipantRow
+            key={p.id}
+            p={p}
+            share={splitShares[p.id]?.[splitType]}
+            currency={currency}
+            onToggleBoolean={onToggleBoolean}
+            {...props}
+          />
+        ))}
+        {0 === visibleParticipants.length ? (
+          <p className="py-4 text-center text-xs text-slate-400">
+            No members match &ldquo;{memberSearch}&rdquo;.
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 };

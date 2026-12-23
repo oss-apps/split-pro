@@ -1,3 +1,4 @@
+import { GroupSettlementStatus, PendingSettlementStatus } from '@prisma/client';
 import { clsx } from 'clsx';
 import {
   Archive,
@@ -6,14 +7,16 @@ import {
   DoorOpen,
   Info,
   Merge,
+  Plus,
   Trash2,
   UserPlus,
   X,
 } from 'lucide-react';
 import { type GetServerSideProps } from 'next';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect } from 'react';
 import { toast } from 'sonner';
 import { InfiniteScroll } from '~/components/InfiniteScroll';
 import { SearchInput } from '~/components/SearchInput';
@@ -21,12 +24,11 @@ import { flattenPages, nextPageParam } from '~/utils/pagination';
 import { BalanceList } from '~/components/Expense/BalanceList';
 import { ExpenseList } from '~/components/Expense/ExpenseList';
 import AddMembers from '~/components/group/AddMembers';
+import { GroupHostelSettings } from '~/components/group/GroupHostelSettings';
 import GroupMemberTotals from '~/components/group/GroupMemberTotals';
-import GroupMyBalance from '~/components/group/GroupMyBalance';
+import { GroupSettlementBoard } from '~/components/group/GroupSettlementBoard';
 import NoMembers from '~/components/group/NoMembers';
-import { EntityActions, SettleUpButton } from '~/components/Layout/EntityActions';
 import MainLayout from '~/components/Layout/MainLayout';
-import { SettleUpDrawer, type SettleUpInitial } from '~/components/Settlement/SettleUpDrawer';
 import { EntityAvatar } from '~/components/ui/avatar';
 import { Button } from '~/components/ui/button';
 import { AppDrawer } from '~/components/ui/drawer';
@@ -43,10 +45,11 @@ import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { deserializeDefaultSplit } from '~/lib/defaultSplit';
 import { isCurrencyCode, parseCurrencyCode } from '~/lib/currency';
 import { db } from '~/server/db';
+import { useAmbientStore } from '~/store/ambientStore';
+import { useCurrencyPreferenceStore } from '~/store/currencyPreferenceStore';
 import { type NextPageWithUser } from '~/types';
 import { api } from '~/utils/api';
 import { customServerSideTranslations } from '~/utils/i18n/server';
-import { useCurrencyPreferenceStore } from '~/store/currencyPreferenceStore';
 import { isStringQueryParam } from '~/utils/queryParams';
 
 const BalancePage: NextPageWithUser<{
@@ -59,8 +62,16 @@ const BalancePage: NextPageWithUser<{
     : Number.NaN;
 
   const setGroupDefaultCurrency = useCurrencyPreferenceStore((s) => s.setGroupDefaultCurrency);
+  const setPreset = useAmbientStore((s) => s.setPreset);
+  const setCustomAccent = useAmbientStore((s) => s.setCustomAccent);
+  const resetAmbient = useAmbientStore((s) => s.resetAmbient);
+  const utils = api.useUtils();
 
   const groupDetailQuery = api.group.getGroupDetails.useQuery(
+    { groupId },
+    { enabled: router.isReady && Boolean(groupId) },
+  );
+  const settlementPlanQuery = api.settlement.getGroupSettlementPlan.useQuery(
     { groupId },
     { enabled: router.isReady && Boolean(groupId) },
   );
@@ -86,39 +97,28 @@ const BalancePage: NextPageWithUser<{
   const upsertDefaultSplitMutation = api.group.upsertDefaultSplit.useMutation();
   const clearDefaultSplitMutation = api.group.clearDefaultSplit.useMutation();
 
-  const [settleUpOpen, setSettleUpOpen] = useState(false);
-  const [settleUpInitial, setSettleUpInitial] = useState<SettleUpInitial | undefined>(undefined);
-
-  /* Next reuses this component when only `groupId` changes (back/forward between groups), so
-     reset the drawer and the previous group's prefill can't be saved into the new group.
-     `Object.is` because `groupId` is NaN before the router is ready, and NaN !== NaN. */
-  const [prevGroupId, setPrevGroupId] = useState(groupId);
-  if (!Object.is(prevGroupId, groupId)) {
-    setPrevGroupId(groupId);
-    setSettleUpOpen(false);
-    setSettleUpInitial(undefined);
-  }
-
-  const onSettleUpOpenChange = useCallback((open: boolean) => {
-    setSettleUpOpen(open);
-    if (!open) {
-      setSettleUpInitial(undefined);
-    }
-  }, []);
-
-  const onSettleBalance = useCallback((initial: SettleUpInitial) => {
-    setSettleUpInitial(initial);
-    setSettleUpOpen(true);
-  }, []);
-
   const isAdmin = groupDetailQuery.data?.userId === user.id;
+  const isTreasurer = groupDetailQuery.data?.treasurerId === user.id;
   const isArchived = Boolean(groupDetailQuery.data?.archivedAt);
+  const canAddExpense =
+    isTreasurer &&
+    GroupSettlementStatus.OPEN === groupDetailQuery.data?.settlementStatus &&
+    !isArchived;
   const canDeleteOrArchive =
     groupDetailQuery.data?.userId === user.id &&
     !groupDetailQuery.data?.groupBalances.find((bal) => 0n !== bal.amount);
   const canLeave = !groupDetailQuery.data?.groupBalances.find(
     (bal) => 0n !== bal.amount && bal.userId === user.id,
   );
+
+  const refreshHostelGroup = useCallback(async () => {
+    await Promise.all([
+      utils.group.getGroupDetails.invalidate({ groupId }),
+      utils.settlement.getGroupSettlementPlan.invalidate({ groupId }),
+      utils.settlement.listMyQueue.invalidate(),
+      utils.group.getAllGroupsWithBalances.invalidate(),
+    ]);
+  }, [groupId, utils]);
 
   const onGroupDelete = useCallback(() => {
     deleteGroupMutation.mutate(
@@ -162,6 +162,38 @@ const BalancePage: NextPageWithUser<{
       setGroupDefaultCurrency(groupId, groupDetailQuery.data.defaultCurrency);
     }
   }, [groupDetailQuery.data?.defaultCurrency, setGroupDefaultCurrency, groupId]);
+
+  useEffect(() => {
+    const groupData = groupDetailQuery.data;
+    const plan = settlementPlanQuery.data;
+    if (!groupData) {
+      return;
+    }
+
+    const hasPendingForMe = (plan?.pendingSettlements ?? []).some(
+      (item) =>
+        (PendingSettlementStatus.PENDING_PAYEE === item.status ||
+          PendingSettlementStatus.PENDING_TREASURER === item.status) &&
+        (item.payerId === user.id || item.payeeId === user.id || groupData.treasurerId === user.id),
+    );
+    const myNetBalance = (groupData.groupBalances ?? [])
+      .filter((bal) => bal.userId === user.id)
+      .reduce((sum, bal) => sum + bal.amount, 0n);
+
+    if (hasPendingForMe) {
+      setPreset('pending');
+    } else if (0n > myNetBalance) {
+      setPreset('owe');
+    } else if (GroupSettlementStatus.CLOSED === groupData.settlementStatus) {
+      setPreset('settled');
+    } else if (groupData.accentColor) {
+      setCustomAccent(groupData.accentColor);
+    } else {
+      setPreset('default');
+    }
+  }, [groupDetailQuery.data, settlementPlanQuery.data, user.id, setPreset, setCustomAccent]);
+
+  useEffect(() => () => resetAmbient(), [resetAmbient]);
 
   return (
     <>
@@ -254,6 +286,16 @@ const BalancePage: NextPageWithUser<{
                     }}
                   />
                 </div>
+
+                {groupDetailQuery.data ? (
+                  <GroupHostelSettings
+                    group={groupDetailQuery.data}
+                    settlementPlan={settlementPlanQuery.data}
+                    isTreasurer={isTreasurer}
+                    isArchived={isArchived}
+                    onUpdated={refreshHostelGroup}
+                  />
+                ) : null}
 
                 <p className="mt-5 font-semibold">{t('group_details.group_info.members')}</p>
                 <div className="mt-2 flex flex-col gap-2">
@@ -529,63 +571,56 @@ const BalancePage: NextPageWithUser<{
             <NoMembers group={groupDetailQuery.data} enableSendingInvites={enableSendingInvites} />
           </div>
         ) : (
-          <div className="transition-discrete starting:opacity-0">
-            <div className="mb-4">
-              {isArchived && (
-                <div className="mb-4 flex justify-center gap-2 overflow-y-auto pb-4">
-                  <p>
-                    {t('group_details.group_info.archived')} {t('ui.on')}{' '}
-                    {toUIDate(groupDetailQuery.data!.archivedAt!)}
-                  </p>
-                </div>
-              )}
-              <GroupMyBalance
-                userId={user.id}
-                groupBalances={groupDetailQuery.data?.groupBalances}
-                users={groupDetailQuery.data?.groupUsers.map((gu) => gu.user)}
-                groupId={groupId}
-              />
-            </div>
-            <EntityActions
-              className="mb-4 flex justify-center gap-2 overflow-y-auto border-b pb-4"
-              addExpenseHref={`/add?groupId=${groupId}`}
-              addExpenseDisabled={isArchived}
-              settleUp={
-                groupDetailQuery.data ? (
-                  <SettleUpDrawer
-                    context={{
-                      kind: 'group',
-                      groupId,
-                      members: groupDetailQuery.data.groupUsers.map((gu) => gu.user),
-                      balances: groupDetailQuery.data.groupBalances,
-                      defaultCurrency: groupDetailQuery.data.defaultCurrency,
-                    }}
-                    open={settleUpOpen}
-                    onOpenChange={onSettleUpOpenChange}
-                    initial={settleUpInitial}
-                    trigger={<SettleUpButton disabled={isArchived} />}
-                  />
-                ) : (
-                  <SettleUpButton disabled />
-                )
-              }
-              extra={
+          <div className="space-y-4 transition-discrete starting:opacity-0">
+            {isArchived && (
+              <div className="liquid-row rounded-2xl px-4 py-2.5 text-center text-xs text-amber-200">
+                {t('group_details.group_info.archived')} {t('ui.on')}{' '}
+                {toUIDate(groupDetailQuery.data!.archivedAt!)}
+              </div>
+            )}
+
+            <GroupSettlementBoard
+              groupId={groupId}
+              currentUserId={user.id}
+              plan={settlementPlanQuery.data}
+              isArchived={isArchived}
+            />
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {canAddExpense ? (
+                  <Button asChild size="sm" className="gap-1.5">
+                    <Link href={`/add?groupId=${groupId}`}>
+                      <Plus className="h-4 w-4" />
+                      {t('actions.add_expense')}
+                    </Link>
+                  </Button>
+                ) : null}
                 <AddMembers
                   group={groupDetailQuery.data}
                   enableSendingInvites={enableSendingInvites}
                 >
-                  <Button size="sm" responsiveIcon variant="secondary" disabled={isArchived}>
-                    <UserPlus className="size-4 text-gray-400" /> {t('group_details.add_members')}
+                  <Button size="sm" variant="secondary" disabled={isArchived} className="gap-1.5">
+                    <UserPlus className="size-4 text-slate-300" />
+                    {t('group_details.add_members')}
                   </Button>
                 </AddMembers>
-              }
-            />
+              </div>
+              <Button asChild size="sm" variant="outline">
+                <Link href="/pending">Pending Queue</Link>
+              </Button>
+            </div>
+
             <Tabs defaultValue="expenses">
-              <TabsList className="mx-auto grid w-full max-w-96 grid-cols-2">
-                <TabsTrigger value="expenses">{t('group_details.tabs.expenses')}</TabsTrigger>
-                <TabsTrigger value="balances">{t('group_details.tabs.balances')}</TabsTrigger>
+              <TabsList className="liquid-row mx-auto grid w-full max-w-96 grid-cols-2 rounded-2xl p-1">
+                <TabsTrigger value="expenses" className="rounded-xl">
+                  {t('group_details.tabs.expenses')}
+                </TabsTrigger>
+                <TabsTrigger value="balances" className="rounded-xl">
+                  {t('group_details.tabs.balances')}
+                </TabsTrigger>
               </TabsList>
-              <TabsContent value="expenses">
+              <TabsContent value="expenses" className="mt-3">
                 <SearchInput
                   isLoading={
                     isSearchPending ||
@@ -593,7 +628,7 @@ const BalancePage: NextPageWithUser<{
                   }
                   value={searchValue}
                   onChange={setSearchValue}
-                  className="mb-2"
+                  className="mb-3"
                 />
                 <ExpenseList
                   userId={user.id}
@@ -613,16 +648,29 @@ const BalancePage: NextPageWithUser<{
                   }
                 />
               </TabsContent>
-              <TabsContent value="balances">
+              <TabsContent value="balances" className="mt-3">
                 <BalanceList
                   groupBalances={groupDetailQuery.data?.groupBalances}
                   users={groupDetailQuery.data?.groupUsers.map((gu) => gu.user)}
-                  onSettle={isArchived ? undefined : onSettleBalance}
                 />
               </TabsContent>
             </Tabs>
           </div>
         )}
+
+        {/* Treasurer-only floating circular + Liquid Glass orb while group is OPEN */}
+        {canAddExpense ? (
+          <Link
+            href={`/add?groupId=${groupId}`}
+            aria-label={t('actions.add_expense')}
+            className="liquid-surface-elevated fixed right-5 bottom-24 z-30 flex h-14 w-14 items-center justify-center rounded-full text-sky-300 transition-transform hover:scale-105 active:scale-95 lg:bottom-8"
+            style={{
+              boxShadow: `inset 0 1px 0 rgba(255,255,255,0.28), 0 12px 32px -6px ${groupDetailQuery.data?.accentColor ?? '#38bdf8'}66`,
+            }}
+          >
+            <Plus className="h-6 w-6" />
+          </Link>
+        ) : null}
       </MainLayout>
     </>
   );

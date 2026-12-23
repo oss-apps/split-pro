@@ -1,4 +1,4 @@
-import { SplitType } from '@prisma/client';
+import { GroupSettlementStatus, SplitType } from '@prisma/client';
 import { ChevronLeftIcon, PencilIcon } from 'lucide-react';
 import { type GetServerSideProps } from 'next';
 import { useTranslation } from 'next-i18next';
@@ -39,6 +39,16 @@ const ExpensesPage: NextPageWithUser = ({ user }) => {
     () => (recurrence ? extractTemplateExpenseId(recurrence.job.command) === expenseId : false),
     [recurrence, expenseId],
   );
+
+  const expenseGroup = expenseQuery.data?.group;
+  const effectiveTreasurerId = expenseGroup
+    ? (expenseGroup.treasurerId ?? expenseGroup.userId)
+    : null;
+  const canModifyGroupExpense =
+    !expenseGroup ||
+    (effectiveTreasurerId === user.id &&
+      GroupSettlementStatus.OPEN === expenseGroup.settlementStatus &&
+      null === expenseGroup.archivedAt);
 
   const handleEditConfirm = useCallback(async () => {
     await router.push(`/add?expenseId=${expenseId}`);
@@ -103,16 +113,18 @@ const ExpensesPage: NextPageWithUser = ({ user }) => {
           </div>
         }
         actions={
-          <div className="flex items-center gap-1">
-            <DeleteExpense expenseId={expenseId} recurrence={recurrence} />
-            {expenseQuery.data?.splitType === SplitType.CURRENCY_CONVERSION ? (
-              <EditCurrencyConversion expense={expenseQuery.data} />
-            ) : expenseQuery.data?.splitType === SplitType.SETTLEMENT ? (
-              <EditSettlement expense={expenseQuery.data} />
-            ) : (
-              renderEditButton()
-            )}
-          </div>
+          canModifyGroupExpense ? (
+            <div className="flex items-center gap-1">
+              <DeleteExpense expenseId={expenseId} recurrence={recurrence} />
+              {expenseQuery.data?.splitType === SplitType.CURRENCY_CONVERSION ? (
+                <EditCurrencyConversion expense={expenseQuery.data} />
+              ) : expenseQuery.data?.splitType === SplitType.SETTLEMENT ? (
+                <EditSettlement expense={expenseQuery.data} />
+              ) : (
+                renderEditButton()
+              )}
+            </div>
+          ) : null
         }
         loading={expenseQuery.isPending}
       >

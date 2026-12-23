@@ -1,4 +1,22 @@
-# AGENTS.md - Coding Agent Guidelines for SplitPro
+# AGENTS.md - Coding Agent Guidelines for SplitPro (Hostel Edition)
+
+## Non-Negotiable Project Rules (Hostel Edition)
+
+- **Preserve Core Ledger Semantics & Views**: Never modify SplitPro's existing `Expense` or
+  `ExpenseParticipant` table semantics or its PostgreSQL `BalanceView` SQL views
+  (`prisma/views/public/BalanceView.sql`).
+- **Strict `BigInt` Monetary Math**: Keep all monetary math strictly in `BigInt` minor units (zero
+  floating-point math).
+- **Isolated Pending Settlements**: Pending settlements MUST live in a separate `PendingSettlement`
+  table and only create a native SplitPro `SETTLEMENT` expense row inside a Prisma `$transaction`
+  when the treasurer gives final confirmation.
+- **Preserve All 5 Native Split Modes**: Keep all 5 native SplitPro split modes (Equal, Percentage,
+  Exact, Shares, Adjustment) fully working inside the Add Expense flow.
+- **Liquid Glass Theme & Mobile Performance**: Liquid Glass is the sole default theme; keep heavy
+  `backdrop-blur` on floating chrome (hero cards, nav bar, sticky headers, drawers) and lightweight
+  translucent rows (`bg-white/[0.04]`) on scrolling lists for 50-member mobile performance.
+- **Mandatory Verification Commands**: Always run `pnpm tsc --noEmit` and `pnpm lint` after changes,
+  and run `pnpm gen:openapi` if any endpoint exposed in `src/server/api/apiRouter.ts` changes.
 
 ## Agent Documentation
 

@@ -30,6 +30,9 @@
                             "defaultCurrency": { "type": ["string", "null"] },
                             "obapiProviderId": { "type": "string" },
                             "bankingId": { "type": "string" },
+                            "bankName": { "type": ["string", "null"] },
+                            "accountTitle": { "type": ["string", "null"] },
+                            "accountNumber": { "type": ["string", "null"] },
                             "preferredLanguage": { "type": "string" },
                             "hiddenFriendIds": { "type": "array", "items": { "type": "number" } }
                           },

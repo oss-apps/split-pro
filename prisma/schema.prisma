@@ -38,34 +38,43 @@ model Session {
 }
 
 model User {
-  id                   Int                  @id @default(autoincrement())
-  name                 String?
-  email                String?              @unique
-  emailVerified        DateTime?
-  deletedAt            DateTime?
-  image                String?
-  currency             String               @default("USD")
-  defaultCurrency      String?
-  preferredLanguage    String               @default("")
-  bankingId            String?
-  obapiProviderId      String?
-  accounts             Account[]
-  friendBalances       BalanceView[]        @relation("FriendBalanceView")
-  userBalances         BalanceView[]        @relation("UserBalanceView")
-  cachedBankData       CachedBankData[]     @relation("UserCachedBankData")
-  addedExpenses        Expense[]            @relation("AddedByUser")
-  deletedExpenses      Expense[]            @relation("DeletedByUser")
-  paidExpenses         Expense[]            @relation("PaidByUser")
-  updatedExpenses      Expense[]            @relation("UpdatedByUser")
-  expenseNotes         ExpenseNote[]
-  expenseParticipants  ExpenseParticipant[]
-  groups               Group[]
-  associatedGroups     GroupUser[]
-  friendDefaultSplitsA FriendDefaultSplit[] @relation("FriendDefaultSplitUserA")
-  friendDefaultSplitsB FriendDefaultSplit[] @relation("FriendDefaultSplitUserB")
-  sessions             Session[]
-  apiKeys              ApiKey[]
-  hiddenFriendIds      Int[]                @default([])
+  id                          Int                      @id @default(autoincrement())
+  name                        String?
+  email                       String?                  @unique
+  emailVerified               DateTime?
+  deletedAt                   DateTime?
+  image                       String?
+  currency                    String                   @default("USD")
+  defaultCurrency             String?
+  preferredLanguage           String                   @default("")
+  bankingId                   String?
+  obapiProviderId             String?
+  bankName                    String?
+  accountTitle                String?
+  accountNumber               String?
+  accounts                    Account[]
+  friendBalances              BalanceView[]            @relation("FriendBalanceView")
+  userBalances                BalanceView[]            @relation("UserBalanceView")
+  cachedBankData              CachedBankData[]         @relation("UserCachedBankData")
+  addedExpenses               Expense[]                @relation("AddedByUser")
+  deletedExpenses             Expense[]                @relation("DeletedByUser")
+  paidExpenses                Expense[]                @relation("PaidByUser")
+  updatedExpenses             Expense[]                @relation("UpdatedByUser")
+  expenseNotes                ExpenseNote[]
+  expenseParticipants         ExpenseParticipant[]
+  groups                      Group[]                  @relation("GroupCreator")
+  treasurerGroups             Group[]                  @relation("GroupTreasurer")
+  payToGroups                 Group[]                  @relation("GroupPayToUser")
+  associatedGroups            GroupUser[]
+  friendDefaultSplitsA        FriendDefaultSplit[]     @relation("FriendDefaultSplitUserA")
+  friendDefaultSplitsB        FriendDefaultSplit[]     @relation("FriendDefaultSplitUserB")
+  pendingSettlementsPaid      PendingSettlement[]      @relation("PendingSettlementPayer")
+  pendingSettlementsReceived  PendingSettlement[]      @relation("PendingSettlementPayee")
+  createdParticipantGroups    ParticipantGroup[]       @relation("ParticipantGroupCreator")
+  participantGroupMemberships ParticipantGroupMember[]
+  sessions                    Session[]
+  apiKeys                     ApiKey[]
+  hiddenFriendIds             Int[]                    @default([])
 
   @@schema("public")
 }
@@ -111,22 +120,29 @@ model Balance {
 }
 
 model Group {
-  id                Int                @id @default(autoincrement())
-  publicId          String             @unique
-  name              String
-  image             String?
-  userId            Int
-  defaultCurrency   String?
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
-  splitwiseGroupId  String?            @unique
-  simplifyDebts     Boolean            @default(false)
-  archivedAt        DateTime?
-  expenses          Expense[]
-  createdBy         User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  groupUsers        GroupUser[]
-  groupBalances     BalanceView[]
-  groupDefaultSplit GroupDefaultSplit?
+  id                 Int                   @id @default(autoincrement())
+  publicId           String                @unique
+  name               String
+  image              String?
+  userId             Int
+  treasurerId        Int?
+  payToUserId        Int?
+  settlementStatus   GroupSettlementStatus @default(OPEN)
+  accentColor        String                @default("#38bdf8")
+  defaultCurrency    String?
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+  splitwiseGroupId   String?               @unique
+  simplifyDebts      Boolean               @default(false)
+  archivedAt         DateTime?
+  expenses           Expense[]
+  createdBy          User                  @relation("GroupCreator", fields: [userId], references: [id], onDelete: Cascade)
+  treasurer          User?                 @relation("GroupTreasurer", fields: [treasurerId], references: [id], onDelete: SetNull)
+  payToUser          User?                 @relation("GroupPayToUser", fields: [payToUserId], references: [id], onDelete: SetNull)
+  groupUsers         GroupUser[]
+  groupBalances      BalanceView[]
+  groupDefaultSplit  GroupDefaultSplit?
+  pendingSettlements PendingSettlement[]
 
   @@schema("public")
 }
@@ -212,6 +228,7 @@ model Expense {
   updatedByUser       User?                @relation("UpdatedByUser", fields: [updatedBy], references: [id])
   expenseNotes        ExpenseNote[]
   expenseParticipants ExpenseParticipant[]
+  pendingSettlement   PendingSettlement?
 
   @@index([groupId])
   @@index([paidBy])
@@ -296,6 +313,55 @@ model AppMetadata {
   @@schema("public")
 }
 
+model PendingSettlement {
+  id                   String                  @id @default(cuid())
+  groupId              Int
+  payerId              Int
+  payeeId              Int
+  amount               BigInt
+  currency             String
+  status               PendingSettlementStatus @default(PENDING_PAYEE)
+  proofFileKey         String?
+  rejectionNote        String?
+  payeeConfirmedAt     DateTime?
+  treasurerConfirmedAt DateTime?
+  expenseId            String?                 @unique @db.Uuid
+  createdAt            DateTime                @default(now())
+  updatedAt            DateTime                @updatedAt
+  group                Group                   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  payer                User                    @relation("PendingSettlementPayer", fields: [payerId], references: [id], onDelete: Cascade)
+  payee                User                    @relation("PendingSettlementPayee", fields: [payeeId], references: [id], onDelete: Cascade)
+  expense              Expense?                @relation(fields: [expenseId], references: [id], onDelete: SetNull)
+
+  @@index([groupId, status])
+  @@index([payerId])
+  @@index([payeeId])
+  @@schema("public")
+}
+
+model ParticipantGroup {
+  id          String                   @id @default(cuid())
+  name        String
+  createdById Int
+  createdAt   DateTime                 @default(now())
+  updatedAt   DateTime                 @updatedAt
+  createdBy   User                     @relation("ParticipantGroupCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  members     ParticipantGroupMember[]
+
+  @@index([createdById])
+  @@schema("public")
+}
+
+model ParticipantGroupMember {
+  participantGroupId String
+  userId             Int
+  participantGroup   ParticipantGroup @relation(fields: [participantGroupId], references: [id], onDelete: Cascade)
+  user               User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([participantGroupId, userId])
+  @@schema("public")
+}
+
 /// This model contains row level security and requires additional setup for migrations. Visit https://pris.ly/d/row-level-security for more info.
 model job {
   jobid      BigInt             @id @default(autoincrement())
@@ -358,6 +424,24 @@ enum SplitType {
   ADJUSTMENT
   SETTLEMENT
   CURRENCY_CONVERSION
+
+  @@schema("public")
+}
+
+enum GroupSettlementStatus {
+  OPEN
+  SETTLING
+  CLOSED
+
+  @@schema("public")
+}
+
+enum PendingSettlementStatus {
+  PENDING_PAYEE
+  PENDING_TREASURER
+  CONFIRMED
+  REJECTED
+  CANCELED
 
   @@schema("public")
 }

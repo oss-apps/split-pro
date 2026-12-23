@@ -31,6 +31,9 @@ const createMockUser = (id: number, name: string, email: string): User => ({
   preferredLanguage: 'en',
   obapiProviderId: null,
   bankingId: null,
+  bankName: null,
+  accountTitle: null,
+  accountNumber: null,
   hiddenFriendIds: [],
 });
 

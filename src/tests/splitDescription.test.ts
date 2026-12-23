@@ -20,6 +20,9 @@ const user = (id: number, name: string): User => ({
   preferredLanguage: 'en',
   obapiProviderId: null,
   bankingId: null,
+  bankName: null,
+  accountTitle: null,
+  accountNumber: null,
   hiddenFriendIds: [],
 });
 

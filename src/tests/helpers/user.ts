@@ -12,6 +12,9 @@ export const createTestUser = (overrides: Partial<User> = {}): User => ({
   preferredLanguage: 'en',
   bankingId: null,
   obapiProviderId: null,
+  bankName: null,
+  accountTitle: null,
+  accountNumber: null,
   hiddenFriendIds: [],
   ...overrides,
 });

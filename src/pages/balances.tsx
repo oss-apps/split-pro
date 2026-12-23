@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo } from 'react';
 import { DownloadAppDrawer } from '~/components/Account/DownloadAppDrawer';
 import { BalanceEntry } from '~/components/Expense/BalanceEntry';
+import { HideSettledToggle, SettledAccordion } from '~/components/Expense/SettledEntries';
 import MainLayout from '~/components/Layout/MainLayout';
 import { NotificationModal } from '~/components/NotificationModal';
 import { Button } from '~/components/ui/button';
@@ -17,6 +18,8 @@ import { withI18nStaticProps } from '~/utils/i18n/server';
 import { cn } from '~/lib/utils';
 import { isCurrencyCode } from '~/lib/currency';
 import { useCurrencyPreferenceStore } from '~/store/currencyPreferenceStore';
+import { useSettledVisibilityStore } from '~/store/settledVisibilityStore';
+import { partitionBySettled } from '~/utils/settled';
 
 const BalancePage: NextPageWithUser = ({ user }) => {
   const { t } = useTranslationWithUtils();
@@ -40,6 +43,12 @@ const BalancePage: NextPageWithUser = ({ user }) => {
     return nonZeroBalances ? [...new Set(nonZeroBalances.map((c) => c.currency))] : [];
   }, [balanceQuery.data?.balances]);
 
+  const hideSettled = useSettledVisibilityStore((s) => s.hideSettled);
+  const friendBalances = balanceQuery.data?.balances ?? [];
+  const { outstanding: outstandingFriends, settled: settledFriends } = hideSettled
+    ? partitionBySettled(friendBalances, (b) => b.currencies)
+    : { outstanding: friendBalances, settled: [] };
+
   const shareWithFriends = useCallback(() => {
     if (navigator.share) {
       navigator
@@ -61,13 +70,14 @@ const BalancePage: NextPageWithUser = ({ user }) => {
       <MainLayout
         title={t('navigation.balances')}
         actions={
-          'undefined' !== typeof window && 'share' in window.navigator ? (
-            <Button variant="ghost" onClick={shareWithFriends}>
-              <ArrowUpOnSquareIcon className="h-6 w-6" />
-            </Button>
-          ) : (
-            <div className="h-6 w-10" />
-          )
+          <div className="flex items-center">
+            <HideSettledToggle />
+            {'undefined' !== typeof window && 'share' in window.navigator ? (
+              <Button variant="ghost" onClick={shareWithFriends}>
+                <ArrowUpOnSquareIcon className="h-6 w-6" />
+              </Button>
+            ) : null}
+          </div>
         }
         loading={cumulatedQuery.isPending}
       >
@@ -100,7 +110,7 @@ const BalancePage: NextPageWithUser = ({ user }) => {
         </div>
 
         <div className="mt-5 flex flex-col gap-8 pb-36">
-          {balanceQuery.data?.balances.map((balance) => (
+          {outstandingFriends.map((balance) => (
             <BalanceEntry
               key={balance.friend.id}
               id={balance.friend.id}
@@ -108,6 +118,17 @@ const BalancePage: NextPageWithUser = ({ user }) => {
               balances={balance.currencies}
             />
           ))}
+
+          <SettledAccordion count={settledFriends.length}>
+            {settledFriends.map((balance) => (
+              <BalanceEntry
+                key={balance.friend.id}
+                id={balance.friend.id}
+                entity={balance.friend}
+                balances={balance.currencies}
+              />
+            ))}
+          </SettledAccordion>
 
           {!balanceQuery.isPending && !balanceQuery.data?.balances.length ? (
             <div className="mt-[40vh] flex -translate-y-[130%] flex-col items-center justify-center gap-6">

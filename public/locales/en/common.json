@@ -584,6 +584,7 @@
       "no_contacts": "No saved contacts to show",
       "no_matches": "No available contacts match your search"
     },
+    "hide_settled": "Hide settled",
     "in_group": "In group",
     "invitation": {
       "adding": "Adding…",
@@ -615,6 +616,7 @@
     "settlement": "Settlement",
     "share_text": "Check out SplitPro. It's an open source free alternative for Splitwise",
     "show_all_currencies": "Show all currencies",
+    "show_settled": "Show settled",
     "today": "Today",
     "total_balance": "Total balance",
     "transfer": "{senderRole, select, you {You pay {receiver}} other {{receiverRole, select, you {{sender} pays you} other {{sender} pays {receiver}}}}}"

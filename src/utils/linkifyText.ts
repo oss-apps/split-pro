@@ -66,8 +66,8 @@ export function splitHttpLinks(text: string): TextSlice[] {
     }
 
     let candidate = match[0];
-    // A single quote right before the address opens a quoted span: end the link at
-    // the last quote so the closing one stays outside, but keep earlier apostrophes.
+    // A single quote right before the address opens a quoted span.
+    // Cut at the last quote so the closing one stays outside and earlier apostrophes stay in.
     if (text.charAt(start - 1) === "'") {
       const close = candidate.lastIndexOf("'");
       if (close > 0) {

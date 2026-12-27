@@ -1,0 +1,85 @@
+{
+  "categories_list": {
+    "entertainment": {
+      "items": {
+        "games": "Jocuri",
+        "movies": "Filme",
+        "music": "Muzică",
+        "other": "Divertisment",
+        "sports": "Sporturi"
+      },
+      "name": "Divertisment"
+    },
+    "food": {
+      "items": {
+        "diningOut": "Masă în oraș",
+        "groceries": "Produse alimentare",
+        "liquor": "Băuturi alcoolice",
+        "other": "Mâncare & Băuturi"
+      },
+      "name": "Mâncare & Băuturi"
+    },
+    "general": {
+      "items": {
+        "general": "Generale",
+        "other": "Generale"
+      },
+      "name": "Generale"
+    },
+    "home": {
+      "items": {
+        "electronics": "Electronică",
+        "furniture": "Mobilă",
+        "maintenance": "Întreţinere",
+        "mortgage": "Ipotecă",
+        "other": "Casă",
+        "pets": "Animale de companie",
+        "rent": "Chirie",
+        "services": "Servicii"
+      },
+      "name": "Casă"
+    },
+    "life": {
+      "items": {
+        "childcare": "Îngrijire copii",
+        "clothing": "Haine",
+        "education": "Educație",
+        "gifts": "Cadouri",
+        "insurance": "Asigurare",
+        "medical": "Medicină",
+        "other": "Viață",
+        "taxes": "Taxe"
+      },
+      "name": "Viată"
+    },
+    "travel": {
+      "items": {
+        "bicycle": "Bicicletă",
+        "bus": "Autobuz",
+        "car": "Mașină",
+        "fuel": "Combustibil",
+        "hotel": "Hotel",
+        "other": "Călătorie",
+        "parking": "Parcare",
+        "plane": "Avion",
+        "taxi": "Taxi",
+        "train": "Tren"
+      },
+      "name": "Călătorie"
+    },
+    "utilities": {
+      "items": {
+        "cleaning": "Curățenie",
+        "electricity": "Electricitate",
+        "gas": "Gaz",
+        "internet": "Internet",
+        "other": "Utilități",
+        "phone": "Telefon",
+        "trash": "Gunoi",
+        "water": "Apă"
+      },
+      "name": "Utilități"
+    }
+  },
+  "title": "Categorii"
+}

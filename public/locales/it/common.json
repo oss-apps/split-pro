@@ -288,6 +288,7 @@
         },
         "split_equally": "diviso equamente",
         "split_equally_with_count": "diviso equamente tra {count, plural, one {# persona} other {# persone}}",
+        "split_remaining": "Dividi equamente il resto",
         "split_unequally": "diviso non equamente",
         "types": {
           "adjustment": {

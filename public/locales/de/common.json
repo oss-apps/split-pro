@@ -37,20 +37,20 @@
       "description": "Fügen Sie nachfolgend die Informationen ein, wenn Sie eine Supportanfrage erstellen:",
       "git": "Git",
       "new_version_available": "Eine neue Version ist verfügbar:",
-      "send_test_notification": "Testbenachrichtigung senden",
+      "send_test_notification": "Benachrichtigungen testen",
       "test_notification_failed": "Testbenachrichtigung konnte nicht gesendet werden",
       "test_notification_sent": "Testbenachrichtigung gesendet",
       "title": "Fehlerbehebungsinformationen",
       "user_agent": "Benutzeragent",
       "version": "Version"
     },
-    "default_balance_currency": "Standardwährung",
+    "default_balance_currency": "Standardwährung für Salden",
     "deletion": {
       "action": "Account löschen",
       "confirm": "Account dauerhaft löschen",
       "description": "Diese Aktion kann nicht rückgängig gemacht werden. Deine Identität und deine Anmeldedaten werden entfernt, und du wirst auf allen Geräten abgemeldet. Geteilte Ausgaben, Notizen, Belege, Gruppenmitgliedschaften und offene Salden bleiben unter „Gelöschter Nutzer“ erhalten. Persönliche Informationen, die du in geteilten Inhalten geschrieben hast, bleiben bestehen. Die Gruppeninhaberschaft geht nach Möglichkeit an ein anderes verfügbares Mitglied über. Von dir erstellte wiederkehrende Ausgaben werden beendet. Du kannst deine SplitPro-Daten vor dem Fortfahren auf der Kontoseite herunterladen.",
       "error": "Dein Account konnte nicht gelöscht werden. Bitte versuche es erneut.",
-      "title": "Möchtest du dein Konto löschen?"
+      "title": "Account löschen?"
     },
     "download_app": "App herunterladen",
     "download_app_details": {
@@ -62,7 +62,7 @@
     },
     "download_splitpro_data": "SplitPro-Daten herunterladen",
     "edit_name": {
-      "apply_avatar": "Profilbild speichern",
+      "apply_avatar": "Avatar speichern",
       "avatar_label": "Profilbild",
       "avatar_preview": "Profilbildvorschau",
       "placeholder": "Name eingeben",
@@ -85,8 +85,8 @@
     },
     "logout": "Abmelden",
     "messages": {
-      "submit_error": "Fehler beim Aktualisieren deines Profils",
-      "submit_success": "Profil aktualisiert"
+      "submit_error": "Fehler beim Aktualisieren",
+      "submit_success": "Details aktualisiert"
     },
     "notifications": {
       "disable_notification": "Benachrichtigung deaktivieren",
@@ -126,11 +126,11 @@
     "leave": "Verlassen",
     "next": "Weiter",
     "reconnect": "Wieder verbinden",
-    "remind_later": "später Erinnern",
+    "remind_later": "Erinnere mich später",
     "retry": "Erneut versuchen",
     "save": "Speichern",
     "settle_up": "Ausgleichen",
-    "submit": "Speichern"
+    "submit": "Absenden"
   },
   "activity": {
     "user_deleted_expense": "{actor, select, you {Du hast {expense} gelöscht} other {{user} hat {expense} gelöscht}}",
@@ -162,7 +162,7 @@
     "trouble_logging_in": "Probleme beim anmelden? Kontakt"
   },
   "balance_list": {
-    "gets": "{receiverRole, select, you {Du erhältst {amount} von {payer}} other {{receiver} erhält {amount} von {payerRole, select, you {dir} other {{payer}}}}}",
+    "gets": "{receiverRole, select, you {Du bekommst {amount} von {payer}} other {{receiver} bekommt {amount} von {payerRole, select, you {dir} other {{payer}}}}}",
     "gets_amount": "{receiverRole, select, you {Du erhältst <amount/> von {payer}} other {{receiver} erhält <amount/> von {payerRole, select, you {dir} other {{payer}}}}}",
     "pays": "{payerRole, select, you {Du bezahlst {amount} an {receiver}} other {{payer} bezahlt {amount} an {receiverRole, select, you {dich} other {{receiver}}}}}",
     "pays_amount": "{payerRole, select, you {Du bezahlst <amount/> an {receiver}} other {{payer} bezahlt <amount/> an {receiverRole, select, you {dich} other {{receiver}}}}}"
@@ -220,7 +220,7 @@
     "title": "Währungsumrechnung"
   },
   "errors": {
-    "add_member_failed": "Mitglied konnte der Gruppe nicht hinzugefügt werden",
+    "add_member_failed": "Mitglied konnte nicht zur Gruppe hinzugefügt werden",
     "currency_conversion_error": "Fehler beim Einstellen der Währungsumrechnung",
     "currency_conversion_failed": "Währungsumrechnung fehlgeschlagen",
     "currency_conversion_malformed": "Die Währungsumrechnungsdaten sind fehlerhaft",
@@ -288,6 +288,7 @@
         },
         "split_equally": "gleichmäßig verteilt",
         "split_equally_with_count": "gleichmäßig aufteilen zwischen {count, plural, one {# person} other {# people}}",
+        "split_remaining": "Den Rest gleichmäßig aufteilen",
         "split_unequally": "nach Anteilen verteilt",
         "types": {
           "adjustment": {

@@ -48,7 +48,7 @@
     "deletion": {
       "action": "Fiók törlése",
       "confirm": "Fiók végleges törlése",
-      "description": "Ez a művelet nem vonható vissza. A személyazonosságod és a bejelentkezési adataid törlésre kerülnek, és minden eszközről kijelentkeztetünk. A közös kiadások, jegyzetek, nyugták, csoporttagságok és a fennálló egyenlegek megmaradnak „Törölt felhasználó” név alatt. A közös tartalmakba beírt személyes adatok megmaradnak. A csoporttulajdonjog lehetőség szerint átszáll egy másik elérhető tagra. Az általad létrehozott rendszeres kiadások leállnak. A folytatás előtt letöltheted a SplitPro-adataidat a fiókbeállítások oldalon.",
+      "description": "Ez a művelet nem vonható vissza. A személyazonosságod és a bejelentkezési adataid törlődnek, és minden eszközről kijelentkeztetünk. A megosztott költségek, megjegyzések, nyugták, csoporttagságok és fennálló egyenlegek „Törölt felhasználó” név alatt megmaradnak. A megosztott tartalmakba írt személyes adatok szintén megmaradnak. A csoportok tulajdonjoga, ahol lehetséges, átszáll egy másik elérhető tagra. Az általad létrehozott ismétlődő költségek leállnak. A folytatás előtt letöltheted a SplitPro-adataidat a fiókoldalról.",
       "error": "Nem sikerült törölni a fiókodat. Kérlek, próbáld újra.",
       "title": "Törlöd a fiókodat?"
     },
@@ -136,8 +136,8 @@
     "user_deleted_expense": "{actor, select, you {Törölted a következőt: {expense}} other {{user} törölte a következőt: {expense}}}",
     "user_paid_for_expense": "{user} kifizetett {amount} összeget erre: {expense}",
     "user_received_for_expense": "{user} kapott {amount} összeget erre: {expense}",
-    "you_paid_amount": "Fizettél {amount}",
-    "you_paid_for_expense": "Kifizettél {amount} összeget erre: {expense}",
+    "you_paid_amount": "Fizettél {amount} összeget",
+    "you_paid_for_expense": "Fizettél {amount} összeget erre: {expense}",
     "you_received_amount": "Kaptál {amount}",
     "you_received_for_expense": "Kaptál {amount} összeget erre: {expense}"
   },
@@ -171,7 +171,7 @@
     "friend_owes_you": "{friend} tartozik neked {amount}",
     "member_count": "{count, plural, =1 {# tag} other {# tag}}",
     "more": "{count, plural, one {# további egyenleg} other {# további egyenleg}}",
-    "you_owe_friend": "Tartozol {friend} részére {amount}"
+    "you_owe_friend": "Tartozol {friend} részére {amount} összeggel"
   },
   "balances": {
     "default_split": {
@@ -203,7 +203,7 @@
     "edit_label": "Megjegyzés szerkesztése",
     "error": "Nem sikerült elmenteni a megjegyzést",
     "initial_label": "Jegyzet hozzáadása (opcionális)",
-    "initial_placeholder": "Adj meg részleteket erről a kiadásról…",
+    "initial_placeholder": "Adj meg részleteket erről a költségről…",
     "placeholder": "Írj egy megjegyzést…",
     "post": "Megjegyzés elküldése",
     "title": "Megjegyzések"
@@ -226,9 +226,9 @@
     "currency_conversion_malformed": "A pénznemátváltási adatok hibásak",
     "email_invalid": "Az email-cím érvénytelen, kérjük, próbáld újra a bejelentkezési folyamatot.",
     "email_required": "Email-cím megadása kötelező",
-    "expense_deletion_failed": "Váratlan hiba történt a kiadás törlése során.",
-    "expense_invalid_input": "Ellenőrizd a kiadás adatait, majd próbáld újra.",
-    "expense_submission_failed": "Váratlan hiba történt a kiadás beküldése során.",
+    "expense_deletion_failed": "Váratlan hiba történt a költség törlése közben.",
+    "expense_invalid_input": "Kérjük, ellenőrizd a költség adatait, és próbáld újra.",
+    "expense_submission_failed": "Váratlan hiba történt a költség beküldése közben.",
     "feedback_min_length": "A visszajelzésnek legalább 10 karakterből kell állnia",
     "feedback_required": "Visszajelzés szükséges",
     "friend_deletion_failed": "A barát törlése sikertelen",
@@ -272,12 +272,12 @@
       "description_placeholder": "Írd be a leírást",
       "pick_a_date": "Válassz egy dátumot",
       "select_user_or_group": {
-        "add_to_split_pro": "Hozzáadás a kiadásokhoz",
+        "add_to_split_pro": "Hozzáadás a költséghez",
         "empty_image_alt": "Nem találhatók felhasználók",
         "note": "Az emailes meghívás le van tiltva. Meghívó küldése nélkül is hozzáadhatsz bárkit emailben.",
         "only_one_group_time": "Egyszerre csak egy csoportod lehet",
         "send_invite": "Hozzáadás emailes meghívóval",
-        "warning": "Mindkét gomb hozzáadja a személyt ehhez a kiadástervezethez. Ha készen vagy, mentsd el a kiadást. A meghívásos opció csak akkor küld linket emailben a SplitPro-hoz, ha az email-címük nincs megerősítve; ez nem lépteti be őket."
+        "warning": "Mindkét gomb hozzáadja a személyt ehhez a költségtervezethez. Ha készen vagy, mentsd el a költséget. A meghívásos opció csak akkor küld linket emailben a SplitPro-hoz, ha az email-címük nincs megerősítve; ez nem lépteti be őket."
       },
       "split_type_section": {
         "direction": {
@@ -288,6 +288,7 @@
         },
         "split_equally": "egyenlően elosztva",
         "split_equally_with_count": "egyenlő elosztás {count, plural, one {# személy} other {# személy}} között",
+        "split_remaining": "Maradék egyenlő elosztása",
         "split_unequally": "egyenlőtlenül oszlik meg",
         "types": {
           "adjustment": {
@@ -339,7 +340,7 @@
       "text": "Ez a művelet nem vonható vissza. Ezzel véglegesen törlöd a költséget.",
       "title": "Teljesen biztos vagy benne?"
     },
-    "empty_state_image_alt": "Nincsenek kiadások",
+    "empty_state_image_alt": "Nincsenek költségek",
     "multiple_transactions": {
       "add_all": "Összes hozzáadása",
       "add_one_by_one": "Hozzáadás egyenként",
@@ -349,9 +350,9 @@
     "no_transactions_yet": "Még nincsenek tranzakciók",
     "pending": "Függőben",
     "receipt": {
-      "image_alt": "Kiadási bizonylat",
-      "thumbnail_alt": "Kiadási bizonylat bélyegképe",
-      "title": "Kiadási bizonylat"
+      "image_alt": "Költség nyugtája",
+      "thumbnail_alt": "Költségnyugta előnézeti képe",
+      "title": "Költség nyugtája"
     },
     "submit_all": "Összes beküldése",
     "title": "Költség hozzáadása",
@@ -359,9 +360,9 @@
   },
   "expense_list": {
     "conversion_for_users": "Pénznemváltás: {payerRole, select, you {tőled} other {{payer}}} és {receiverRole, select, you {neked} other {{receiver}}}",
-    "future_expense": "Jövőbeli kiadás — még nem szerepel az egyenlegekben",
+    "future_expense": "Jövőbeli költség — még nem szerepel az egyenlegekben",
     "settlement": "{payerRole, select, you {Fizettél {amount} összeget neki: {receiver}} other {{receiverRole, select, you {{payer} fizetett neked {amount} összeget} other {{payer} fizetett {amount} összeget neki: {receiver}}}}}",
-    "upcoming_expenses": "Közelgő kiadások",
+    "upcoming_expenses": "Közelgő költségek",
     "user_paid": "{actor, select, you {Fizettél {amount} összeget} other {{user} fizetett {amount} összeget}}",
     "user_received": "{actor, select, you {Kaptál {amount}} other {{user} kapott {amount}}}"
   },
@@ -420,7 +421,7 @@
       "members": "Tagok",
       "recalculate_balances": "Egyenlegek újraszámítása",
       "recalculate_balances_details": {
-        "description": "Ha az egyenlegek nem egyeznek meg a kiadásokkal, újraszámolhatod őket. Vedd figyelembe, hogy ez eltarthat egy ideig, ha a kiadások száma nagy. A csoporton kívüli egyenlegeket ez nem érinti.",
+        "description": "Ha az egyenlegek nem egyeznek a költségekkel, újraszámolhatod őket. Vedd figyelembe, hogy ez eltarthat egy ideig, ha sok a költség. A csoporton kívüli egyenlegeket ez nem érinti.",
         "title": "Biztos vagy benne?"
       },
       "remove_member_details": {
@@ -432,7 +433,7 @@
       "title": "Csoportinformációk"
     },
     "group_statistics": {
-      "first_expense": "Első kiadás",
+      "first_expense": "Első költség",
       "paid": "Fizetve",
       "per_person": "Költés személyenként",
       "share": "Költséghányad",
@@ -471,7 +472,7 @@
   "invite_message": {
     "in_splitpro": "a SplitPro-ban",
     "join_to": "Csatlakozás",
-    "text": "Csatlakozz a csoporthoz, és hozzáadhatsz, kezelhetsz kiadásokat és nyomon követheted az egyenlegeidet"
+    "text": "Csatlakozz a csoporthoz, és hozzáadhatsz, kezelhetsz költségeket, és nyomon követheted az egyenlegeidet"
   },
   "meta": {
     "application_name": "SplitPro",
@@ -488,15 +489,15 @@
     "recurring": "Ismétlés"
   },
   "notifications": {
-    "enable_description": "Ne maradj le a fontos eseményekről. Iratkozz fel, hogy értesítést kapj, ha új kiadást adnak hozzá, vagy ha egy meglévő frissül.",
+    "enable_description": "Ne maradj le a fontos eseményekről. Iratkozz fel, hogy értesítést kapj, ha új költséget adnak hozzá, vagy ha egy meglévő frissül.",
     "enable_title": "Értesítések engedélyezése",
     "permission_granted": "Mostantól értesítéseket fogsz kapni",
     "subscribe": "Feliratkozás"
   },
   "pagination": {
-    "error": "Nem sikerült betölteni a kiadásokat. Kérlek, próbáld újra.",
+    "error": "Nem sikerült betölteni a költségeket. Kérjük, próbáld újra.",
     "load_more": "Továbbiak betöltése",
-    "loading": "Kiadások betöltése",
+    "loading": "Költségek betöltése",
     "retry": "Újrapróbálás"
   },
   "recurrence": {
@@ -505,16 +506,16 @@
     "days_of_week": "A hét napjai",
     "delete_description": "Ez leállítja a jövőbeli költségek létrehozását. Az ismétlődés által létrehozott meglévő költségek nem törlődnek.",
     "delete_title": "Ismétlődés törlése",
-    "derived_delete_warning": "Ez a kiadás egy ismétlődő költség része. Csak ez a kiadás kerül törlésre. A jövőbeni ismétlődő költségek továbbra is fennállnak.",
-    "derived_edit_warning": "Ez a kiadás egy ismétlődő költség része. A változtatások csak ezt a költséget érintik.",
+    "derived_delete_warning": "Ez a költség egy ismétlődés része. Csak ez a költség kerül törlésre. A jövőbeli ismétlődő költségek folytatódnak.",
+    "derived_edit_warning": "Ez a költség egy ismétlődés része. A módosítások csak erre a költségre lesznek hatással.",
     "description": "Állíts be automatikus ismétlődést ehhez a költséghez.",
     "edit_confirmation_title": "Ismétlődő költség szerkesztése",
-    "edit_description": "Ez megváltoztatja a jövőbeli kiadások ütemezését. A meglévő kiadások nem módosulnak.",
+    "edit_description": "Ez módosítja a jövőbeli költségek ütemezését. A meglévő költségek nem módosulnak.",
     "edit_title": "Ismétlődés szerkesztése",
     "empty": "Még nincsenek ismétlődő költségek",
     "execution_time_loading": "Végrehajtási idő betöltése…",
     "execution_time_unavailable": "A végrehajtási idő nem érhető el.",
-    "expense_for_the_amount_of": "{name} kiadás {amount} {currency} összegben",
+    "expense_for_the_amount_of": "{name} költség {amount} {currency} összegben",
     "instance_schedule": "Ütemezés: {schedule} ({timeZone}).",
     "last_day": "Utolsó nap",
     "months": "Hónapok",
@@ -530,10 +531,10 @@
       "year": "Évente"
     },
     "template_delete_warning": "Ez egy ismétlődő költségsablon. A törlése leállítja az összes jövőbeni ismétlődő költséget.",
-    "template_edit_warning": "Ez egy rendszeres kiadás sablonja. A módosítások a jövőben létrehozott összes rendszeres kiadásra érvényesek lesznek.",
+    "template_edit_warning": "Ez egy ismétlődő költségsablon. A módosítások minden jövőben létrehozott ismétlődő költségre érvényesek lesznek.",
     "time_of_day": "Napszak",
     "title": "Ismétlődés",
-    "toggle_options": "Ismétlődő kiadás opcióinak ki-/bekapcsolása",
+    "toggle_options": "Ismétlődő költségek módosítása",
     "view_recurring_page": "Ismétlés oldal megtekintése"
   },
   "settlement": {
@@ -572,7 +573,7 @@
         "you_lent": "Adtál",
         "you_lent_amount": "Adtál {amount}",
         "you_owe": "Tartozol",
-        "you_owe_amount": "Tartozol {amount}",
+        "you_owe_amount": "Tartozol {amount} összeggel",
         "you_pay_user": "Fizetsz neki: {user}"
       },
       "to": "neki"
@@ -587,9 +588,9 @@
     "invitation": {
       "adding": "Hozzáadás…",
       "disabled_help": "Ezen a szerveren le vannak tiltva a meghívó emailek. Ettől függetlenül hozzáadhatsz valakit email-cím alapján.",
-      "draft_help": "Egy résztvevő hozzáadása nem menti el a kiadást. Szerkesztéskor a kiadást is el kell mentened.",
+      "draft_help": "Egy résztvevő hozzáadása nem menti el a költséget. Szerkesztéskor a költséget is el kell mentened.",
       "email_help": "A megadott email-címre csak akkor küldünk linket a SplitPro-hoz, ha az nincs megerősítve. Ez nem lépteti be őket.",
-      "expense_partial_success": "Hozzáadva a kiadástervezethez, de a meghívó emailt nem sikerült elküldeni.",
+      "expense_partial_success": "Hozzáadva a költségtervezethez, de a meghívó emailt nem sikerült elküldeni.",
       "group_partial_success": "Hozzáadva a csoporthoz, de a meghívó emailt nem sikerült elküldeni.",
       "no_email_help": "Nem küldünk meghívó emailt. Azok a felhasználók, akik még nem regisztráltak, később bejelentkezhetnek ezzel az email-címmel.",
       "send_email": "Meghívó email küldése"

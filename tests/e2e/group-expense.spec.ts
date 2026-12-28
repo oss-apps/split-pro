@@ -14,6 +14,14 @@ test('creates a group through the UI', async ({ page, uniqueName, scenario, db }
   ).toMatchObject({ userId: scenario.owner.id });
 });
 
+test('shows the create group icon at its intended size', async ({ page }) => {
+  await page.goto('/en/groups');
+  const icon = page.getByRole('button', { name: 'Create a group', exact: true }).locator('svg');
+  // Without an explicit size the icon collapses to 0x0 in Safari and stretches in Chromium.
+  await expect(icon).toHaveCSS('width', '24px');
+  await expect(icon).toHaveCSS('height', '24px');
+});
+
 test('records a two-member expense with exact persisted shares and debt', async ({
   page,
   scenario,

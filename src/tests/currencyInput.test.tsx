@@ -115,12 +115,12 @@ describe('CurrencyInput', () => {
 
       // What iOS can do: a blur to nowhere, followed by the click in the same task
       act(() => input.blur());
-      expect(input).toHaveValue('$1,234');
+      expect(input).toHaveValue('$1,234.00');
       fireEvent.click(getToggle());
 
       expect(input).toHaveFocus();
       expect(input).toHaveAttribute('inputmode', 'text');
-      expect(input).toHaveValue('1234');
+      expect(input).toHaveValue('1234.00');
       await act(() => new Promise((resolve) => setTimeout(resolve, 10)));
       expect(getToggle()).toHaveAttribute('aria-pressed', 'true');
     });

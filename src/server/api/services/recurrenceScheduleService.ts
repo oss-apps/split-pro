@@ -1,4 +1,4 @@
-import cronParser from 'cron-parser';
+import { CronExpressionParser } from 'cron-parser';
 
 import { env } from '~/env';
 import { cronToBackend } from '~/lib/cron';
@@ -17,8 +17,7 @@ export const getNextRecurrenceDate = (
   timeZone: string,
   currentDate = new Date(),
 ): Date =>
-  cronParser
-    .parseExpression(schedule.replaceAll('$', 'L'), { tz: timeZone, currentDate })
+  CronExpressionParser.parse(schedule.replaceAll('$', 'L'), { tz: timeZone, currentDate })
     .next()
     .toDate();
 

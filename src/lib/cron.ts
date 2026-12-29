@@ -1,4 +1,4 @@
-import cronParser from 'cron-parser';
+import { CronExpressionParser } from 'cron-parser';
 
 /** Calendar fields belong to the instance calendar, never to the browser offset. */
 export const normalizeRecurrence = (expression: string): string => {
@@ -7,7 +7,7 @@ export const normalizeRecurrence = (expression: string): string => {
     throw new Error('Expected a five-field recurrence');
   }
   const normalized = `0 0 ${fields.slice(2).join(' ')}`;
-  cronParser.parseExpression(normalized, { tz: 'UTC' });
+  CronExpressionParser.parse(normalized, { tz: 'UTC' });
   return normalized;
 };
 

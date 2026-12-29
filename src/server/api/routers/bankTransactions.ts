@@ -7,12 +7,16 @@ import { TRPCError } from '@trpc/server';
 
 export const bankTransactionsRouter = createTRPCRouter({
   getTransactions: protectedProcedure
-    .input(z.string().optional())
     .output(TransactionOutput.optional())
-    .query(
-      async ({ input: token, ctx }) =>
-        await bankTransactionService.getTransactions(ctx.session.user.id, token),
-    ),
+    .query(async ({ ctx }) => {
+      /* The provider token is a credential: only ever use the caller's own one
+         from the database-backed session, never a value supplied by the client. */
+      const token = ctx.session.user.obapiProviderId;
+      if (!token) {
+        return undefined;
+      }
+      return await bankTransactionService.getTransactions(ctx.session.user.id, token);
+    }),
   connectToBank: protectedProcedure
     .input(z.string().optional())
     .output(
@@ -58,14 +62,7 @@ export const bankTransactionsRouter = createTRPCRouter({
   // Explicit for PLAID
   exchangePublicToken: protectedProcedure
     .input(z.string())
-    .output(
-      z
-        .object({
-          accessToken: z.string(),
-          itemId: z.string(),
-        })
-        .optional(),
-    )
+    .output(z.void())
     .mutation(async ({ input: publicToken, ctx }) => {
       if (whichBankConnectionConfigured() === 'PLAID') {
         const res = await bankTransactionService?.getProvider()?.exchangePublicToken?.(publicToken);
@@ -82,13 +79,10 @@ export const bankTransactionsRouter = createTRPCRouter({
             id: ctx.session.user.id,
           },
           data: {
+            // The access token stays on the server; the client only needs to know this succeeded.
             obapiProviderId: res.accessToken,
           },
         });
-
-        return res;
       }
-
-      return undefined;
     }),
 });

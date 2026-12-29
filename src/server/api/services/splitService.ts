@@ -1,3 +1,4 @@
+import { PRIVATE_USER_FIELDS_OMIT } from '~/server/api/userFields';
 import { randomUUID } from 'node:crypto';
 import { Prisma, SplitType, type User } from '@prisma/client';
 import { TRPCError } from '@trpc/server';
@@ -386,7 +387,7 @@ export async function getCompleteFriendsDetails(userId: number) {
       userId,
     },
     include: {
-      friend: true,
+      friend: { omit: PRIVATE_USER_FIELDS_OMIT },
     },
   });
 

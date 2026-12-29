@@ -1,13 +1,18 @@
 overrides:
-  axios: 1.20.0
+  axios: 1.22.0
   '@serwist/turbopack>zod': 4.6.7
+  '@serwist/turbopack>semver': 7.8.6
   '@serwist/build>zod': 4.6.7
   '@jest/reporters>glob': 14.0.6
   'test-exclude>glob': 14.0.6
   'jest-config>glob': 14.0.6
   'jest-runtime>glob': 14.0.6
   '@serwist/build>glob': 14.0.6
-  'test-exclude>minimatch': 11.0.8
+  'test-exclude>minimatch': 11.0.10
+  '@prisma/config>effect': 3.22.1
+  'prisma>mysql2': 3.26.1
+  'jsdom>parse5': 8.1.1
+  '@types/jsdom>parse5': 8.1.1
 
 allowBuilds:
   '@prisma/client': true

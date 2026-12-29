@@ -64,6 +64,7 @@ export const useCurrencyConversionForm = ({
   );
 
   const { toUIString: toUITargetString } = getCurrencyHelpersCached(targetCurrency);
+  const [isTypingTarget, setIsTypingTarget] = useState(false);
 
   const [previousInputs, setPreviousInputs] = useState({
     amount,
@@ -90,6 +91,7 @@ export const useCurrencyConversionForm = ({
       resetKey,
     });
     setAmountStr(toUIString(amount, false, true));
+    setIsTypingTarget(false);
     if (editingRate) {
       const precision = getRatePrecision(editingRate);
       setRate(editingRate.toFixed(precision));
@@ -133,8 +135,9 @@ export const useCurrencyConversionForm = ({
       amount: toSafeBigInt(amountStr),
       rate: Number(rate),
     });
-    return toUITargetString(targetAmount, false, true);
-  }, [currency, targetCurrency, toSafeBigInt, amountStr, rate, toUITargetString]);
+    // The target field is recomputed from the source on every keystroke typed into it.
+    return toUITargetString(targetAmount, false, true, { trimTrailingZeros: isTypingTarget });
+  }, [currency, targetCurrency, toSafeBigInt, amountStr, rate, toUITargetString, isTypingTarget]);
 
   const onUpdateAmount = useCallback(
     ({ strValue }: { strValue?: string; bigIntValue?: bigint }) => {
@@ -177,6 +180,8 @@ export const useCurrencyConversionForm = ({
 
   const onChangeTargetAmount = useCallback(
     ({ bigIntValue }: { strValue?: string; bigIntValue?: bigint }) => {
+      // Only typing reports a value; focus and blur report the string alone.
+      setIsTypingTarget(bigIntValue !== undefined);
       if (bigIntValue !== undefined && isCurrencyCode(currency)) {
         const convertedAmount = currencyConversion({
           amount: bigIntValue ?? 0n,

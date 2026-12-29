@@ -84,9 +84,9 @@ test('keeps grouped amounts editable in the expression-enabled input', async ({
   await page.keyboard.press('Control+V');
   await expect(amountInput).toHaveValue('1000000');
   await page.getByPlaceholder(/description/i).focus();
-  await expect(amountInput).toHaveValue('1,000,000');
+  await expect(amountInput).toHaveValue('1,000,000.00');
   await amountInput.focus();
-  await expect(amountInput).toHaveValue('1000000');
+  await expect(amountInput).toHaveValue('1000000.00');
 
   await page.evaluate(() => navigator.clipboard.writeText('1,000,000+1'));
   await page.keyboard.press('Control+A');

@@ -47,8 +47,8 @@ describe('getCurrencyHelpers', () => {
         it.each([
           [12345n, '$123.45'],
           [-12345n, '$123.45'],
-          [-50n, '$0.5'],
-          [-0n, '$0'],
+          [-50n, '$0.50'],
+          [-0n, '$0.00'],
           [99999999999999999999999999999n, '$999,999,999,999,999,999,999,999,999.99'],
           [-99999999999999999999999999999n, '$999,999,999,999,999,999,999,999,999.99'],
         ])('should format %p as %p ', (value, expected) => {
@@ -57,12 +57,12 @@ describe('getCurrencyHelpers', () => {
 
         it('should format with thousands separators for large numbers', () => {
           const value = 12345678900n;
-          expect(toUIString(value)).toBe('$123,456,789');
+          expect(toUIString(value)).toBe('$123,456,789.00');
         });
 
         it('should insert thousands separators for single ~1k values', () => {
           const value = 123400n;
-          expect(toUIString(value)).toBe('$1,234');
+          expect(toUIString(value)).toBe('$1,234.00');
         });
 
         it('Should correctly format single digit cent amounts', () => {
@@ -73,8 +73,8 @@ describe('getCurrencyHelpers', () => {
         it.each([
           [12345n, '$123.45'],
           [-12345n, '-$123.45'],
-          [-50n, '-$0.5'],
-          [-0n, '$0'],
+          [-50n, '-$0.50'],
+          [-0n, '$0.00'],
           [99999999999999999999999999999n, '$999,999,999,999,999,999,999,999,999.99'],
           [-99999999999999999999999999999n, '-$999,999,999,999,999,999,999,999,999.99'],
         ])('should format %p as %p with signed flag', (value, expected) => {
@@ -84,8 +84,8 @@ describe('getCurrencyHelpers', () => {
         it.each([
           [12345n, '123.45'],
           [-12345n, '-123.45'],
-          [-50n, '-0.5'],
-          [-0n, '0'],
+          [-50n, '-0.50'],
+          [-0n, '0.00'],
         ])('should format %p as %p with signed flag and hideSymbol', (value, expected) => {
           expect(toUIString(value, true, true)).toBe(expected);
         });
@@ -129,21 +129,66 @@ describe('getCurrencyHelpers', () => {
         it.each([
           [12345n, '123,45 €'],
           [-12345n, '123,45 €'],
-          [-50n, '0,5 €'],
-          [-0n, '0 €'],
+          [-50n, '0,50 €'],
+          [-0n, '0,00 €'],
         ])('should format %p as %p ', (value, expected) => {
           expect(toUIString(value)).toBe(expected);
         });
 
         it('should format with thousands separators for large numbers', () => {
-          expect(toUIString(12345678900n)).toBe('123 456 789 €');
-          expect(toUIString(5678900n)).toBe('56 789 €');
+          expect(toUIString(12345678900n)).toBe('123 456 789,00 €');
+          expect(toUIString(5678900n)).toBe('56 789,00 €');
         });
 
         it('should not insert thousands separators for single ~1k values', () => {
           const value = 123400n;
-          expect(toUIString(value)).toBe('1234 €');
+          expect(toUIString(value)).toBe('1234,00 €');
         });
+      });
+    });
+
+    describe('standard decimal places (#856)', () => {
+      it.each([
+        ['en-NZ', 'NZD', 4050n, '$40.50'],
+        ['en-NZ', 'NZD', 2100n, '$21.00'],
+        ['en-NZ', 'NZD', 2249n, '$22.49'],
+        ['en-US', 'JPY', 21n, '¥21'],
+        ['en-US', 'KWD', 40500n, 'KWD 40.500'],
+        ['en-US', 'KWD', 21000n, 'KWD 21.000'],
+        ['de-DE', 'EUR', 4050n, '40,50 €'],
+        ['de-DE', 'EUR', 123456700n, '1.234.567,00 €'],
+        ['de-DE', 'JPY', 1235n, '1.235 ¥'],
+      ])('should format %s %s %p as %p', (locale, currency, value, expected) => {
+        const { toUIString, toSafeBigInt } = getCurrencyHelpers({ locale, currency });
+        // Intl separates symbols and groups with non-breaking spaces.
+        const formatted = toUIString(value);
+
+        expect(formatted.replace(/\s/g, ' ')).toBe(expected);
+        expect(toSafeBigInt(formatted)).toBe(value);
+      });
+
+      it.each([
+        ['en-US', 'USD', 4050n, '40.50', '40.5'],
+        ['en-US', 'USD', 2100n, '21.00', '21'],
+        ['de-DE', 'EUR', 4050n, '40,50', '40,5'],
+        ['en-US', 'KWD', 40500n, '40.500', '40.5'],
+        ['en-US', 'USD', 0n, '0.00', '0'],
+      ])(
+        'should prefill %s %s %p as %p, or %p while being typed',
+        (locale, currency, value, padded, trimmed) => {
+          const { toUIString, parseToCleanString } = getCurrencyHelpers({ locale, currency });
+
+          // Hiding the symbol can leave the space that separated it from the number.
+          expect(toUIString(value, false, true).trim()).toBe(padded);
+          expect(parseToCleanString(padded)).toBe(padded);
+          expect(toUIString(value, false, true, { trimTrailingZeros: true }).trim()).toBe(trimmed);
+        },
+      );
+
+      it('should treat a formatted zero as an empty input again', () => {
+        const { format, parseToCleanString } = getCurrencyHelpers({ currency: 'USD' });
+
+        expect(parseToCleanString(format('', {}))).toBe('');
       });
     });
   });

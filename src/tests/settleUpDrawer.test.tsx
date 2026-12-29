@@ -192,8 +192,8 @@ describe('SettleUpDrawer', () => {
     expect(screen.getByRole('textbox', { name: 'Amount' })).toHaveValue('');
     expect(screen.getByRole('combobox', { name: 'Record in' })).toHaveTextContent('Trip');
 
-    await user.click(screen.getByRole('button', { name: /You pay \$12\.5 to Sam Friend/ }));
-    expect(screen.getByRole('textbox', { name: 'Amount' })).toHaveValue('$12.5');
+    await user.click(screen.getByRole('button', { name: /You pay \$12\.50 to Sam Friend/ }));
+    expect(screen.getByRole('textbox', { name: 'Amount' })).toHaveValue('$12.50');
     await user.click(save);
 
     expect(lastPayload()).toEqual(
@@ -219,13 +219,13 @@ describe('SettleUpDrawer', () => {
       friendContext([{ currency: 'USD', amount: -1000n, friendId: 2, groupId: null }]),
     );
     await open(user);
-    await user.click(screen.getByRole('button', { name: /You pay \$10 to Sam Friend/ }));
+    await user.click(screen.getByRole('button', { name: /You pay \$10\.00 to Sam Friend/ }));
     const amount = screen.getByRole('textbox', { name: 'Amount' });
     await user.clear(amount);
     await user.type(amount, '12');
     const hint = screen.getByText(/after this/);
-    expect(hint).toHaveTextContent('Sam Friend will owe you $2 after this');
-    expect(within(hint).getByText('$2')).toHaveClass('text-positive');
+    expect(hint).toHaveTextContent('Sam Friend will owe you $2.00 after this');
+    expect(within(hint).getByText('$2.00')).toHaveClass('text-positive');
   });
 
   it('shows the overpay hint when typing above the matching balance without tapping it', async () => {
@@ -235,8 +235,8 @@ describe('SettleUpDrawer', () => {
     await open(user);
     await user.type(screen.getByRole('textbox', { name: 'Amount' }), '12');
     const hint = screen.getByText(/after this/);
-    expect(hint).toHaveTextContent('Sam Friend will owe you $2 after this');
-    expect(within(hint).getByText('$2')).toHaveClass('text-positive');
+    expect(hint).toHaveTextContent('Sam Friend will owe you $2.00 after this');
+    expect(within(hint).getByText('$2.00')).toHaveClass('text-positive');
   });
 
   it('shows no overpay hint when the draft goes against the open balance', async () => {
@@ -360,7 +360,7 @@ describe('SettleUpDrawer', () => {
 
     await pick(user, 'From', 'Sam Friend');
     await pick(user, 'To', 'Kim Third');
-    await user.click(screen.getByRole('button', { name: /Sam Friend pays \$5 to Kim Third/ }));
+    await user.click(screen.getByRole('button', { name: /Sam Friend pays \$5\.00 to Kim Third/ }));
     await user.click(save);
 
     expect(lastPayload()).toEqual(
@@ -469,7 +469,7 @@ describe('SettleUpDrawer', () => {
 
     expect(screen.queryByRole('tab', { name: 'Convert' })).not.toBeInTheDocument();
     const amount = screen.getByRole('textbox', { name: 'Amount' });
-    expect(amount).toHaveValue('$7');
+    expect(amount).toHaveValue('$7.00');
     await user.clear(amount);
     await user.type(amount, '8');
     await user.click(save);
@@ -482,22 +482,22 @@ describe('SettleUpDrawer', () => {
   it('colours suggestion amounts by direction relative to the current user', async () => {
     const mine = renderDrawer(friendContext([balance(-1250n, 'USD', 7, 'Trip')]));
     await open(mine.user);
-    const pay = screen.getByRole('button', { name: /You pay \$12\.5 to Sam Friend/ });
-    expect(within(pay).getByText('$12.5')).toHaveClass('text-negative');
+    const pay = screen.getByRole('button', { name: /You pay \$12\.50 to Sam Friend/ });
+    expect(within(pay).getByText('$12.50')).toHaveClass('text-negative');
     mine.view.unmount();
 
     const owed = renderDrawer(friendContext([balance(1250n, 'USD', 7, 'Trip')]));
     await open(owed.user);
-    const paid = screen.getByRole('button', { name: /Sam Friend pays \$12\.5 to you/ });
-    expect(within(paid).getByText('$12.5')).toHaveClass('text-positive');
+    const paid = screen.getByRole('button', { name: /Sam Friend pays \$12\.50 to you/ });
+    expect(within(paid).getByText('$12.50')).toHaveClass('text-positive');
     owed.view.unmount();
 
     const group = renderDrawer(groupContext(both(3, 2, 500n)));
     await open(group.user);
     await pick(group.user, 'From', 'Sam Friend');
     await pick(group.user, 'To', 'Kim Third');
-    const thirdParty = screen.getByRole('button', { name: /Sam Friend pays \$5 to Kim Third/ });
-    const thirdAmount = within(thirdParty).getByText('$5');
+    const thirdParty = screen.getByRole('button', { name: /Sam Friend pays \$5\.00 to Kim Third/ });
+    const thirdAmount = within(thirdParty).getByText('$5.00');
     expect(thirdAmount).not.toHaveClass('text-positive');
     expect(thirdAmount).not.toHaveClass('text-negative');
   });
@@ -505,13 +505,13 @@ describe('SettleUpDrawer', () => {
   it('shows the visible direction of each suggestion as a translated sentence', async () => {
     const mine = renderDrawer(friendContext([balance(-1250n, 'USD', 7, 'Trip')]));
     await open(mine.user);
-    const pay = screen.getByRole('button', { name: /You pay \$12\.5 to Sam Friend/ });
+    const pay = screen.getByRole('button', { name: /You pay \$12\.50 to Sam Friend/ });
     expect(within(pay).getByText('You pay Sam Friend')).toBeInTheDocument();
     mine.view.unmount();
 
     const owed = renderDrawer(friendContext([balance(1250n, 'USD', 7, 'Trip')]));
     await open(owed.user);
-    const paid = screen.getByRole('button', { name: /Sam Friend pays \$12\.5 to you/ });
+    const paid = screen.getByRole('button', { name: /Sam Friend pays \$12\.50 to you/ });
     expect(within(paid).getByText('Sam Friend pays you')).toBeInTheDocument();
     owed.view.unmount();
 
@@ -519,7 +519,7 @@ describe('SettleUpDrawer', () => {
     await open(group.user);
     await pick(group.user, 'From', 'Sam Friend');
     await pick(group.user, 'To', 'Kim Third');
-    const thirdParty = screen.getByRole('button', { name: /Sam Friend pays \$5 to Kim Third/ });
+    const thirdParty = screen.getByRole('button', { name: /Sam Friend pays \$5\.00 to Kim Third/ });
     expect(within(thirdParty).getByText('Sam Friend pays Kim Third')).toBeInTheDocument();
     // An unformatted ICU message would leak its select syntax into the drawer.
     expect(screen.queryByText(/select,/)).not.toBeInTheDocument();
@@ -539,7 +539,7 @@ describe('SettleUpDrawer', () => {
       await waitFor(() => expect(mutateExpense).toHaveBeenCalledTimes(1));
       await waitFor(() => expect(save).toBeEnabled());
       expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
-      expect(screen.getByRole('textbox', { name: 'Amount' })).toHaveValue('$10');
+      expect(screen.getByRole('textbox', { name: 'Amount' })).toHaveValue('$10.00');
       expect(invalidate).not.toHaveBeenCalled();
       spy.mockRestore();
     });

@@ -34,11 +34,11 @@ describe('BalanceList', () => {
     await user.click(screen.getByRole('button', { name: /Sam Friend owes/ }));
 
     const owedToMe = screen.getByText(/Sam Friend pays/);
-    expect(owedToMe).toHaveTextContent('Sam Friend pays $5 to you');
-    expect(within(owedToMe).getByText('$5')).toHaveClass('text-emerald-500');
+    expect(owedToMe).toHaveTextContent('Sam Friend pays $5.00 to you');
+    expect(within(owedToMe).getByText('$5.00')).toHaveClass('text-emerald-500');
 
     const iOwe = screen.getByText(/You get/);
-    expect(iOwe).toHaveTextContent('You get $5 from Sam Friend');
-    expect(within(iOwe).getByText('$5')).toHaveClass('text-orange-600');
+    expect(iOwe).toHaveTextContent('You get $5.00 from Sam Friend');
+    expect(within(iOwe).getByText('$5.00')).toHaveClass('text-orange-600');
   });
 });

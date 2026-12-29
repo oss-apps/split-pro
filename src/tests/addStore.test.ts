@@ -1326,7 +1326,7 @@ describe('useAddExpenseStore sign preservation on edit (#658)', () => {
     actions.setAmountStr(toUIString(-20000n, true, true));
 
     const state = useAddExpenseStore.getState();
-    expect(state.amountStr).toBe('-200');
+    expect(state.amountStr).toBe('-200.00');
     expect(state.isNegative).toBe(true);
     expect(state.amount).toBe(20000n);
   });
@@ -1335,7 +1335,7 @@ describe('useAddExpenseStore sign preservation on edit (#658)', () => {
     actions.setAmount(-20000n);
     actions.setAmountStr(toUIString(-20000n, true, true));
 
-    // Simulate the user changing -200 to -200.01 via the input
+    // Simulate the user changing -200.00 to -200.01 via the input
     actions.setAmountStr('-200.01');
     actions.setAmount(-20001n);
 

@@ -81,9 +81,9 @@ describe('RecurringPage', () => {
   it('formats every row in its own currency when decimal places differ', () => {
     const html = renderToStaticMarkup(<RecurringPage user={user} />);
 
-    expect(html).toContain('EUR: 20 €');
+    expect(html).toContain('EUR: 20.00 €');
     expect(html).toContain('JPY: 2,000 ¥');
-    expect(html).toContain('KWD: 2 KWD');
+    expect(html).toContain('KWD: 2.000 KWD');
     expect(html).not.toContain('JPY: 20 ¥');
     expect(html).not.toContain('KWD: 20 KWD');
   });

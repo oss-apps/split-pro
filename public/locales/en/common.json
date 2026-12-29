@@ -269,6 +269,7 @@
     "add_expense_details": {
       "add_new_expense": "Add new expense",
       "amount_placeholder": "Enter amount",
+      "expression_keyboard": "Type a calculation",
       "description_placeholder": "Enter description",
       "pick_a_date": "Pick a date",
       "select_user_or_group": {

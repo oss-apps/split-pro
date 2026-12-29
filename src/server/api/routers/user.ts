@@ -1,3 +1,4 @@
+import { PRIVATE_USER_FIELDS_OMIT } from '~/server/api/userFields';
 import { TRPCError } from '@trpc/server';
 import { type Prisma, type PrismaClient } from '@prisma/client';
 import { z } from 'zod';
@@ -76,7 +77,7 @@ export const userMethods = {
   getFriends: protectedProcedure.query(async ({ ctx }) => {
     const friends = await db.balanceView.findMany({
       where: { userId: ctx.session.user.id, friendId: { notIn: ctx.session.user.hiddenFriendIds } },
-      include: { friend: true },
+      include: { friend: { omit: PRIVATE_USER_FIELDS_OMIT } },
       distinct: ['friendId'],
     });
 
@@ -132,6 +133,7 @@ export const userMethods = {
           email: input.email,
           name: input.email.split('@')[0],
         },
+        omit: PRIVATE_USER_FIELDS_OMIT,
       });
 
       // Only a just-created or not-yet-verified user should get an invite email.
@@ -192,7 +194,8 @@ export const userMethods = {
         image: z.string().nullable().optional(),
         currency: z.string().optional(),
         defaultCurrency: z.string().nullable().optional(),
-        obapiProviderId: z.string().optional(),
+        /* The server alone sets obapiProviderId after a bank link succeeds. Accepting it
+           here would let a client point its account at someone else's token. */
         bankingId: z.string().optional(),
         preferredLanguage: z.string().optional(),
       }),
@@ -244,6 +247,7 @@ export const userMethods = {
     .query(async ({ input, ctx }) => {
       const friend = await db.user.findUnique({
         where: getVisibleFriendWhere(ctx.session.user.id, input.friendId),
+        omit: PRIVATE_USER_FIELDS_OMIT,
       });
 
       if (!friend) {
@@ -296,6 +300,7 @@ export const userMethods = {
     .mutation(async ({ input, ctx }) => {
       const friend = await db.user.findUnique({
         where: getVisibleFriendWhere(ctx.session.user.id, input.friendId),
+        omit: PRIVATE_USER_FIELDS_OMIT,
       });
 
       if (!friend) {
@@ -550,6 +555,7 @@ export const getUserMap = async (userIds: number[], database: Pick<PrismaClient,
     where: {
       id: { in: userIds },
     },
+    omit: PRIVATE_USER_FIELDS_OMIT,
   });
 
   return Object.fromEntries(users.map((u) => [u.id, u]));

@@ -1,6 +1,6 @@
 // oxlint-disable no-html-link-for-pages
 import { zodResolver } from '@hookform/resolvers/zod';
-import { REGEXP_ONLY_DIGITS_AND_CHARS } from 'input-otp';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { type TFunction, useTranslation } from 'next-i18next';
 import { type FC, useCallback, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
@@ -9,6 +9,10 @@ import { z } from 'zod';
 import { Button } from '~/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '~/components/ui/form';
 import { InputOTP, InputOTPGroup, InputOTPSlot } from '~/components/ui/input-otp';
+import { VERIFICATION_CODE_LENGTH } from '~/lib/verificationCode';
+
+const VERIFICATION_CODE_PATTERN = new RegExp(`^\\d{${VERIFICATION_CODE_LENGTH}}$`);
+const OTP_SLOT_INDEXES = Array.from({ length: VERIFICATION_CODE_LENGTH }, (_, index) => index);
 
 const otpSchema = (t: TFunction) =>
   z.object({
@@ -16,7 +20,7 @@ const otpSchema = (t: TFunction) =>
       .string({
         error: (issue) => (undefined === issue.input ? t('errors.otp_required') : undefined),
       })
-      .length(5, { message: t('errors.otp_invalid') }),
+      .regex(VERIFICATION_CODE_PATTERN, { message: t('errors.otp_invalid') }),
   });
 
 type OTPFormValues = z.infer<ReturnType<typeof otpSchema>>;
@@ -95,18 +99,17 @@ const OTPInput = ({ field }) => (
     <FormControl>
       <InputOTP
         className="w-[300px]"
-        maxLength={5}
-        pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
-        inputMode="text"
+        maxLength={VERIFICATION_CODE_LENGTH}
+        pattern={REGEXP_ONLY_DIGITS}
+        inputMode="numeric"
+        autoComplete="one-time-code"
         autoFocus
         {...field}
       >
         <InputOTPGroup>
-          <InputOTPSlot className="w-[60px]" index={0} />
-          <InputOTPSlot className="w-[60px]" index={1} />
-          <InputOTPSlot className="w-[60px]" index={2} />
-          <InputOTPSlot className="w-[60px]" index={3} />
-          <InputOTPSlot className="w-[60px]" index={4} />
+          {OTP_SLOT_INDEXES.map((index) => (
+            <InputOTPSlot key={index} className="w-[50px]" index={index} />
+          ))}
         </InputOTPGroup>
       </InputOTP>
     </FormControl>

@@ -6,8 +6,8 @@ const cases = [
     amount: '36.01',
     amountInCents: 3601n,
     inputRole: 'textbox',
-    expectedValues: ['$13.01', '$23'],
-    remainingLabel: 'Remaining $0',
+    expectedValues: ['$13.01', '$23.00'],
+    remainingLabel: 'Remaining $0.00',
     memberDebt: 2300n,
   },
   {

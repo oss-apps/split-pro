@@ -76,6 +76,7 @@ export const deleteAccount = async (
         await tx.apiKey.deleteMany({ where: { userId } });
         if (user.email) {
           await tx.verificationToken.deleteMany({ where: { identifier: user.email } });
+          await tx.verificationRequestLimit.deleteMany({ where: { identifier: user.email } });
         }
         await tx.cachedBankData.deleteMany({ where: { userId } });
         await tx.pushNotification.deleteMany({ where: { userId } });

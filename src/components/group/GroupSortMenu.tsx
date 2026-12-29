@@ -23,7 +23,7 @@ export const GroupSortMenu: React.FC<{ currency: string }> = ({ currency }) => {
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={t('group_details.sort.title')}>
-          <ArrowDownUp />
+          <ArrowDownUp className="h-6 w-6" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-64" aria-labelledby={titleId}>

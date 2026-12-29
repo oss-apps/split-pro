@@ -40,12 +40,9 @@ export const BankingTransactionList: React.FC<{
   const [showMultipleTransactionModal, setShowMultipleTransactionModal] = React.useState(false);
 
   const userQuery = api.user.me.useQuery();
-  const transactions = api.bankTransactions.getTransactions.useQuery(
-    userQuery.data?.obapiProviderId,
-    {
-      enabled: bankConnectionEnabled && !!userQuery.data?.obapiProviderId,
-    },
-  );
+  const transactions = api.bankTransactions.getTransactions.useQuery(undefined, {
+    enabled: bankConnectionEnabled && !!userQuery.data?.obapiProviderId,
+  });
 
   const expensesQuery = api.user.getOwnExpenses.useQuery();
 

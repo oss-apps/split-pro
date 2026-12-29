@@ -88,8 +88,8 @@ describe('splitRemainingAmount', () => {
     expect(screen.getByRole('button', { name: 'Save' })).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Split remaining equally' }));
     expect(screen.getByDisplayValue('$12.01')).toBeVisible();
-    expect(screen.getByDisplayValue('$14')).toBeVisible();
-    expect(screen.getByDisplayValue('$10')).toBeVisible();
+    expect(screen.getByDisplayValue('$14.00')).toBeVisible();
+    expect(screen.getByDisplayValue('$10.00')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Save' })).toBeEnabled();
     expect(screen.getByRole('button', { name: 'Split remaining equally' })).toBeDisabled();
   });

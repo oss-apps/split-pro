@@ -1,4 +1,5 @@
-import { type BalanceView, type User } from '@prisma/client';
+import { type BalanceView } from '@prisma/client';
+import type { PublicUser } from '~/types/user.types';
 import React, { useMemo } from 'react';
 
 import { CumulatedBalances } from '~/components/Expense/CumulatedBalances';
@@ -8,7 +9,7 @@ import { BigMath } from '~/utils/numbers';
 interface GroupMyBalanceProps {
   userId: number;
   groupBalances?: BalanceView[];
-  users?: User[];
+  users?: PublicUser[];
   groupId: number;
 }
 
@@ -22,7 +23,7 @@ const GroupMyBalance: React.FC<GroupMyBalanceProps> = ({
 
   const userMap = useMemo(
     () =>
-      users.reduce<Record<number, User>>((acc, user) => {
+      users.reduce<Record<number, PublicUser>>((acc, user) => {
         acc[user.id] = user;
         return acc;
       }, {}),

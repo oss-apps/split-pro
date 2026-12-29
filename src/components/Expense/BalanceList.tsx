@@ -1,4 +1,5 @@
-import type { BalanceView, User } from '@prisma/client';
+import type { BalanceView } from '@prisma/client';
+import type { PublicUser } from '~/types/user.types';
 import { Trans } from 'next-i18next';
 import { clsx } from 'clsx';
 import { Fragment, useMemo } from 'react';
@@ -13,14 +14,14 @@ import { Button } from '../ui/button';
 import { CurrencyConversionIcon, SettleupIcon } from '../ui/categoryIcons';
 
 interface UserWithBalance {
-  user: User;
+  user: PublicUser;
   total: Record<string, bigint>;
   balances: Record<number, Record<string, bigint>>;
 }
 
 export const BalanceList: React.FC<{
   groupBalances?: BalanceView[];
-  users?: User[];
+  users?: PublicUser[];
   /** Opens the settle-up drawer prefilled with a balance row. */
   onSettle?: (initial: SettleUpInitial) => void;
 }> = ({ groupBalances = [], users = [], onSettle }) => {

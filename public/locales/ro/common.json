@@ -1,0 +1,185 @@
+{
+  "account": {
+    "api_keys": {
+      "copy_now_notice": "Copiază-ți cheia acum — nu va mai fi afișată din nou.",
+      "create": "Creează",
+      "description": "Folosește cheile API pentru a accesa API-ul SplitPro. Trimite cheia ca",
+      "docs_prefix": "Documentația se află la",
+      "empty": "Încă nu există chei API.",
+      "expires_hint": "Expiră la sfârșitul zilei, în fusul orar local.",
+      "expires_label": "Expiră (opțional)",
+      "expires_on": "expiră la {date}",
+      "last_used": "utilizat la {date}",
+      "messages": {
+        "copied": "Copiat in clipboard",
+        "copy_failed": "Copierea a eșuat",
+        "create_failed": "Crearea cheii API a eșuat",
+        "name_required": "Vă rugăm să introduceți un nume pentru cheie",
+        "revoke_failed": "Nu s-a reușit revocarea cheii API"
+      },
+      "name_label": "Nume nou de cheie",
+      "name_placeholder": "de ex. Bugetul Efectiv",
+      "never_used": "nefolosită niciodată",
+      "title": "Chei API"
+    },
+    "change_language": "Schimbă limba",
+    "change_language_details": {
+      "messages": {
+        "language_changed": "Limba a fost schimbată cu succes"
+      },
+      "no_language_found": "Nu a fost găsită nicio limbă.",
+      "placeholder": "Selectează o limba",
+      "title": "Selectează o limbă"
+    },
+    "debug_info": "Informații de depanare",
+    "debug_info_details": {
+      "copy_failed": "Nu s-au putut copia informațiile de depanare în clipboard",
+      "description": "Lipește informațiile de mai jos atunci când creezi o solicitare de asistență:",
+      "git": "Git",
+      "new_version_available": "O nouă versiune este disponibilă:",
+      "send_test_notification": "Trimite notificare de test",
+      "test_notification_failed": "Nu s-a putut trimite notificarea de test",
+      "test_notification_sent": "Notificare de test trimisa",
+      "title": "Informații de depanare",
+      "user_agent": "UserAgent",
+      "version": "Versiune"
+    },
+    "default_balance_currency": "Monedă implicită a soldului",
+    "deletion": {
+      "action": "Sterge contul",
+      "confirm": "Șterge definitiv contul",
+      "description": "Această acțiune este ireversibilă. Identitatea și datele tale de autentificare vor fi eliminate, iar sesiunea ta va fi închisă pe toate dispozitivele. Cheltuielile partajate, notițele, chitanțele, apartenența la grupuri și soldurile de plată vor rămâne asociate cu „Utilizator șters”. Informațiile cu caracter personal incluse în conținutul partajat vor rămâne în continuare. Calitatea de proprietar al unui grup va fi transferată unui alt membru disponibil, acolo unde este posibil. Cheltuielile recurente create de tine vor înceta. Înainte de a continua, poți descărca datele tale SplitPro din pagina contului.",
+      "error": "Nu s-a putut șterge contul. Vă rugăm să încercați din nou.",
+      "title": "Ștergeți contul?"
+    },
+    "download_app": "Descarcă aplicația",
+    "download_app_details": {
+      "download_as_pwa": "Poți descărca SplitPro ca PWA pe ecranul de pornire.",
+      "title": "Descarcă aplicația",
+      "using_android": "Dacă folosești Android, aruncă o privire aici",
+      "using_ios": "Dacă folosești iOS, aruncă o privire aici",
+      "video": "video"
+    },
+    "download_splitpro_data": "Descarcă datele SplitPro",
+    "edit_name": {
+      "apply_avatar": "Aplică avatarul",
+      "avatar_label": "Poză de profil",
+      "avatar_preview": "Previzualizare avatar",
+      "placeholder": "Introdu numele",
+      "remove_avatar": "Elimină avatarul",
+      "select_avatar": "Selectează imaginea",
+      "title": "Editează detaliile",
+      "zoom": "Zoom"
+    },
+    "follow_on_x": "Urmărește-ne pe X",
+    "import_from_splitwise": "Importă din Splitwise",
+    "import_from_splitwise_details": {
+      "choose_file": "Alege fișierul",
+      "export_splitwise_data_button": "Exportă datele Splitwise",
+      "follow_to_export_splitwise_data": "Accesează acest link pentru a exporta datele din Splitwise",
+      "messages": {
+        "import_success": "Import reușit"
+      },
+      "no_file_chosen": "Niciun fișier selectat",
+      "note": "Notă: În prezent, este posibilă doar importarea prietenilor și a grupurilor. Tranzacțiile nu vor fi importate. Lucrăm la această funcționalitate."
+    },
+    "logout": "Deconectare",
+    "messages": {
+      "submit_error": "Actualizarea detaliilor a eșuat",
+      "submit_success": "Detalii actualizate"
+    },
+    "notifications": {
+      "disable_notification": "Dezactivează notificarea",
+      "enable_notification": "Activează notificările",
+      "messages": {
+        "notification_granted": "Veți primi notificări acum"
+      }
+    },
+    "star_on_github": "Acordă-ne o stea pe GitHub",
+    "submit_feedback": "Trimite feedback",
+    "submit_feedback_details": {
+      "messages": {
+        "submit_error": "Trimiterea feedback-ului a eșuat",
+        "submit_success": "Feedback trimis"
+      },
+      "placeholder": "Introduceți feedbackul",
+      "title": "Trimite feedback"
+    },
+    "support_us": "Sponsorizați-ne",
+    "title": "Cont",
+    "write_review": "Scrie o recenzie"
+  },
+  "actions": {
+    "add_expense": "Adaugă cheltuială",
+    "back": "Înapoi",
+    "cancel": "Anulare",
+    "close": "Închide",
+    "confirm": "Confirmă",
+    "connect": "Conectează-te",
+    "copy": "Copiază",
+    "create": "Crează",
+    "edit_expense": "Editează cheltuială",
+    "export": "Exportă",
+    "import": "Importă",
+    "invite": "Invită",
+    "leave": "Părăsește",
+    "next": "Următorul",
+    "reconnect": "Reconectează",
+    "remind_later": "Amintește-mi mai târziu",
+    "retry": "Încearcă din nou",
+    "save": "Salvează",
+    "settle_up": "Reglează conturile",
+    "submit": "Trimite"
+  },
+  "activity": {
+    "user_paid_for_expense": "{user} a plătit {amount} pentru {expense}",
+    "user_received_for_expense": "{user} a primit {amount} pentru {expense}",
+    "you_paid_amount": "Ai plătit {amount}",
+    "you_paid_for_expense": "Ai plătit {amount} pentru {expense}",
+    "you_received_amount": "Ai primit {amount}",
+    "you_received_for_expense": "Ai primit {amount} pentru {expense}"
+  },
+  "actors": {
+    "all": "Toți",
+    "deleted_user": "Utilizator șters",
+    "friends": "Prieteni",
+    "groups": "Grupuri",
+    "other_users": "Alți utilizatori",
+    "owner": "Proprietar",
+    "you": "Tu"
+  },
+  "auth": {
+    "continue_with": "Continua cu {provider}",
+    "email_placeholder": "Introdu adresa de e-mail",
+    "no_providers_configured": "Nu sunt configurați furnizori de autentificare",
+    "no_providers_instructions": "Vă rugăm să configurați cel puțin un furnizor de autentificare pentru conectare. Consultați",
+    "otp_sent": "Am trimis un e-mail care conține codul OTP. Vă rugăm să verificați căsuța de e-mail și să accesați linkul din mesaj pentru a vă autentifica.",
+    "send_magic_link": "Trimite link magic",
+    "sending": "Se trimite…",
+    "setup_instructions": "Instrucțiuni de configurare Docker",
+    "trouble_logging_in": "Probleme la autentificare? Contactați"
+  },
+  "balance_summary": {
+    "friend_owes_you": "{friend} îți datorează {amount}",
+    "member_count": "{count, plural, =1 {# membru} other {# membrii}}",
+    "you_owe_friend": "Îi datorezi lui {friend} {amount}"
+  },
+  "balances": {
+    "default_split": {
+      "cleared": "Împărțirea implicită a fost eliminată",
+      "configure": "Împărțire implicită",
+      "updated": "Împărțirea implicită a fost actualizată"
+    },
+    "user_preferences": {
+      "title": "Preferințe"
+    }
+  },
+  "bank_transactions": {
+    "choose_bank_provider": "Alegeți furnizorul bancar",
+    "no_bank_providers_found": "Nu a fost găsit niciun furnizor bancar",
+    "plaid": {
+      "bank_connected_successfully": "Banca a fost conectată cu succes",
+      "bank_connection_cancelled": "Conexiunea bancară a fost anulată"
+    }
+  }
+}

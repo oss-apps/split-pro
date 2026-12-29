@@ -1,6 +1,7 @@
 import { CheckIcon } from '@heroicons/react/24/outline';
 import { UserPlusIcon } from '@heroicons/react/24/solid';
-import type { Group, GroupUser, SplitType, User } from '@prisma/client';
+import type { Group, GroupUser, SplitType } from '@prisma/client';
+import type { PublicUser } from '~/types/user.types';
 import Image from 'next/image';
 import React, { useCallback, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -22,7 +23,7 @@ import { Button } from '../ui/button';
 import { InvitationOption } from '../InvitationOption';
 
 type SelectableGroup = Group & {
-  groupUsers: (GroupUser & { user: User })[];
+  groupUsers: (GroupUser & { user: PublicUser })[];
   defaultSplit: {
     splitType: SplitType;
     shares: Record<string, string>;

@@ -1,3 +1,4 @@
+import { PRIVATE_USER_FIELDS_OMIT } from '~/server/api/userFields';
 import { TRPCError } from '@trpc/server';
 import { nanoid } from 'nanoid';
 import { z } from 'zod';
@@ -56,7 +57,7 @@ export const groupMethods = {
           include: {
             groupUsers: {
               include: {
-                user: true,
+                user: { omit: PRIVATE_USER_FIELDS_OMIT },
               },
             },
             groupDefaultSplit: true,
@@ -172,7 +173,7 @@ export const groupMethods = {
         },
         groupUsers: {
           include: {
-            user: true,
+            user: { omit: PRIVATE_USER_FIELDS_OMIT },
           },
         },
         groupBalances: true,

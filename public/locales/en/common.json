@@ -225,6 +225,7 @@
     "currency_conversion_failed": "Failed to convert currencies",
     "currency_conversion_malformed": "Currency conversion data is malformed",
     "email_invalid": "Email is invalid, please try the signin flow again.",
+    "email_rate_limited": "Too many sign-in codes were requested for this email address. Use the latest code you received, or wait a while before requesting a new one.",
     "email_required": "Email is required",
     "expense_deletion_failed": "An unexpected error occurred while deleting the expense.",
     "expense_invalid_input": "Please check the expense details and try again.",
@@ -269,6 +270,7 @@
     "add_expense_details": {
       "add_new_expense": "Add new expense",
       "amount_placeholder": "Enter amount",
+      "expression_keyboard": "Type a calculation",
       "description_placeholder": "Enter description",
       "pick_a_date": "Pick a date",
       "select_user_or_group": {

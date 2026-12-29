@@ -28,6 +28,7 @@ import {
 import { Input } from '~/components/ui/input';
 import { LoadingSpinner } from '~/components/ui/spinner';
 import { env } from '~/env';
+import { VERIFICATION_REQUEST_LIMITED_ERROR } from '~/lib/verificationCode';
 import { getServerAuthSession } from '~/server/auth';
 import { customServerSideTranslations } from '~/utils/i18n/server';
 import VerificationStep from './VerificationStep';
@@ -66,6 +67,8 @@ const Home: NextPage<{
   const { t } = useTranslation();
   const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [showVerificationStep, setShowVerificationStep] = useState(false);
+  // The normalised address the code was issued to; the callback must use the same identifier.
+  const [submittedEmail, setSubmittedEmail] = useState('');
   const [providers, setProviders] = useState<ClientSafeProvider[]>(serverProviders);
   const [isLoadingProviders, setIsLoadingProviders] = useState(false);
 
@@ -100,18 +103,27 @@ const Home: NextPage<{
     })();
   }, [serverProviders.length, t]);
 
-  useEffect(() => {
-    if (error) {
-      if ('SignupDisabled' === error) {
+  const showSignInError = useCallback(
+    (signInError: string) => {
+      if ('SignupDisabled' === signInError) {
         toast.error(t('errors.signup_disabled'), { duration: 5000 });
-      } else if ('SessionRequired' === error) {
+      } else if (VERIFICATION_REQUEST_LIMITED_ERROR === signInError) {
+        toast.error(t('errors.email_rate_limited'), { duration: 8000 });
+      } else if ('SessionRequired' === signInError) {
         return;
       } else {
-        toast.error(t('errors.signin_error', { error }));
-        console.error('Error during sign-in:', error);
+        toast.error(t('errors.signin_error', { error: signInError }));
+        console.error('Error during sign-in:', signInError);
       }
+    },
+    [t],
+  );
+
+  useEffect(() => {
+    if (error) {
+      showSignInError(error);
     }
-  }, [error, t]);
+  }, [error, showSignInError]);
 
   useEffect(() => {
     const oauthProviders = providers.filter((provider) => 'oauth' === provider.type);
@@ -138,11 +150,19 @@ const Home: NextPage<{
 
   const onEmailSubmit = useCallback(async () => {
     setEmailStatus('sending');
-    const email = emailForm.getValues().email.toLowerCase();
+    const email = emailForm.getValues().email.trim().toLowerCase();
+    setSubmittedEmail(email);
     setShowVerificationStep(true);
-    await signIn('email', { email, callbackUrl, redirect: false });
+    const result = await signIn('email', { email, callbackUrl, redirect: false });
+    if (result?.error) {
+      // No code was sent (throttled, sign-up disabled or the e-mail failed): go back to the form.
+      setShowVerificationStep(false);
+      setEmailStatus('idle');
+      showSignInError(result.error);
+      return;
+    }
     setEmailStatus('success');
-  }, [emailForm, setShowVerificationStep, callbackUrl]);
+  }, [emailForm, setShowVerificationStep, callbackUrl, showSignInError]);
 
   useEffect(() => {
     const onPop = (e: PopStateEvent) => {
@@ -186,7 +206,7 @@ const Home: NextPage<{
     return (
       <VerificationStep
         feedbackEmail={feedbackEmail}
-        email={emailForm.getValues().email}
+        email={submittedEmail}
         callbackUrl={callbackUrl}
       />
     );

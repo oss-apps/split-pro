@@ -18,12 +18,16 @@ export const getCurrencyHelpers = ({
   const normalizedCurrency = isCurrencyCode(currency) ? currency : 'USD';
   const { decimalDigits } = CURRENCIES[normalizedCurrency];
 
-  const formatter = new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: normalizedCurrency,
-    minimumFractionDigits: 0,
-    maximumFractionDigits: decimalDigits,
-  });
+  const createFormatter = (minimumFractionDigits: number) =>
+    new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: normalizedCurrency,
+      minimumFractionDigits,
+      maximumFractionDigits: decimalDigits,
+    });
+  // Amounts always show the currency's decimal places: 40.50 rather than 40.5.
+  const formatter = createFormatter(decimalDigits);
+  let trimmingFormatter: Intl.NumberFormat | null = null;
 
   const currencySymbol =
     formatter.formatToParts(4).find(({ type }) => type === 'currency')?.value ?? '';
@@ -200,17 +204,26 @@ export const getCurrencyHelpers = ({
   /* Format a string number to localized, beautified currency string */
   const format = (
     value: string,
-    { signed = false, hideSymbol = false }: { signed?: boolean; hideSymbol?: boolean },
+    {
+      signed = false,
+      hideSymbol = false,
+      trimTrailingZeros = false,
+    }: { signed?: boolean; hideSymbol?: boolean; trimTrailingZeros?: boolean },
   ) => {
+    /* Only for a field that is reformatted while the user types in it, where padded zeros would
+       swallow the next digit. */
+    const activeFormatter = trimTrailingZeros
+      ? (trimmingFormatter ??= createFormatter(0))
+      : formatter;
     if (value === '') {
-      return formatter.format(0);
+      return activeFormatter.format(0);
     }
 
     const sign = value.startsWith('-') && signed ? '-' : '';
     const normalizedToMaxLength = normalizeToMaxLength(value);
     const bigintValue = parseToBigIntBeforeSubmit(normalizedToMaxLength);
-    const parts = formatter.formatToParts(BigMath.abs(bigintValue) / decimalMultiplierN);
-    const auxParts = formatter.formatToParts(
+    const parts = activeFormatter.formatToParts(BigMath.abs(bigintValue) / decimalMultiplierN);
+    const auxParts = activeFormatter.formatToParts(
       (Number(BigMath.abs(bigintValue) % decimalMultiplierN) / decimalMultiplier) *
         Number(BigMath.sign(bigintValue)),
     );
@@ -243,9 +256,14 @@ export const getCurrencyHelpers = ({
     );
   };
 
-  const toUIString = (value: unknown, signed = false, hideSymbol = false) => {
+  const toUIString = (
+    value: unknown,
+    signed = false,
+    hideSymbol = false,
+    { trimTrailingZeros = false }: { trimTrailingZeros?: boolean } = {},
+  ) => {
     const cleanString = parseToCleanString(value, signed);
-    return format(cleanString, { signed, hideSymbol });
+    return format(cleanString, { signed, hideSymbol, trimTrailingZeros });
   };
 
   const evaluateExpressionInput = (input: string) => {

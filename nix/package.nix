@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Keep this in sync with package.json; the flake's `version` check fails if they differ.
   # The hashes below are for the release tagged `v${version}`. The flake replaces src, version
   # and pnpmDeps with this checkout. In nixpkgs, nix-update bumps all three.
-  version = "2.2.0";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "oss-apps";

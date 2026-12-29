@@ -288,6 +288,7 @@
         },
         "split_equally": "dela lika",
         "split_equally_with_count": "dela lika mellan {count, plural, one {# person} other {# personer}}",
+        "split_remaining": "Dela resten lika",
         "split_unequally": "dela ojämnt",
         "types": {
           "adjustment": {

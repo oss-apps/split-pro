@@ -201,7 +201,7 @@ const getSplitProps = (t: TFunction): SplitSectionProps[] => [
     prefix: '',
     isBoolean: true,
     fmtSummartyText: (amount, totalShares, toUIString) =>
-      `${totalShares > 0 ? toUIString(amount / totalShares) : 0} ${t('expense_details.add_expense_details.split_type_section.types.equal.per_person')}`,
+      `${toUIString(totalShares > 0 ? amount / totalShares : 0n)} ${t('expense_details.add_expense_details.split_type_section.types.equal.per_person')}`,
     fmtShareText: null,
     step: null,
   },

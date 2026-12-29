@@ -88,8 +88,6 @@
                               "currency": { "type": "string" },
                               "defaultCurrency": { "type": ["string", "null"] },
                               "preferredLanguage": { "type": "string" },
-                              "bankingId": { "type": ["string", "null"] },
-                              "obapiProviderId": { "type": ["string", "null"] },
                               "hiddenFriendIds": { "type": "array", "items": { "type": "number" } }
                             },
                             "required": [
@@ -102,8 +100,6 @@
                               "currency",
                               "defaultCurrency",
                               "preferredLanguage",
-                              "bankingId",
-                              "obapiProviderId",
                               "hiddenFriendIds"
                             ],
                             "additionalProperties": false
@@ -416,8 +412,6 @@
                                 "currency": { "type": "string" },
                                 "defaultCurrency": { "type": ["string", "null"] },
                                 "preferredLanguage": { "type": "string" },
-                                "bankingId": { "type": ["string", "null"] },
-                                "obapiProviderId": { "type": ["string", "null"] },
                                 "hiddenFriendIds": {
                                   "type": "array",
                                   "items": { "type": "number" }
@@ -434,8 +428,6 @@
                                 "currency",
                                 "defaultCurrency",
                                 "preferredLanguage",
-                                "bankingId",
-                                "obapiProviderId",
                                 "hiddenFriendIds"
                               ],
                               "additionalProperties": false
@@ -580,8 +572,6 @@
                                                 "currency": { "type": "string" },
                                                 "defaultCurrency": { "type": ["string", "null"] },
                                                 "preferredLanguage": { "type": "string" },
-                                                "bankingId": { "type": ["string", "null"] },
-                                                "obapiProviderId": { "type": ["string", "null"] },
                                                 "hiddenFriendIds": {
                                                   "type": "array",
                                                   "items": { "type": "number" }
@@ -597,8 +587,6 @@
                                                 "currency",
                                                 "defaultCurrency",
                                                 "preferredLanguage",
-                                                "bankingId",
-                                                "obapiProviderId",
                                                 "hiddenFriendIds"
                                               ],
                                               "additionalProperties": false
@@ -752,8 +740,6 @@
                                                 "currency": { "type": "string" },
                                                 "defaultCurrency": { "type": ["string", "null"] },
                                                 "preferredLanguage": { "type": "string" },
-                                                "bankingId": { "type": ["string", "null"] },
-                                                "obapiProviderId": { "type": ["string", "null"] },
                                                 "hiddenFriendIds": {
                                                   "type": "array",
                                                   "items": { "type": "number" }
@@ -769,8 +755,6 @@
                                                 "currency",
                                                 "defaultCurrency",
                                                 "preferredLanguage",
-                                                "bankingId",
-                                                "obapiProviderId",
                                                 "hiddenFriendIds"
                                               ],
                                               "additionalProperties": false
@@ -949,8 +933,6 @@
                                           "currency": { "type": "string" },
                                           "defaultCurrency": { "type": ["string", "null"] },
                                           "preferredLanguage": { "type": "string" },
-                                          "bankingId": { "type": ["string", "null"] },
-                                          "obapiProviderId": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -966,8 +948,6 @@
                                           "currency",
                                           "defaultCurrency",
                                           "preferredLanguage",
-                                          "bankingId",
-                                          "obapiProviderId",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -1133,8 +1113,6 @@
                                       "currency": { "type": "string" },
                                       "defaultCurrency": { "type": ["string", "null"] },
                                       "preferredLanguage": { "type": "string" },
-                                      "bankingId": { "type": ["string", "null"] },
-                                      "obapiProviderId": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1150,8 +1128,6 @@
                                       "currency",
                                       "defaultCurrency",
                                       "preferredLanguage",
-                                      "bankingId",
-                                      "obapiProviderId",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -1527,8 +1503,6 @@
                                       "currency": { "type": "string" },
                                       "defaultCurrency": { "type": ["string", "null"] },
                                       "preferredLanguage": { "type": "string" },
-                                      "bankingId": { "type": ["string", "null"] },
-                                      "obapiProviderId": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1544,8 +1518,6 @@
                                       "currency",
                                       "defaultCurrency",
                                       "preferredLanguage",
-                                      "bankingId",
-                                      "obapiProviderId",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -1741,8 +1713,6 @@
                                           "currency": { "type": "string" },
                                           "defaultCurrency": { "type": ["string", "null"] },
                                           "preferredLanguage": { "type": "string" },
-                                          "bankingId": { "type": ["string", "null"] },
-                                          "obapiProviderId": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -1758,8 +1728,6 @@
                                           "currency",
                                           "defaultCurrency",
                                           "preferredLanguage",
-                                          "bankingId",
-                                          "obapiProviderId",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -1859,8 +1827,6 @@
                                       "currency": { "type": "string" },
                                       "defaultCurrency": { "type": ["string", "null"] },
                                       "preferredLanguage": { "type": "string" },
-                                      "bankingId": { "type": ["string", "null"] },
-                                      "obapiProviderId": { "type": ["string", "null"] },
                                       "hiddenFriendIds": {
                                         "type": "array",
                                         "items": { "type": "number" }
@@ -1876,8 +1842,6 @@
                                       "currency",
                                       "defaultCurrency",
                                       "preferredLanguage",
-                                      "bankingId",
-                                      "obapiProviderId",
                                       "hiddenFriendIds"
                                     ],
                                     "additionalProperties": false
@@ -2139,8 +2103,6 @@
                                           "currency": { "type": "string" },
                                           "defaultCurrency": { "type": ["string", "null"] },
                                           "preferredLanguage": { "type": "string" },
-                                          "bankingId": { "type": ["string", "null"] },
-                                          "obapiProviderId": { "type": ["string", "null"] },
                                           "hiddenFriendIds": {
                                             "type": "array",
                                             "items": { "type": "number" }
@@ -2156,8 +2118,6 @@
                                           "currency",
                                           "defaultCurrency",
                                           "preferredLanguage",
-                                          "bankingId",
-                                          "obapiProviderId",
                                           "hiddenFriendIds"
                                         ],
                                         "additionalProperties": false
@@ -2192,8 +2152,6 @@
                                     "currency": { "type": "string" },
                                     "defaultCurrency": { "type": ["string", "null"] },
                                     "preferredLanguage": { "type": "string" },
-                                    "bankingId": { "type": ["string", "null"] },
-                                    "obapiProviderId": { "type": ["string", "null"] },
                                     "hiddenFriendIds": {
                                       "type": "array",
                                       "items": { "type": "number" }
@@ -2209,8 +2167,6 @@
                                     "currency",
                                     "defaultCurrency",
                                     "preferredLanguage",
-                                    "bankingId",
-                                    "obapiProviderId",
                                     "hiddenFriendIds"
                                   ],
                                   "additionalProperties": false
@@ -2239,8 +2195,6 @@
                                         "currency": { "type": "string" },
                                         "defaultCurrency": { "type": ["string", "null"] },
                                         "preferredLanguage": { "type": "string" },
-                                        "bankingId": { "type": ["string", "null"] },
-                                        "obapiProviderId": { "type": ["string", "null"] },
                                         "hiddenFriendIds": {
                                           "type": "array",
                                           "items": { "type": "number" }
@@ -2256,8 +2210,6 @@
                                         "currency",
                                         "defaultCurrency",
                                         "preferredLanguage",
-                                        "bankingId",
-                                        "obapiProviderId",
                                         "hiddenFriendIds"
                                       ],
                                       "additionalProperties": false
@@ -2297,8 +2249,6 @@
                                                   "currency": { "type": "string" },
                                                   "defaultCurrency": { "type": ["string", "null"] },
                                                   "preferredLanguage": { "type": "string" },
-                                                  "bankingId": { "type": ["string", "null"] },
-                                                  "obapiProviderId": { "type": ["string", "null"] },
                                                   "hiddenFriendIds": {
                                                     "type": "array",
                                                     "items": { "type": "number" }
@@ -2314,8 +2264,6 @@
                                                   "currency",
                                                   "defaultCurrency",
                                                   "preferredLanguage",
-                                                  "bankingId",
-                                                  "obapiProviderId",
                                                   "hiddenFriendIds"
                                                 ],
                                                 "additionalProperties": false
@@ -2413,8 +2361,6 @@
                                     "currency": { "type": "string" },
                                     "defaultCurrency": { "type": ["string", "null"] },
                                     "preferredLanguage": { "type": "string" },
-                                    "bankingId": { "type": ["string", "null"] },
-                                    "obapiProviderId": { "type": ["string", "null"] },
                                     "hiddenFriendIds": {
                                       "type": "array",
                                       "items": { "type": "number" }
@@ -2430,8 +2376,6 @@
                                     "currency",
                                     "defaultCurrency",
                                     "preferredLanguage",
-                                    "bankingId",
-                                    "obapiProviderId",
                                     "hiddenFriendIds"
                                   ],
                                   "additionalProperties": false
@@ -2496,8 +2440,6 @@
                                         "currency": { "type": "string" },
                                         "defaultCurrency": { "type": ["string", "null"] },
                                         "preferredLanguage": { "type": "string" },
-                                        "bankingId": { "type": ["string", "null"] },
-                                        "obapiProviderId": { "type": ["string", "null"] },
                                         "hiddenFriendIds": {
                                           "type": "array",
                                           "items": { "type": "number" }
@@ -2513,8 +2455,6 @@
                                         "currency",
                                         "defaultCurrency",
                                         "preferredLanguage",
-                                        "bankingId",
-                                        "obapiProviderId",
                                         "hiddenFriendIds"
                                       ],
                                       "additionalProperties": false

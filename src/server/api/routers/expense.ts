@@ -1,3 +1,4 @@
+import { PRIVATE_USER_FIELDS_OMIT } from '~/server/api/userFields';
 import { cronToBackend } from '~/lib/cron';
 import {
   getNextRecurrenceDate,
@@ -324,7 +325,7 @@ export const expenseMethods = {
               ],
             },
           },
-          paidByUser: true,
+          paidByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
           conversionTo: true,
           group: {
             select: {
@@ -367,8 +368,8 @@ export const expenseMethods = {
         orderBy: [{ expenseDate: 'desc' }, { id: 'desc' }],
         include: {
           expenseParticipants: true,
-          paidByUser: true,
-          deletedByUser: true,
+          paidByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
+          deletedByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
           conversionTo: true,
         },
       });
@@ -389,7 +390,7 @@ export const expenseMethods = {
         include: {
           expenseParticipants: {
             include: {
-              user: true,
+              user: { omit: PRIVATE_USER_FIELDS_OMIT },
             },
           },
           expenseNotes: {
@@ -400,10 +401,10 @@ export const expenseMethods = {
               },
             },
           },
-          addedByUser: true,
-          paidByUser: true,
-          deletedByUser: true,
-          updatedByUser: true,
+          addedByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
+          paidByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
+          deletedByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
+          updatedByUser: { omit: PRIVATE_USER_FIELDS_OMIT },
           group: true,
           recurrence: {
             include: {
@@ -419,7 +420,7 @@ export const expenseMethods = {
             include: {
               expenseParticipants: {
                 include: {
-                  user: true,
+                  user: { omit: PRIVATE_USER_FIELDS_OMIT },
                 },
               },
             },
@@ -456,7 +457,7 @@ export const expenseMethods = {
           include: {
             groupUsers: {
               include: {
-                user: true,
+                user: { omit: PRIVATE_USER_FIELDS_OMIT },
               },
               where: {
                 userId: {

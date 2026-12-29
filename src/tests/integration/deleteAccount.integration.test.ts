@@ -63,6 +63,16 @@ describe('account deletion', () => {
     await db.verificationToken.create({
       data: { identifier: owner.email!, token: 'old-login-token', expires },
     });
+    await db.verificationRequestLimit.create({
+      data: {
+        identifier: owner.email!,
+        windowStart: new Date(),
+        requestCount: 1,
+        dayStart: new Date(),
+        dayCount: 1,
+        lastRequestAt: new Date(),
+      },
+    });
     await db.cachedBankData.create({
       data: { userId: owner.id, obapiProviderId: 'private', data: '{}', lastFetched: new Date() },
     });
@@ -104,6 +114,7 @@ describe('account deletion', () => {
     expect(await db.account.count()).toBe(0);
     expect(await db.session.count()).toBe(0);
     expect(await db.verificationToken.count()).toBe(0);
+    expect(await db.verificationRequestLimit.count()).toBe(0);
     expect(await db.cachedBankData.count()).toBe(0);
     expect(await db.pushNotification.count()).toBe(0);
     expect(await db.friendDefaultSplit.count()).toBe(0);

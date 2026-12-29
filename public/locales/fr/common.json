@@ -288,6 +288,7 @@
         },
         "split_equally": "partagé à parts égales",
         "split_equally_with_count": "partagé équitablement entre {count, plural, one {# personne} other {# personnes}}",
+        "split_remaining": "Diviser le reste à parts égales",
         "split_unequally": "partagé inégalement",
         "types": {
           "adjustment": {

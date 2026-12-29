@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { useTranslationWithUtils } from '~/hooks/useTranslationWithUtils';
 import { type RouterOutputs, api } from '~/utils/api';
 
+import { LinkifiedText } from '../LinkifiedText';
 import { EntityAvatar } from '../ui/avatar';
 import { Bubble, BubbleContent } from '../ui/bubble';
 import {
@@ -143,7 +144,7 @@ export const ExpenseComments = ({ expense, userId }: { expense: Expense; userId:
                             }
                           >
                             <BubbleContent className="[overflow-wrap:anywhere] whitespace-pre-wrap">
-                              {comment.note}
+                              <LinkifiedText text={comment.note} />
                             </BubbleContent>
                           </Bubble>
                         </ContextMenuTrigger>

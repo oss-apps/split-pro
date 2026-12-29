@@ -1,0 +1,12 @@
+{
+  "features": {
+    "currency_conversion": {
+      "description": "Convertește rapid între diferite valute, folosind cursuri de schimb actuale sau istorice",
+      "title": "Conversie Valutară"
+    },
+    "recurring_transactions": {
+      "description": "Configurează cheltuieli recurente automate pentru chirie, abonamente sau orice alte costuri comune periodice",
+      "title": "Tranzacții Recurente"
+    }
+  }
+}

@@ -86,11 +86,25 @@ model ApiKey {
 }
 
 model VerificationToken {
-  identifier String
-  token      String   @unique
-  expires    DateTime
+  identifier     String
+  token          String   @unique
+  expires        DateTime
+  /// Wrong sign-in codes entered for this identifier while this token was active.
+  failedAttempts Int      @default(0)
 
   @@unique([identifier, token])
+  @@schema("public")
+}
+
+/// Throttles sign-in code e-mails per address (see src/server/verificationRequestLimit.ts).
+model VerificationRequestLimit {
+  identifier    String   @id
+  windowStart   DateTime @db.Timestamptz(3)
+  requestCount  Int
+  dayStart      DateTime @db.Timestamptz(3)
+  dayCount      Int
+  lastRequestAt DateTime @db.Timestamptz(3)
+
   @@schema("public")
 }
 

@@ -8,8 +8,15 @@ import GoogleProvider from 'next-auth/providers/google';
 import KeycloakProvider from 'next-auth/providers/keycloak';
 
 import { env } from '~/env';
+import {
+  VERIFICATION_CODE_MAX_AGE_SECONDS,
+  VERIFICATION_REQUEST_LIMITED_ERROR,
+} from '~/lib/verificationCode';
 import { db } from '~/server/db';
 import { sanitiseAdapterAccount } from '~/server/authAccount';
+import { generateVerificationCode } from '~/server/verificationCode';
+import { reserveVerificationRequest } from '~/server/verificationRequestLimit';
+import { withVerificationTokenLimits } from '~/server/verificationTokens';
 import { parseEnvBoolean } from '~/utils/env';
 
 import { mailServerConfig, sendSignUpEmail } from './mailer';
@@ -53,7 +60,7 @@ declare module 'next-auth' {
 }
 
 const SplitProPrismaAdapter = (...args: Parameters<typeof PrismaAdapter>): Adapter => {
-  const prismaAdapter = PrismaAdapter(...args);
+  const prismaAdapter = withVerificationTokenLimits(PrismaAdapter(...args), db);
 
   return {
     ...prismaAdapter,
@@ -147,6 +154,12 @@ export const authOptions: NextAuthOptions = {
         }
       }
 
+      /* Runs before NextAuth creates the token and sends the e-mail, so a refused request
+         neither sends anything nor invalidates the code the address already has. */
+      if (email?.verificationRequest && !(await reserveVerificationRequest(db, user.email))) {
+        return `${getBaseUrl()}/auth/signin?error=${VERIFICATION_REQUEST_LIMITED_ERROR}`;
+      }
+
       return true;
     },
   },
@@ -232,9 +245,8 @@ function getProviders() {
             throw new Error('Failed to send email');
           }
         },
-        generateVerificationToken() {
-          return Math.random().toString(36).substring(2, 7).toLowerCase();
-        },
+        maxAge: VERIFICATION_CODE_MAX_AGE_SECONDS,
+        generateVerificationToken: generateVerificationCode,
       }),
     );
   }

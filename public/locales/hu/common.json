@@ -225,6 +225,7 @@
     "currency_conversion_failed": "Nem sikerült átváltani a pénznemet",
     "currency_conversion_malformed": "A pénznemátváltási adatok hibásak",
     "email_invalid": "Az email-cím érvénytelen, kérjük, próbáld újra a bejelentkezési folyamatot.",
+    "email_rate_limited": "Túl sok bejelentkezési kódot kértél ehhez az email-címhez. Használd a legutóbb kapott kódot, vagy várj egy kicsit, mielőtt újat kérsz.",
     "email_required": "Email-cím megadása kötelező",
     "expense_deletion_failed": "Váratlan hiba történt a költség törlése közben.",
     "expense_invalid_input": "Kérjük, ellenőrizd a költség adatait, és próbáld újra.",
@@ -270,6 +271,7 @@
       "add_new_expense": "Új költség hozzáadása",
       "amount_placeholder": "Add meg az összeget",
       "description_placeholder": "Írd be a leírást",
+      "expression_keyboard": "Írj be egy számítást",
       "pick_a_date": "Válassz egy dátumot",
       "select_user_or_group": {
         "add_to_split_pro": "Hozzáadás a költséghez",

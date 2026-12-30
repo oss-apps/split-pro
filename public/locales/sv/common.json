@@ -225,6 +225,7 @@
     "currency_conversion_failed": "Misslyckades med att konvertera valutor",
     "currency_conversion_malformed": "Valutakonverteringsdata är felaktig",
     "email_invalid": "Email är ogiltlig, försök igen.",
+    "email_rate_limited": "För många inloggningskoder har begärts för den här e-postadressen. Använd den senaste koden du tog emot, eller vänta en stund innan du begär en ny.",
     "email_required": "Email krävs",
     "expense_deletion_failed": "Ett oväntat fel uppstod när utgiften raderades.",
     "expense_invalid_input": "Kontrollera utgiftsuppgifterna och försök igen.",
@@ -270,6 +271,7 @@
       "add_new_expense": "Lägg till ny utgift",
       "amount_placeholder": "Ange belopp",
       "description_placeholder": "Ange beskrivning",
+      "expression_keyboard": "Skriv in en beräkning",
       "pick_a_date": "Välj datum",
       "select_user_or_group": {
         "add_to_split_pro": "Lägg till utgift",

@@ -21,8 +21,15 @@ import { isStringQueryParam } from '~/utils/queryParams';
 const AddPage: NextPageWithUser<{
   enableSendingInvites: boolean;
   bankConnectionEnabled: boolean;
+  receiptImportEnabled: boolean;
   maxUploadFileSizeMB: number;
-}> = ({ user, enableSendingInvites, bankConnectionEnabled, maxUploadFileSizeMB }) => {
+}> = ({
+  user,
+  enableSendingInvites,
+  bankConnectionEnabled,
+  receiptImportEnabled,
+  maxUploadFileSizeMB,
+}) => {
   const { t, getCurrencyHelpersCached } = useTranslationWithUtils();
   const {
     setCurrentUser,
@@ -41,6 +48,7 @@ const AddPage: NextPageWithUser<{
     applySplitPreset,
   } = useAddExpenseStore((s) => s.actions);
   const currentUser = useAddExpenseStore((s) => s.currentUser);
+  const initializedProfileCurrencyRef = useRef(false);
   const initializedGroupIdRef = useRef<number | null>(null);
   const initializedFriendIdRef = useRef<number | null>(null);
   const initializedExpenseIdRef = useRef<string | null>(null);
@@ -48,6 +56,7 @@ const AddPage: NextPageWithUser<{
   useEffect(
     () => () => {
       resetState();
+      initializedProfileCurrencyRef.current = false;
       initializedExpenseIdRef.current = null;
       initializedGroupIdRef.current = null;
       initializedFriendIdRef.current = null;
@@ -74,13 +83,15 @@ const AddPage: NextPageWithUser<{
       obapiProviderId: user.obapiProviderId ?? null,
       bankingId: user.bankingId ?? null,
     });
-    if (router.isReady && !groupId) {
+    if (router.isReady && !groupId && !expenseId && !initializedProfileCurrencyRef.current) {
+      // Session refreshes must not overwrite the currency of an in-progress expense.
+      initializedProfileCurrencyRef.current = true;
       const preferredCurrency = user.currency ?? user.defaultCurrency;
       if (preferredCurrency) {
         setCurrency(parseCurrencyCode(preferredCurrency));
       }
     }
-  }, [setCurrentUser, setCurrency, groupId, router.isReady, user]);
+  }, [setCurrentUser, setCurrency, groupId, expenseId, router.isReady, user]);
 
   const parsedGroupId = isStringQueryParam(groupId) ? parseInt(groupId) : Number.NaN;
   const parsedFriendId = isStringQueryParam(friendId) ? parseInt(friendId) : Number.NaN;
@@ -256,6 +267,7 @@ const AddPage: NextPageWithUser<{
             enableSendingInvites={enableSendingInvites}
             expenseId={parsedExpenseId}
             bankConnectionEnabled={bankConnectionEnabled}
+            receiptImportEnabled={receiptImportEnabled}
             recurrence={
               expenseQuery.data?.recurrence
                 ? {
@@ -279,6 +291,7 @@ export const getServerSideProps: GetServerSideProps = async (context) => ({
   props: {
     enableSendingInvites: env.ENABLE_SENDING_INVITES,
     bankConnectionEnabled: isBankConnectionConfigured(),
+    receiptImportEnabled: Boolean(env.RECEIPT_MODEL_URL),
     maxUploadFileSizeMB: env.UPLOAD_MAX_FILE_SIZE_MB,
     ...(await customServerSideTranslations(context.locale, ['common', 'categories', 'currencies'])),
   },

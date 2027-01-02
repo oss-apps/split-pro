@@ -155,11 +155,17 @@ assert_equal() {
   fi
 }
 check_http() {
-  local endpoint
-  for endpoint in healthz readyz; do
-    assert_equal "$(curl --fail --silent --show-error --max-time 15 "$base_url/api/$endpoint")" \
-      '{"status":"ok"}' "/api/$endpoint"
-  done
+  local healthz
+  healthz="$(curl --fail --silent --show-error --max-time 15 "$base_url/api/healthz")"
+  if (( built_image )); then
+    assert_equal "$healthz" '{"status":"ok","version":"compose-test"}' '/api/healthz'
+  elif [[ "$healthz" != '{"status":"ok"'[,'}']* ]]; then
+    printf 'Assertion failed: /api/healthz\nExpected: {"status":"ok"...}\nActual: %s\n' \
+      "$healthz" >&2
+    exit 1
+  fi
+  assert_equal "$(curl --fail --silent --show-error --max-time 15 "$base_url/api/readyz")" \
+    '{"status":"ok"}' '/api/readyz'
   curl --fail --silent --show-error --location --max-redirs 5 --max-time 30 \
     "$base_url/auth/signin" >"$artifacts/signin.html"
   # Check a real referenced asset, rather than merely accepting an HTML 200 response.

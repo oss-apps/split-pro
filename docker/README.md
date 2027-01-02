@@ -145,7 +145,8 @@ SplitPro exposes two unauthenticated HTTP endpoints for orchestrators/load balan
 
 - `GET /api/healthz` — Liveness check. Always returns `200 { "status": "ok" }` once the process
   is up. Deliberately does not touch the database, so a database outage won't trigger a restart
-  loop across all replicas.
+  loop across all replicas. Builds that know their release version (the official Docker image)
+  also return it, e.g. `{ "status": "ok", "version": "v2.2.0" }`.
 - `GET /api/readyz` — Readiness check. Runs a bounded (3s) query against Postgres and returns
   `200 { "status": "ok" }` if it succeeds, or `503 { "status": "error", ... }` otherwise. Use this
   to gate traffic routing, not process restarts.
